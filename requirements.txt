@@ -1,4 +1,5 @@
 # Tools need no Python packages (standard library only).
-# nodebpy must be installed into Blender's own Python (not this venv):
-#   <blender>\5.2\python\bin\python.exe -m pip install nodebpy --target .blender_libs
+# Install nodebpy into the configured local library using Blender's Python:
+#   python tools/run.py setup --blender /path/to/blender
+# Dependency version and all pack settings live in toolkit.json.
 # External tools: Blender (pull/push/export/build) and gifsicle (gifs).

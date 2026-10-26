@@ -16,23 +16,25 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "assets" / "node_images"
-BACKUP = ROOT / "assets" / "node_images_originals"
+from project_config import CONFIG
+
+ROOT = CONFIG.root
+SRC = CONFIG.path("images")
+BACKUP = CONFIG.path("image_backups")
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--lossy", type=int, default=0,
+    p.add_argument("--lossy", type=int, default=CONFIG.data["gifs"]["lossy"],
                    help="lossy level 0-200 (0 = lossless; ~30-80 is usually invisible)")
-    p.add_argument("--colors", type=int, default=0, help="optional palette limit (2-256)")
+    p.add_argument("--colors", type=int, default=CONFIG.data["gifs"]["colors"], help="optional palette limit (2-256)")
     a = p.parse_args()
 
-    exe = shutil.which("gifsicle")
+    exe = shutil.which(CONFIG.executable("gifsicle"))
     if not exe:
         sys.exit("gifsicle not found. Install it: scoop install gifsicle")
 
-    BACKUP.mkdir(exist_ok=True)
+    BACKUP.mkdir(parents=True, exist_ok=True)
     total_before = total_after = 0
     for gif in sorted(SRC.glob("*.gif")):
         orig = BACKUP / gif.name

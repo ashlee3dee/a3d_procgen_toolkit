@@ -14,12 +14,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reference  # noqa: E402
+from project_config import CONFIG
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = Path(__file__).resolve().parent / "site"
-REFERENCE = ROOT / "Node Reference.md"
-OUT = ROOT / "docs"
-IMAGES_SRC = ROOT / "assets" / "node_images"
+SITE = CONFIG.path("site_template")
+REFERENCE = CONFIG.path("reference")
+OUT = CONFIG.path("site")
+IMAGES_SRC = CONFIG.path("images")
 
 _CODE = re.compile(r"`([^`]+)`")
 
@@ -148,6 +149,7 @@ def build_page(ref, images):
     body, nav = render_body_and_nav(ref, images)
     return fill(
         (SITE / "template.html").read_text(encoding="utf-8"),
+        pack_name=html.escape(CONFIG.data["pack"]["name"], quote=True),
         theme_css=theme_css,
         socket_css=socket_css,
         style=(SITE / "style.css").read_text(encoding="utf-8"),
@@ -162,7 +164,7 @@ def main():
     for warning in ref.warnings:
         print(f"warning: {REFERENCE.name} {warning}", file=sys.stderr)
 
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     if IMAGES_SRC.is_dir():
         shutil.copytree(IMAGES_SRC, OUT / "images", dirs_exist_ok=True)
     # Without the (untracked) source images, fall back to the ones already published.

@@ -24,11 +24,13 @@ from pathlib import Path
 
 import bpy
 
-ROOT = Path(r"T:\Art\Blender Projects\Gumroad Products\a3d_procgen_toolkit")
-sys.path.insert(0, str(ROOT / ".blender_libs"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from project_config import CONFIG
+ROOT = CONFIG.root
+sys.path.insert(0, str(CONFIG.path("libraries")))
 from nodebpy.export import codegen, to_python  # noqa: E402
 
-OUT = ROOT / "nodegroups"
+OUT = CONFIG.path("exports")
 
 
 def _force_reroute_sockets():
@@ -78,14 +80,22 @@ def preflight(groups, names):
 
 
 def main():
+    global OUT
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prefix", default="A3D_")
+    ap.add_argument("--prefix", default=CONFIG.data["pack"]["prefix"])
+    ap.add_argument("--output", default=str(OUT), help="new empty directory; source is protected")
     ap.add_argument("--keep-positions", action="store_true",
                     help="restore node locations on rebuild (no auto-layout)")
     ap.add_argument("--keep-reroutes", action="store_true",
                     help="keep reroute nodes (implies disabling auto-layout)")
     opts = ap.parse_args(argv)
+    OUT = Path(opts.output).resolve()
+    source = CONFIG.path("source")
+    if OUT == source or OUT in source.parents or source in OUT.parents:
+        raise ValueError("Export destination must be separate from source")
+    if OUT.exists() and any(OUT.iterdir()):
+        raise ValueError(f"Export destination must be empty: {OUT}")
     prefix = opts.prefix
     if opts.keep_reroutes:
         _force_reroute_sockets()
@@ -94,6 +104,8 @@ def main():
                      if g.bl_idname == "GeometryNodeTree" and g.name.startswith(prefix)),
                     key=lambda g: g.name)
     names = {g.name for g in groups}
+    if not names:
+        raise ValueError("No matching groups; refusing an empty export")
     classes = {n: class_name(n) for n in names}
     modules = {n: module_name(n) for n in names}
     assert len(set(modules.values())) == len(modules), "module name collision"
@@ -134,10 +146,7 @@ def main():
         else:
             assets[g.name] = {"class": classes[g.name], "module": modules[g.name]}
 
-    OUT.mkdir(exist_ok=True)
-    for old in OUT.glob("*.py"):
-        if old.name != "__init__.py":
-            old.unlink()
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "__init__.py").write_text('"""Node groups as nodebpy source; see tools/build_nodegroups.py."""\n')
     for mod, text in files.items():
         (OUT / f"{mod}.py").write_text(text, encoding="utf-8")

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "pack": {
+    "name": "A3D Procgen Toolkit",
+    "prefix": "A3D_",
+    "author": "ashlee3dee",
+    "tags": ["A3D"],
+    "catalog_parent": "A3D_Procgen Toolkit"
+  },
+  "paths": {
+    "source": "nodegroups",
+    "manifest": "nodegroups/assets.json",
+    "catalogs": "blender_assets.cats.txt",
+    "blend": "build/A3D_Procgen Toolkit.blend",
+    "output": "build/A3D_Procgen Toolkit.blend",
+    "exports": "build/exported_nodegroups",
+    "libraries": ".blender_libs",
+    "reference": "Node Reference.md",
+    "site": "docs",
+    "images": "assets/node_images",
+    "image_backups": "assets/node_images_originals",
+    "site_template": "tools/site"
+  },
+  "runtime": {
+    "blender": "T:/Blender/daily/blender-5.3.0-alpha+daily.4423777e9ab0/blender.exe",
+    "minimum_blender": [5, 2, 0],
+    "nodebpy": "nodebpy==520.31.0",
+    "gifsicle": "gifsicle"
+  },
+  "build": {"compress": true},
+  "documentation": {"exclude": []},
+  "gifs": {"lossy": 0, "colors": 0}
+}

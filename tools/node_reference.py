@@ -12,7 +12,9 @@ import uuid
 from pathlib import Path
 
 CATALOGS_FILENAME = "blender_assets.cats.txt"
-CATALOG_PARENT = "A3D_Procgen Toolkit"   # existing library catalog the categories nest under
+from project_config import CONFIG
+
+CATALOG_PARENT = CONFIG.data["pack"]["catalog_parent"]   # existing library catalog the categories nest under
 UNCATEGORIZED = "Uncategorized"   # heading for node groups with no catalog
 
 _CATALOGS_HEADER = """\
@@ -108,7 +110,7 @@ def script_args():
 
 
 def add_catalog_args(parser):
-    parser.add_argument("--catalogs", default=None,
+    parser.add_argument("--catalogs", default=str(CONFIG.path("catalogs")),
                         help="blender_assets.cats.txt to use (default: nearest to the .blend)")
     parser.add_argument("--catalog-parent", default=CATALOG_PARENT,
                         help="existing library catalog the categories are nested under ('' = top level)")

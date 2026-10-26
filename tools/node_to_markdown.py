@@ -25,19 +25,20 @@ import bpy
 
 # Folder with this script and node_reference.py. Blender's text editor doesn't give
 # a real __file__ for text blocks inside the .blend; set this path in that case.
-TOOLS_DIR = r"T:\Art\Blender Projects\Gumroad Products\a3d_procgen_toolkit\tools"
-_TOOLS = Path(TOOLS_DIR or Path(__file__).resolve().parent)
+TOOLS_DIR = ""
+_TOOLS = Path(TOOLS_DIR or (Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd() / "tools"))
 sys.path.insert(0, str(_TOOLS))
+from project_config import CONFIG
 import reference
 import node_reference
 importlib.reload(reference)  # pick up edits when re-run in the same Blender session
 importlib.reload(node_reference)
 from node_reference import UNCATEGORIZED
 
-ROOT = _TOOLS.parent
-OUTPUT_PATH = str(ROOT / "Node Reference.md")
-PREFIX = "A3D_"       # only node groups whose name starts with this ("" = all)
-EXCLUDE_NAMES = []    # exact node group names to skip
+ROOT = CONFIG.root
+OUTPUT_PATH = str(CONFIG.path("reference"))
+PREFIX = CONFIG.data["pack"]["prefix"]       # only node groups whose name starts with this ("" = all)
+EXCLUDE_NAMES = CONFIG.data["documentation"]["exclude"]    # exact node group names to skip
 
 TYPE_NAMES = {
     "NodeSocketBool": "Boolean",

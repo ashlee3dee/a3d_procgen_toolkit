@@ -1,0 +1,115 @@
+"""Configuration and command contracts without requiring Blender."""
+import copy
+import json
+import os
+import sys
+import tempfile
+import types
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from project_config import Config, DEFAULT_CONFIG
+import cli
+from nodegroup_assets import discover_groups, reconcile_assets, validate_assets
+
+
+class ConfigTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = Path(self.temp.name) / "pack.json"
+        self.data = json.loads(DEFAULT_CONFIG.read_text(encoding="utf-8"))
+
+    def load(self):
+        self.path.write_text(json.dumps(self.data), encoding="utf-8")
+        return Config(self.path)
+
+    def test_paths_follow_config_not_working_directory(self):
+        self.data["paths"]["source"] = "src/my_pack"
+        cfg = self.load()
+        self.assertEqual(cfg.path("source"), self.path.parent / "src" / "my_pack")
+        self.assertEqual(cfg.package, "my_pack")
+
+    def test_rejects_invalid_configuration(self):
+        original = copy.deepcopy(self.data)
+        for section, key, value in (("paths", "source", "bad-name"), ("build", "compress", 1),
+                                    ("runtime", "minimum_blender", [True, 2, 0]),
+                                    ("pack", "tags", [1]), ("gifs", "colors", 1)):
+            with self.subTest(key=key):
+                self.data = copy.deepcopy(original)
+                self.data[section][key] = value
+                with self.assertRaises(ValueError):
+                    self.load()
+        self.data = copy.deepcopy(original)
+        self.data["paths"]["typo"] = "oops"
+        with self.assertRaises(ValueError):
+            self.load()
+
+    def test_executable_override(self):
+        cfg = self.load()
+        with patch.dict(os.environ, {"BLENDER": "bin/blender"}):
+            self.assertEqual(cfg.executable("blender"), str(self.path.parent / "bin" / "blender"))
+
+
+class CommandTests(unittest.TestCase):
+    def invoke(self, arguments):
+        with patch.dict(os.environ, {}, clear=True), patch("cli.shutil.which", return_value="blender"), patch("cli.subprocess.run") as run:
+            run.return_value.returncode = 7
+            self.assertEqual(cli.main(arguments), 7)
+            return run.call_args.args[0], run.call_args.kwargs
+
+    def test_factory_startup_exit_code_and_forwarding(self):
+        cmd, kwargs = self.invoke(["build", "--output", "custom.blend"])
+        self.assertIn("--factory-startup", cmd)
+        self.assertEqual(cmd[cmd.index("--python-exit-code") + 1], "1")
+        self.assertEqual(cmd[-2:], ["--output", str(Path("custom.blend").resolve())])
+        self.assertEqual(kwargs["cwd"], DEFAULT_CONFIG.parent)
+
+    def test_sync_is_explicit(self):
+        cmd, _ = self.invoke(["sync"])
+        self.assertEqual(cmd[-1], "--sync")
+
+    def test_selected_config_reaches_subprocess(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp) / "pack.json"
+            config.write_bytes(DEFAULT_CONFIG.read_bytes())
+            with patch.dict(os.environ, {}, clear=True), patch("cli.subprocess.run") as run:
+                run.return_value.returncode = 0
+                self.assertEqual(cli.main(["test", "--config", str(config)]), 0)
+                self.assertEqual(os.environ["NODEPACK_CONFIG"], str(config.resolve()))
+                self.assertEqual(run.call_args.kwargs["cwd"], config.parent)
+
+
+class ManifestTests(unittest.TestCase):
+    def test_unknown_catalog_and_invalid_metadata_fail(self):
+        meta = {"catalog_id": "11111111-1111-1111-1111-111111111111",
+                "description": "Example", "author": "Author", "tags": ["Pack"]}
+        with self.assertRaisesRegex(ValueError, "missing"):
+            validate_assets({"Example": meta}, {})
+        validate_assets({"Example": meta}, {meta["catalog_id"]: "Example"})
+        meta["tags"] = "Pack"
+        with self.assertRaisesRegex(ValueError, "tags"):
+            validate_assets({"Example": meta}, {meta["catalog_id"]: "Example"})
+
+    def test_defaults_rename_and_nonasset_metadata(self):
+        group = type("Example", (), {"__module__": "my_pack.example", "_name": "New",
+                                    "_tree_properties": {"description": "Example"}})
+        assets = reconcile_assets({"New": group}, {}, "my_pack", author="Author", tags=["Pack"])
+        self.assertEqual(assets["New"]["author"], "Author")
+        self.assertEqual(assets["New"]["tags"], ["Pack"])
+        previous = {"Old": {"module": "example", "class": "Example", "custom": "keep"}}
+        renamed = reconcile_assets({"New": group}, previous, "my_pack")
+        self.assertEqual(renamed["New"]["custom"], "keep")
+        self.assertNotIn("catalog_id", renamed["New"])
+
+    def test_discovery_rejects_duplicate_names(self):
+        base = type("Base", (), {})
+        package = types.ModuleType("fake_pack")
+        package.__path__ = []
+        package.A = type("A", (base,), {"__module__": "fake_pack", "_name": "Same"})
+        package.B = type("B", (base,), {"__module__": "fake_pack", "_name": "Same"})
+        with patch.dict(sys.modules, {"fake_pack": package}):
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                discover_groups("fake_pack", base)

@@ -41,9 +41,10 @@ import bpy
 
 # Folder with this script and node_reference.py. Blender's text editor doesn't give
 # a real __file__ for text blocks inside the .blend; set this path in that case.
-TOOLS_DIR = r"T:\Art\Blender Projects\Gumroad Products\a3d_procgen_toolkit\tools"
-_TOOLS = Path(TOOLS_DIR or Path(__file__).resolve().parent)
+TOOLS_DIR = ""
+_TOOLS = Path(TOOLS_DIR or (Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd() / "tools"))
 sys.path.insert(0, str(_TOOLS))
+from project_config import CONFIG
 import reference
 import node_reference
 importlib.reload(reference)  # pick up edits when re-run in the same Blender session
@@ -53,9 +54,9 @@ from node_reference import UNCATEGORIZED
 # ---------------------------------------------------------------------------
 # Defaults (edit these, or override from the command line after "--")
 # ---------------------------------------------------------------------------
-ROOT = _TOOLS.parent
-REFERENCE_PATH = str(ROOT / "Node Reference.md")  # "//" = folder of the .blend
-EXCLUDE_NAMES = []     # exact node group names to skip
+ROOT = CONFIG.root
+REFERENCE_PATH = str(CONFIG.path("reference"))  # "//" = folder of the .blend
+EXCLUDE_NAMES = CONFIG.data["documentation"]["exclude"]     # exact node group names to skip
 ONLY_EMPTY = False     # True = never overwrite a description that already exists
 DRY_RUN = False        # True = report only, change nothing
 SAVE = False           # True = save the .blend when done

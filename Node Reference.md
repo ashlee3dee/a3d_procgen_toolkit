@@ -4,7 +4,7 @@
 
 **Description**
 
-Applies a selectable math operation to two values, then raises the result to a given exponent.
+Combines two values with a math operation, then raises the result to a power.
 
 **Inputs**
 
@@ -21,7 +21,7 @@ Applies a selectable math operation to two values, then raises the result to a g
 
 **Description**
 
-Raises inputs A and B to a given exponent before combining them with a selectable math operation.
+Raises two values to a power before combining them with a math operation.
 
 **Inputs**
 
@@ -38,7 +38,7 @@ Raises inputs A and B to a given exponent before combining them with a selectabl
 
 **Description**
 
-Computes the angle in radians between two input vectors.
+Computes the angle in radians between two vectors.
 
 **Inputs**
 
@@ -47,13 +47,13 @@ Computes the angle in radians between two input vectors.
 
 **Outputs**
 
-- Radians `Float`: Angle between the vectors in radians
+- Radians `Float`: Unsigned angle in [0, pi]; zero when either vector has zero length
 
 ### A3D_Angle to Vector
 
 **Description**
 
-Converts a 2D angle (radians) into a unit direction vector.
+Converts an angle in radians into a unit direction vector in the XY plane.
 
 **Inputs**
 
@@ -67,7 +67,7 @@ Converts a 2D angle (radians) into a unit direction vector.
 
 **Description**
 
-Determines which world axis (X, Y, or Z) a given vector is most closely aligned to, within an epsilon tolerance, and outputs boolean results per axis.
+Tests whether a vector is aligned with each coordinate axis.
 
 **Inputs**
 
@@ -84,7 +84,7 @@ Determines which world axis (X, Y, or Z) a given vector is most closely aligned 
 
 **Description**
 
-A menu-driven axis picker that outputs a unit vector for the selected X, Y, or Z axis, with an invert option.
+Returns a unit vector along a coordinate axis.
 
 **Inputs**
 
@@ -99,7 +99,7 @@ A menu-driven axis picker that outputs a unit vector for the selected X, Y, or Z
 
 **Description**
 
-Computes the position and velocity of a point along a ballistic (projectile) trajectory at a given time, from an initial position, initial velocity, and gravity vector.
+Evaluates a projectile's position and velocity along a ballistic trajectory.
 
 **Inputs**
 
@@ -117,7 +117,7 @@ Computes the position and velocity of a point along a ballistic (projectile) tra
 
 **Description**
 
-Evaluates a Gaussian (normal distribution) bell curve for an input value, given a mean and standard deviation.
+Evaluates a Gaussian bell curve.
 
 **Inputs**
 
@@ -133,7 +133,7 @@ Evaluates a Gaussian (normal distribution) bell curve for an input value, given 
 
 **Description**
 
-Reflects an incoming velocity off a plane defined by a normal, with restitution controlling bounce energy retention and friction damping the tangential component.
+Reflects velocity off a surface with energy loss from bounce and friction.
 
 **Inputs**
 
@@ -150,7 +150,7 @@ Reflects an incoming velocity off a plane defined by a normal, with restitution 
 
 **Description**
 
-Clamps each component of a vector independently between corresponding min and max vectors.
+Clamps each vector component between corresponding bounds.
 
 **Inputs**
 
@@ -180,24 +180,25 @@ Computes the cotangent of an angle in radians.
 
 **Description**
 
-Numerically differentiates a function closure at a point X using a finite-difference delta, returning the local slope and Y-intercept of the tangent line.
+Approximates a function's derivative and tangent line using finite differences.
 
 **Inputs**
 
 - Function Closure `Closure`: Function to differentiate
 - X `Float`: Point to evaluate the slope at
-- Delta `Float`: Step size for the finite difference
+- Delta `Float`: Forward-difference step size; values below 1e-6 use 1e-6
 
 **Outputs**
 
 - Slope `Float`: Slope of the tangent line at X
 - Y Intercept `Float`: Y intercept of the tangent line
+- Value `Float`: Function value f(X), before taking the derivative
 
 ### A3D_Distance From Axis
 
 **Description**
 
-Computes the perpendicular distance from a position to an infinite axis defined by an origin and direction.
+Computes the perpendicular distance from a position to an infinite axis.
 
 **Inputs**
 
@@ -213,24 +214,24 @@ Computes the perpendicular distance from a position to an infinite axis defined 
 
 **Description**
 
-Computes the signed distance from a position to a plane defined by an origin and two in-plane axis vectors.
+Computes the signed distance from a position to a plane.
 
 **Inputs**
 
 - Position `Vector`: Position to measure from
 - Origin `Vector`: Origin of the plane
 - U Axis `Vector`: First in-plane axis
-- V Axis `Vector`: Second in-plane axis
+- V Axis `Vector`: Second in-plane axis; need not be perpendicular to U
 
 **Outputs**
 
-- Distance `Float`: Signed distance from the position to the plane
+- Distance `Float`: Signed distance, positive along U cross V; zero for parallel or zero axes
 
 ### A3D_Golden Ratio
 
 **Description**
 
-Outputs the constant φ (the golden ratio, ≈1.618) for use in proportion-driven procedural setups.
+Returns the golden ratio constant.
 
 **Inputs**
 
@@ -238,11 +239,31 @@ Outputs the constant φ (the golden ratio, ≈1.618) for use in proportion-drive
 
 - Phi `Float`: The golden ratio, approximately 1.618
 
+### A3D_Ground Impact Solve
+
+**Description**
+
+Computes when and where a ballistic trajectory intersects a plane.
+
+**Inputs**
+
+- Initial Position `Vector`: Position at launch
+- Initial Velocity `Vector`: Velocity at launch
+- Gravity `Vector`: Gravity acceleration vector
+- Plane Point `Vector`: Point on the plane
+- Plane Normal `Vector`: Normal of the plane
+
+**Outputs**
+
+- Impact Time `Float`: Time until the trajectory reaches the plane
+- Impact Position `Vector`: Position where the trajectory reaches the plane
+- Impact Velocity `Vector`: Velocity at the moment of impact
+
 ### A3D_Integer Clamp
 
 **Description**
 
-Clamps an integer value between a minimum and maximum.
+Clamps an integer between lower and upper bounds.
 
 **Inputs**
 
@@ -258,7 +279,7 @@ Clamps an integer value between a minimum and maximum.
 
 **Description**
 
-Converts a midpoint-and-range pair into explicit min/max bounds.
+Converts a midpoint and range into lower and upper bounds.
 
 **Inputs**
 
@@ -274,7 +295,7 @@ Converts a midpoint-and-range pair into explicit min/max bounds.
 
 **Description**
 
-Solves a system of equations for a root using multivariate Newton's method, iterating from an initial guess with a configurable step size and function closure.
+Approximates a root of a system of equations using Newton's method.
 
 **Inputs**
 
@@ -291,7 +312,7 @@ Solves a system of equations for a root using multivariate Newton's method, iter
 
 **Description**
 
-Computes the normal vector of the plane defined by three points.
+Computes the normal of a plane defined by three points.
 
 **Inputs**
 
@@ -307,7 +328,7 @@ Computes the normal vector of the plane defined by three points.
 
 **Description**
 
-Constructs a line segment of a given length from a point-slope definition (X, Y, slope), returning its start and end points.
+Constructs a line segment from a point and slope.
 
 **Inputs**
 
@@ -325,7 +346,7 @@ Constructs a line segment of a given length from a point-slope definition (X, Y,
 
 **Description**
 
-Splits the 3x3 part of a matrix into a rotation and a symmetric stretch, so that Matrix = Rotation x Stretch.
+Decomposes a matrix's linear transform into rotation and symmetric stretch.
 
 **Inputs**
 
@@ -341,7 +362,7 @@ Splits the 3x3 part of a matrix into a rotation and a symmetric stretch, so that
 
 **Description**
 
-Rounds a value to a multiple of the absolute step size using Round, Ceil, or Floor. Round chooses the nearest multiple, with halfway ties toward positive infinity; Ceil rounds upward and Floor downward. A zero step leaves the value unchanged.
+Rounds a value to a multiple of a step size.
 
 **Inputs**
 
@@ -357,15 +378,15 @@ Rounds a value to a multiple of the absolute step size using Round, Ceil, or Flo
 
 **Description**
 
-Solves for a root of a single-variable function closure using Newton's method, iterating from an initial guess with a configurable epsilon and step size, and reporting convergence.
+Approximates a root of a single-variable function using Newton's method.
 
 **Inputs**
 
 - Function Closure `Closure`: Function to find the root of
 - Iterations `Integer`: Number of Newton iterations
 - Initial Guess `Float`: Starting value for the search
-- Epsilon `Float`: Tolerance used to test convergence
-- Step Size `Float`: Scale of each Newton step
+- Epsilon `Float`: Maximum absolute function value for convergence
+- Step Size `Float`: Forward-difference step for the derivative; minimum effective value is 1e-6
 
 **Outputs**
 
@@ -376,7 +397,7 @@ Solves for a root of a single-variable function closure using Newton's method, i
 
 **Description**
 
-Converts a 2D vector into its angle in radians.
+Converts an XY direction vector into an angle in radians.
 
 **Inputs**
 
@@ -386,31 +407,29 @@ Converts a 2D vector into its angle in radians.
 
 - Radians `Float`: Angle of the vector in radians
 
-### A3D_Wiggle
+## Geometry Generation & Distribution
+
+### A3D_Cull Dead End Roads
 
 **Description**
 
-Applies a physics-driven jiggle to a mesh using the motion of the object.
+Removes dead-end road branches up to their first junction while preserving loops and connections between junctions.
 
 **Inputs**
 
-- Geometry `Geometry`: The mesh to apply the wiggle to
-- Influence `Float`: Per-point strength of the wobble
-- Damping `Float`: How quickly the oscillation dies out
-- Frequency `Float`: How fast the mesh oscillates, in Hz
-- Gravity `Vector`: Constant acceleration in world space
+- Mesh `Geometry`: Undirected road network represented by mesh vertices and edges (without faces; crossings must share a vertex)
+- Cull Standalone Chains `Boolean`: Remove disconnected open road chains that have no junction (e.g. a single edge or an unbranched polyline)
+- Remove Loose Vertices `Boolean`: Remove vertices that have no remaining incident edges after culling
 
 **Outputs**
 
-- Geometry `Geometry`: The input geometry with the simulated wobble applied to its point positions.
-
-## Geometry Generation & Distribution
+- Mesh `Geometry`: Mesh without terminal road chains
 
 ### A3D_Dodecahedron
 
 **Description**
 
-Generates a regular dodecahedron mesh of a given radius, built from a convex hull of instanced pentagonal faces.
+Generates a regular dodecahedron mesh.
 
 **Inputs**
 
@@ -420,11 +439,26 @@ Generates a regular dodecahedron mesh of a given radius, built from a convex hul
 
 - Mesh `Geometry`: Generated dodecahedron mesh
 
+### A3D_Extract Graph Lots
+
+**Description**
+
+Extracts closed lot outlines from an XY road graph while preserving source vertex heights. Crossings must be joined at shared vertices; disconnected stacked networks remain independent.
+
+**Inputs**
+
+- Network `Geometry`: Road network as mesh vertices and edges, embedded without crossings in XY within each connected network. Source vertex Z is retained; disconnected networks may overlap in XY at different elevations
+- Minimum Area `Float`: Discard zero-area and very small bounded faces
+
+**Outputs**
+
+- Lot Boundaries `Geometry`: One cyclic poly spline per bounded XY lot, with each point at its original graph vertex height
+
 ### A3D_Fermat Spiral
 
 **Description**
 
-Generates a set of points arranged in a Fermat (golden-angle) spiral, controlled by point count and a scaling factor. Commonly used for even radial packing.
+Distributes points in a Fermat spiral for even radial packing.
 
 **Inputs**
 
@@ -439,7 +473,7 @@ Generates a set of points arranged in a Fermat (golden-angle) spiral, controlled
 
 **Description**
 
-Displaces curve points into a helical pattern around the curve's path, driven by frequency, amplitude, and phase.
+Deforms a curve into a helical pattern around its path.
 
 **Inputs**
 
@@ -453,15 +487,80 @@ Displaces curve points into a helical pattern around the curve's path, driven by
 
 - Curves `Geometry`: Curves displaced into a helix
 
+### A3D_Junction Angular Relax
+
+**Description**
+
+Moves road-network vertices to widen sharp junction angles while preserving connectivity and height.
+
+**Inputs**
+
+- Mesh `Geometry`: Undirected road network: mesh edges and vertices
+- Iterations `Integer`: Number of vertex-position relaxation steps
+- Minimum Angle `Float`: XY angular gap target (locally capped by junction degree)
+- Strength `Float`: Damped angular-gradient displacement per iteration
+- Equalization `Float`: Secondary pressure toward evenly spaced incident edges
+- Maximum Step `Float`: Maximum movement each step relative to shortest incident XY edge
+- Anchor `Float`: Pull vertices back toward their original XY positions
+- Pin Endpoints `Boolean`: Keep vertices of degree 0 or 1 fixed
+
+**Outputs**
+
+- Mesh `Geometry`: Input mesh with updated XY vertex positions
+
+### A3D_L System Road Network
+
+**Description**
+
+Grows a connected planar road graph with flow guidance and clipping to closed XY lots. Feed back Road Graph and Active Tips for simulation; growth counters persist as internal attributes on Road Graph.
+
+**Inputs**
+
+- Road Graph `Geometry`: Previous connected road mesh (empty to initialize)
+- Active Tips `Geometry`: Previous turtle point cloud (empty to initialize)
+- Boundary Curve `Geometry`: Optional closed planar XY lot outline (with holes if needed); empty uses Max Radius
+- Iterations `Integer`: Proposals per group evaluation; 1 for one sim substep, N for batch growth
+- Boundary Setback `Float`: Spatial FLOAT field sampled on the active tip
+- Use Origin `Boolean`: Use Origin if inside the lot; otherwise automatically seed inside a filled triangle
+- Segment Length `Float`: Spatial FLOAT field sampled on the active tip (supports Position/Noise Texture)
+- Branch Probability `Float`: Spatial FLOAT field (0..1) sampled on the active tip
+- Turn Angle `Float`: Spatial FLOAT field sampled on the active tip; maximum heading jitter
+- Branch Angle `Float`: Spatial FLOAT field sampled on the active tip; branch deviation
+- Max Branch Depth `Integer`: Spatial INTEGER field sampled on the active tip
+- Max Radius `Float`: Spatial FLOAT field sampled on the active tip; used when lot is empty
+- Snap Distance `Float`: Spatial FLOAT field sampled on the active tip
+- Weld Tolerance `Float`: Spatial FLOAT field sampled on the active tip; usually keep uniform and small
+- Minimum Road Length `Float`: Minimum length of each accepted segment; spatial field sampled at tip
+- Minimum Branch Spacing `Float`: Minimum traveled distance since the previous branch; spatial field sampled at tip
+- Minimum Junction Spacing `Float`: Minimum XY separation between newly created and existing junctions; spatial field sampled at tip
+- Origin `Vector`: XY center for unbounded growth, or the requested interior lot seed when Use Origin is enabled
+- Seed `Integer`: Deterministic seed for turns and branch decisions
+- Flow Geometry `Geometry`: Optional mesh/points for flow sampling; empty evaluates flow at growth position
+- Flow Direction `Vector`: Vector field evaluated at growth position, or sampled from Flow Geometry
+- Flow Weight `Float`: Optional spatial weight field evaluated in the same flow context
+- Flow Strength `Float`: Spatial FLOAT field sampled on active tip; 0 = no steering, 1 = full steering
+- Cross Field `Boolean`: Choose among both perpendicular road families (+/- flow, +/- rotated flow)
+- Smooth Flow `Boolean`: Interpolate mesh-face guide values; fall back to nearest point
+
+**Outputs**
+
+- Road Graph `Geometry`: Connected mesh edges and junction vertices
+- Active Tips `Geometry`: Growth fronts remaining after Iterations proposals
+- Did Insert `Boolean`: At least one proposal succeeded in this call
+- Has Active Tips `Boolean`: True while active growth fronts remain
+- Connected Components `Integer`: Should be 1 for nonempty connected mesh
+- Road Level `Integer`: Road branch depth on mesh edge domain
+- Is Junction `Boolean`: True for vertices with 3 or more incident edges
+
 ### A3D_Lot Subdivision
 
 **Description**
 
-Recursively partitions closed polygon curves into 2D lots and filled faces at Z = 0; input height is discarded. Keep future subdivision operations in XY, without capturing or restoring height. Require Frontage reuses Curve Frontage to search balanced, compact cuts with access to each source polygon's original boundary (all outer edges count as roads). Min Area, Min Frontage and Max Depth may leave oversized lots. Concave polygons are supported; holes are not.
+Recursively divides horizontal polygons into smaller lots at their original elevations, optionally preserving boundary access. Holes are not supported.
 
 **Inputs**
 
-- Curve `Geometry`: Closed polygon curves. Each curve is an independent polygon without holes. Input Z is discarded before all processing
+- Curve `Geometry`: Horizontal polygon curves or mesh boundaries. Each outline is independent without holes and retains its constant Z elevation
 - Max Area `Float`: Target maximum lot area. Lots may remain larger when Min Area, Min Frontage or Max Depth prevents a valid split
 - Min Area `Float`: Smallest lot a cut may create. Cuts that would leave a lot below this area are rejected, so a lot can stay above Max Area when no valid cut exists. Lots under twice this area are never split
 - Split Variation `Float`: Random offset of each cut from the middle of the lot. 0 always splits in half, 1 allows any cut that keeps both lots above Min Area
@@ -473,8 +572,8 @@ Recursively partitions closed polygon curves into 2D lots and filled faces at Z 
 
 **Outputs**
 
-- Lots `Geometry`: Closed counter-clockwise polygon curves at Z = 0, one per lot, with Lot ID and Source Index fields
-- Faces `Geometry`: The lots as filled n-gon faces at Z = 0, with Lot ID and Source Index fields
+- Lots `Geometry`: Closed counter-clockwise polygon curves at their source polygon elevations, one per lot, with Lot ID and Source Index fields
+- Faces `Geometry`: The lots as filled n-gon faces at their source polygon elevations, with Lot ID and Source Index fields
 - Lot ID `Integer`: Unique index of each lot. Available on both the curves and the faces
 - Source Index `Integer`: Index of the input curve each lot was cut from. Available on both the curves and the faces
 
@@ -482,7 +581,7 @@ Recursively partitions closed polygon curves into 2D lots and filled faces at Z 
 
 **Description**
 
-Generates a tube ('noodle') mesh along a curve, with adjustable scale and profile/cap resolution.
+Generates a tube mesh along a curve.
 
 **Inputs**
 
@@ -499,7 +598,7 @@ Generates a tube ('noodle') mesh along a curve, with adjustable scale and profil
 
 **Description**
 
-Fills or patches holes in a mesh's topology.
+Fills holes in a mesh.
 
 **Inputs**
 
@@ -513,7 +612,7 @@ Fills or patches holes in a mesh's topology.
 
 **Description**
 
-Builds a connective 'plexus' mesh linking nearby points based on a connectivity parameter, commonly used for network/energy-field visuals.
+Connects nearby points into a network of mesh edges.
 
 **Inputs**
 
@@ -528,7 +627,7 @@ Builds a connective 'plexus' mesh linking nearby points based on a connectivity 
 
 **Description**
 
-Creates a regular 3D lattice of points covering a bounding box, at least as large as the box and spaced by the cell size. Reports the point count along each axis, and the point at index i + SizeX * (j + SizeY * k) has lattice coordinate (i, j, k).
+Generates a regular three-dimensional point lattice covering a bounding box, with X varying fastest.
 
 **Inputs**
 
@@ -547,7 +646,7 @@ Creates a regular 3D lattice of points covering a bounding box, at least as larg
 
 **Description**
 
-Generates a quad-topology sphere (cube-projected) of a given radius and subdivision level, with a UV map output.
+Generates a sphere mesh with quad topology.
 
 **Inputs**
 
@@ -563,11 +662,11 @@ Generates a quad-topology sphere (cube-projected) of a given radius and subdivis
 
 **Description**
 
-Fills closed polygon curves with a radial street pattern: ring roads around a central plaza, crossed by straight spokes. Each polygon is laid out around its area centroid (plus Center Offset). Ring widths vary randomly, and every ring picks its own spoke count (from Block Length) and rotation, so blocks differ from ring to ring. Streets keep a constant width. Blocks are clipped to the polygon with a boolean, so concave polygons work and a block cut in two becomes two blocks. Outputs closed counter-clockwise block curves and filled faces at Z = 0, with Block ID, Source Index, Ring Index and Sector Index. Input height is discarded; holes are not supported.
+Divides horizontal polygons into city blocks at their original elevations, separated by ring roads and radial streets. Holes are not supported.
 
 **Inputs**
 
-- Curve `Geometry`: Closed polygon curves. Each curve is filled independently around its own center. Input Z is discarded
+- Curve `Geometry`: Horizontal polygon curves or mesh boundaries at arbitrary constant Z elevations. Each outline is filled independently around its own center; holes are not supported
 - Center Offset `Vector`: Moves the radial center away from each polygon's area centroid. Z is ignored
 - Plaza Radius `Float`: Radius of the first ring road's centerline. The open space inside it becomes a round plaza block. Rings close to the center lose blocks whose spoke gaps leave no room
 - Ring Spacing `Float`: Average distance between neighboring ring road centerlines
@@ -582,8 +681,8 @@ Fills closed polygon curves with a radial street pattern: ring roads around a ce
 
 **Outputs**
 
-- Blocks `Geometry`: Closed counter-clockwise block curves at Z = 0 with Block ID, Source Index, Ring Index and Sector Index fields
-- Faces `Geometry`: The blocks as filled n-gon faces at Z = 0, one mesh island per block, with the same fields
+- Blocks `Geometry`: Closed counter-clockwise block curves at their source polygon elevations with Block ID, Source Index, Ring Index and Sector Index fields
+- Faces `Geometry`: The blocks as filled n-gon faces at their source polygon elevations, one mesh island per block, with the same fields
 - Block ID `Integer`: Unique index of each block. Available on both the curves and the faces
 - Source Index `Integer`: Index of the input curve each block fills
 - Ring Index `Integer`: Ring a block lies in. 0 is the plaza, 1 the first ring outside it
@@ -593,7 +692,7 @@ Fills closed polygon curves with a radial street pattern: ring roads around a ce
 
 **Description**
 
-Generates a seeded random point within a spherical shell between a minimum and maximum radius.
+Generates a random point within a spherical shell.
 
 **Inputs**
 
@@ -610,7 +709,7 @@ Generates a seeded random point within a spherical shell between a minimum and m
 
 **Description**
 
-Generates a seeded random vector with independently ranged XY (planar) and Z (vertical) components.
+Generates a random vector with separate planar and vertical ranges.
 
 **Inputs**
 
@@ -625,31 +724,11 @@ Generates a seeded random vector with independently ranged XY (planar) and Z (ve
 
 - Vector `Vector`: Random vector
 
-### A3D_Road Mesh
-
-**Description**
-
-Generates a road surface from an undirected mesh-edge graph, with field-controlled widths, inner intersection polygons and rectangular spokes, arbitrary branch counts, and short-edge clipping diagnostics.
-
-**Inputs**
-
-- Graph `Geometry`: Undirected mesh-edge graph. Faces are ignored; crossings must share a vertex
-- Width `Float`: Full road width, evaluated on input vertices. Edge roads taper between endpoint widths; zero disables that vertex's width
-- Intersection Radius `Float`: Distance from a junction center to each spoke root, evaluated on vertices. Automatically enlarged for acute angles to fit the road width; clipped on short edges
-- Spoke Length `Float`: Length of rectangular spokes beyond the inner polygon, evaluated on vertices. Clipped proportionally with the radius when the two ends exceed 90 percent of an edge's XY length
-
-**Outputs**
-
-- Mesh `Geometry`: Roads and intersections joined and welded into a surface mesh
-- Is Intersection `Boolean`: True on intersection cores and spokes, false on edge road faces
-- Source Index `Integer`: Original input vertex index for intersections; original input edge index for road faces. Use Is Intersection to distinguish them
-- Limited `Boolean`: Requested footprint was reduced to fit a short edge. Acute junctions marked Limited may overlap because their minimum radius cannot fit
-
 ### A3D_Scatter Points
 
 **Description**
 
-Scatters points across a mesh surface using a selectable distribution mode, minimum spacing, and density falloff, returning per-point normal and rotation. When 'Use Rest Position' is True and the 'rest_position' attribute exists on the Geometry, the point positions are transferred from the un-deformed mesh to avoid popping.
+Distributes points across a mesh surface, with rest-position sampling to stabilize placement on deformed meshes.
 
 **Inputs**
 
@@ -673,17 +752,17 @@ Scatters points across a mesh surface using a selectable distribution mode, mini
 
 **Description**
 
-Computes the straight skeleton of closed planar (XY) polygon curves by simulating the shrinking wavefront and processing edge and split events. Returns the skeleton edges, with the Offset (distance inward from the outline) of each point, an Is Boundary flag on outline edges, and the two roof facets (polygon edge indices) each edge separates. Concave polygons are supported; holes are not.
+Traces the inward collapse of horizontal polygons to form straight skeletons at their original elevations. Holes are not supported.
 
 **Inputs**
 
-- Curve `Geometry`: Closed polygon curves, planar in the XY plane. Each curve is an independent polygon without holes
+- Curve `Geometry`: Horizontal polygon curves or mesh boundaries at arbitrary Z elevations. Each outline is independent and must have constant Z; holes are not supported
 - Include Boundary `Boolean`: Add the polygon outline to the skeleton. These edges have Is Boundary set
 - Tolerance `Float`: Distance below which events and points are treated as coincident. Raised automatically for large polygons to stay above float precision
 
 **Outputs**
 
-- Skeleton `Geometry`: Skeleton edges with an 'offset' point attribute and an 'is_boundary' edge attribute
+- Skeleton `Geometry`: Skeleton edges at source polygon elevations, with relative 'offset' point and 'is_boundary' edge attributes
 - Offset `Float`: Offset (time) at which each skeleton point is reached: the distance inward from the polygon outline. Use it as height for roofs
 - Facet A `Integer`: On skeleton edges, the roof facet on one side: the index of the curve point its polygon edge starts from. -1 outside the polygon
 - Facet B `Integer`: On skeleton edges, the roof facet on the other side. Outline edges have only Facet A
@@ -693,7 +772,7 @@ Computes the straight skeleton of closed planar (XY) polygon curves by simulatin
 
 **Description**
 
-Builds a roof mesh from the output of A3D_Straight Skeleton: one face per polygon edge, with heights taken from Offset times Slope. Connect the skeleton's Offset, Facet A and Facet B outputs to the matching inputs. The skeleton must include its boundary.
+Builds roof facets from a straight skeleton, adding roof rise to each polygon elevation independently.
 
 **Inputs**
 
@@ -706,14 +785,14 @@ Builds a roof mesh from the output of A3D_Straight Skeleton: one face per polygo
 
 **Outputs**
 
-- Roof `Geometry`: Roof mesh with one face per polygon edge
+- Roof `Geometry`: Roof mesh at source polygon elevation plus Offset times Slope, with one facet per polygon edge
 - Facet `Integer`: On faces, the polygon edge the face belongs to: the index of the curve point it starts from
 
 ### A3D_Tetrahedron
 
 **Description**
 
-Generates a regular tetrahedron mesh of a given radius.
+Generates a regular tetrahedron mesh.
 
 **Inputs**
 
@@ -723,38 +802,21 @@ Generates a regular tetrahedron mesh of a given radius.
 
 - Mesh `Geometry`: Generated tetrahedron mesh
 
-### A3D_Tetrahedron Volume
-
-**Description**
-
-Computes the signed volume of a tetrahedron defined by four vertices.
-
-**Inputs**
-
-- Vertex A `Vector`: First vertex of the tetrahedron
-- Vertex B `Vector`: Second vertex of the tetrahedron
-- Vertex C `Vector`: Third vertex of the tetrahedron
-- Vertex D `Vector`: Fourth vertex of the tetrahedron
-
-**Outputs**
-
-- Volume `Float`: Signed volume of the tetrahedron
-
 ### A3D_Wavefront Offset
 
 **Description**
 
-Offsets closed planar (XY) polygon curves inward (positive distance) or outward (negative distance) using the straight skeleton wavefront. Returns the curves of the wavefront loops left at that distance. Holes are not supported.
+Offsets horizontal polygon outlines with sharp corners, preserving each polygon elevation while splitting or removing collapsed loops. Holes are not supported.
 
 **Inputs**
 
-- Curve `Geometry`: Closed polygon curves, planar in the XY plane. Each curve is an independent polygon without holes
+- Curve `Geometry`: Horizontal polygon curves or mesh boundaries at arbitrary Z elevations. Each outline is independent and must have constant Z; holes are not supported
 - Distance `Float`: How far the wavefront moves from the outline before stopping. Positive values inset (shrink) the polygons, negative values outset (grow) them
 - Tolerance `Float`: Distance below which events and points are treated as coincident. Raised automatically for large polygons to stay above float precision
 
 **Outputs**
 
-- Curves `Geometry`: Closed curves of the inset loops, in the XY plane, with the same winding as the input polygons. Empty when every loop has collapsed
+- Curves `Geometry`: Closed curves of the offset loops, at their source polygon elevations, with the same winding as the input polygons. Empty when every loop has collapsed, which can only happen when insetting
 
 ## Mesh Editing & Construction
 
@@ -762,7 +824,7 @@ Offsets closed planar (XY) polygon curves inward (positive distance) or outward 
 
 **Description**
 
-Planar intersection, union, A minus B and exclusive-or without mesh booleans. Accepts closed curves or mesh boundaries, realizes instances and discards Z. Each operand uses even-odd filling, independent of winding: nested contours make holes and overlapping contours within one operand cancel. Returns triangulated faces and closed boundaries with Region ID; outer boundaries are counter-clockwise and holes clockwise. Point-only contacts stay separate regions. Curve resolution determines the polygonal approximation. Tolerance welds nearby vertices and can remove features smaller than that distance. Welding has a float32 precision floor of 1e-7 times the combined XY span. Input attributes are not preserved. Self-intersecting contours are not supported.
+Combines closed curves or mesh boundaries with boolean operations in the XY plane, supporting holes through even-odd filling.
 
 **Inputs**
 
@@ -783,7 +845,7 @@ Planar intersection, union, A minus B and exclusive-or without mesh booleans. Ac
 
 **Description**
 
-Cuts a body mesh against a tool mesh's edges along a shared plane, returning the resulting mesh along with intersection status and position for each intersected element.
+Cuts a planar mesh along the edges of a tool mesh.
 
 **Inputs**
 
@@ -803,7 +865,7 @@ Cuts a body mesh against a tool mesh's edges along a shared plane, returning the
 
 **Description**
 
-Cuts a body mesh using an arbitrary 2D tool mesh as the cutting shape, returning the cut mesh, intersection status, and intersection positions.
+Cuts a planar mesh along the shape of a tool mesh.
 
 **Inputs**
 
@@ -822,7 +884,7 @@ Cuts a body mesh using an arbitrary 2D tool mesh as the cutting shape, returning
 
 **Description**
 
-Fractures input geometry into a set of instanced cell pieces using Voronoi-style cell partitioning, with controls for fracture scale/detail/gap, remeshing, and edge-wear seeding.
+Fractures geometry into separate cell-shaped pieces.
 
 **Inputs**
 
@@ -844,24 +906,21 @@ Fractures input geometry into a set of instanced cell pieces using Voronoi-style
 
 **Description**
 
-Builds a Delaunay triangulation over the input geometry's points, with controls for minimum spacing, density falloff, boundary preservation, and inset.
+Creates a Delaunay triangulation of points in the XY plane.
 
 **Inputs**
 
-- Boundary Mesh `Geometry`: Boundary of triangulation
-- Points `Geometry`: Points to triangulate
-- Boundary Density `Float`: Spacing between points on the boundary
-- Keep Boundaries `Boolean`: Preserve the boundary of the input
+- Points `Geometry`: Input point positions (XY triangulation)
 
 **Outputs**
 
-- Geometry `Geometry`: Triangulated geometry
+- Geometry `Geometry`: Delaunay triangle mesh
 
 ### A3D_Edge Array
 
 **Description**
 
-Distributes instanced or inset geometry along selected edges at a controllable spacing/count, with per-instance scale, alignment, rotation, and randomized selection.
+Distributes repeated geometry along mesh edges.
 
 **Inputs**
 
@@ -888,7 +947,7 @@ Distributes instanced or inset geometry along selected edges at a controllable s
 
 **Description**
 
-Grows or shrinks a boolean selection outward across a chosen domain by a number of steps, with probabilistic falloff and seeded randomness.
+Grows or shrinks a selection across neighboring geometry elements.
 
 **Inputs**
 
@@ -907,7 +966,7 @@ Grows or shrinks a boolean selection outward across a chosen domain by a number 
 
 **Description**
 
-Fits closed mesh polygon loops to a frozen edge-domain target length field using simultaneous distance projections, exposing signed edge errors, validity and convergence.
+Adjusts closed mesh loops toward target edge lengths while preserving topology, centroid, and plane.
 
 **Inputs**
 
@@ -928,7 +987,7 @@ Fits closed mesh polygon loops to a frozen edge-domain target length field using
 
 **Description**
 
-Face inset operation supporting individual or grouped insets, independent thickness/depth control, and even-distance/even-depth modes, returning the inset mesh split into inner and outer face groups.
+Insets mesh faces individually or as connected regions.
 
 **Inputs**
 
@@ -950,7 +1009,7 @@ Face inset operation supporting individual or grouped insets, independent thickn
 
 **Description**
 
-Runs a closure once for every edge of the input geometry, carrying a bundle of variables from one edge to the next, and returns the processed geometry along with the final bundle.
+Processes mesh edges sequentially with a closure, carrying state between edges.
 
 **Inputs**
 
@@ -963,11 +1022,26 @@ Runs a closure once for every edge of the input geometry, carrying a bundle of v
 - Geometry `Geometry`: Geometry to process. Must contain edges.
 - Data `Bundle`: Bundle of variables that persist between edge iterations.
 
+### A3D_Linear Face Subdivision
+
+**Description**
+
+Splits faces into quads with linear Catmull-Clark interpolation, without smoothing the surface.
+
+**Inputs**
+
+- Mesh `Geometry`: Mesh to subdivide; each triangle becomes three quads and each quad becomes four per level
+- Level `Integer`: Subdivision levels; zero keeps the input mesh
+
+**Outputs**
+
+- Mesh `Geometry`: Subdivided mesh with linearly interpolated positions; face-varying attribute handling follows Subdivision Surface
+
 ### A3D_Merge by Distance
 
 **Description**
 
-Merges mesh elements within a given distance of each other, with options to limit merging to islands and to merge by group ID.
+Welds nearby mesh vertices within geometry groups.
 
 **Inputs**
 
@@ -985,7 +1059,7 @@ Merges mesh elements within a given distance of each other, with options to limi
 
 **Description**
 
-Converts a mesh into a lattice-cell structure using a selectable cell type and object, with a configurable cell size and interior band width.
+Converts a mesh into a repeating lattice-cell structure.
 
 **Inputs**
 
@@ -1003,7 +1077,7 @@ Converts a mesh into a lattice-cell structure using a selectable cell type and o
 
 **Description**
 
-Finds the minimum spanning tree of a connected mesh using Prim's algorithm, returning only the tree edges and their total weight.
+Finds a minimum-weight tree connecting all vertices of a connected mesh.
 
 **Inputs**
 
@@ -1021,7 +1095,7 @@ Finds the minimum spanning tree of a connected mesh using Prim's algorithm, retu
 
 **Description**
 
-Mirrors a mesh across chosen X/Y/Z axes, either about the origin or about a separate mirror object.
+Mirrors a mesh across coordinate planes relative to an origin or object.
 
 **Inputs**
 
@@ -1040,7 +1114,7 @@ Mirrors a mesh across chosen X/Y/Z axes, either about the origin or about a sepa
 
 **Description**
 
-Pokes (fan-triangulates from a center point) all faces in the input geometry.
+Splits mesh faces into triangle fans around their centers.
 
 **Inputs**
 
@@ -1054,7 +1128,7 @@ Pokes (fan-triangulates from a center point) all faces in the input geometry.
 
 **Description**
 
-Pokes a single face at a given position, splitting it into a triangle fan from that point.
+Splits a face into a triangle fan around a position.
 
 **Inputs**
 
@@ -1069,7 +1143,7 @@ Pokes a single face at a given position, splitting it into a triangle fan from t
 
 **Description**
 
-Randomly triangulates a subset of the mesh's faces based on a seeded probability.
+Triangulates a randomly selected subset of mesh faces.
 
 **Inputs**
 
@@ -1081,11 +1155,28 @@ Randomly triangulates a subset of the mesh's faces based on a seeded probability
 
 - Mesh `Geometry`: Mesh with some faces triangulated
 
+### A3D_Relax Positions
+
+**Description**
+
+Relaxes selected mesh or curve points toward neighbor averages while keeping unselected points fixed.
+
+**Inputs**
+
+- Geometry `Geometry`: Connected mesh or curve geometry to relax
+- Selection `Boolean`: Movable point field, evaluated on the current geometry at every iteration
+- Iterations `Integer`: Neighbor-average updates; zero leaves geometry unchanged
+- Strength `Float`: Fraction of each averaging displacement to apply
+
+**Outputs**
+
+- Geometry `Geometry`: Relaxed geometry with unchanged topology; points outside Selection stay exactly fixed
+
 ### A3D_Split Quad
 
 **Description**
 
-Splits a quad face into triangles or sub-quads along a chosen direction, by a blend factor.
+Subdivides quad faces along a chosen direction.
 
 **Inputs**
 
@@ -1097,11 +1188,28 @@ Splits a quad face into triangles or sub-quads along a chosen direction, by a bl
 
 - Mesh `Geometry`: Mesh with the quads split
 
+### A3D_Triangles to Quads
+
+**Description**
+
+Pairs mutually chosen adjacent XY triangles into convex quads while preserving protected edges and unpaired faces.
+
+**Inputs**
+
+- Mesh `Geometry`: Planar XY mesh with upward-facing triangles. Other faces are retained but never paired
+- Eligible Edge `Boolean`: EDGE field permitting a shared edge to be removed; false protects boundary or guide constraints
+- Max Angle `Float`: Largest permitted angle at either shared-edge endpoint after pairing
+
+**Outputs**
+
+- Mesh `Geometry`: Unpaired faces plus rebuilt quads. Quad vertices are unwelded; weld downstream as needed. Rebuilt faces inherit leader-face data; corner data is not preserved
+- Is Quad `Boolean`: True on output faces with four corners, including pre-existing quads
+
 ### A3D_UV Unwrap
 
 **Description**
 
-Unwraps a mesh's selected faces along seam edges using a selectable method, with margin, hole-filling, iteration, and no-flip controls.
+Unwraps mesh faces into UV coordinates along seam edges.
 
 **Inputs**
 
@@ -1121,29 +1229,92 @@ Unwraps a mesh's selected faces along seam edges using a selectable method, with
 
 ## Geometry Queries & Topology
 
+### A3D_Accumulate to Index
+
+**Description**
+
+Sums point contributions by destination index, retaining a zero-valued result for every destination.
+
+**Inputs**
+
+- Contributions `Geometry`: Point cloud of contribution records; each point may add to one destination
+- Target Index `Integer`: Destination point index; out-of-range records are ignored
+- Vector `Vector`: Vector contribution per record
+- Value `Float`: Scalar contribution per record
+- Count `Integer`: Number of destinations, including destinations receiving no contributions
+
+**Outputs**
+
+- Points `Geometry`: Count points at the origin, sorted by destination index, carrying anonymous sum fields
+- Vector `Vector`: Sum of vector contributions at this destination
+- Value `Float`: Sum of scalar contributions at this destination
+- Contributors `Integer`: Number of accepted contribution records at this destination
+
+### A3D_Angular Graph Adjacency 2D
+
+**Description**
+
+Expands mesh edges into directed rays sorted counter-clockwise around each origin vertex, with local and twin adjacency.
+
+**Inputs**
+
+- Graph `Geometry`: Mesh edge graph; source vertex heights are retained while angular ordering uses XY only
+
+**Outputs**
+
+- Rays `Geometry`: Two point records per edge, sorted by origin vertex and XY angle; zero-length edges are retained
+- Edge Index `Integer`: Source undirected mesh edge index
+- Origin `Integer`: Source vertex index at the start of this ray
+- Target `Integer`: Source vertex index at the other end of this ray
+- Direction `Vector`: Unit XY heading, or zero for a zero-length XY edge
+- Length `Float`: Length of the source edge projected into XY
+- Previous `Integer`: Previous ray at the same origin in counter-clockwise order, wrapping locally
+- Next `Integer`: Next ray at the same origin in counter-clockwise order, wrapping locally
+- Twin `Integer`: Index in Rays of the opposite directed ray belonging to the same source edge
+- Degree `Integer`: Number of rays at this origin; self-loop edges contribute twice
+
 ### A3D_Boolean Grid Check
 
 **Description**
 
-Tests a boolean value against a rectangular sub-region (width/height) of a resolution-addressed grid at a given index.
+Tests whether any boolean value is true within a rectangular grid region.
 
 **Inputs**
 
 - Index `Integer`: Index of the grid cell the sub-region is positioned at
-- Width `Integer`: Width of the sub-region in grid cells
-- Height `Integer`: Height of the sub-region in grid cells
+- Width `Integer`: Number of columns along X; zero gives an empty region
+- Height `Integer`: Number of rows along Y; zero gives an empty region
 - Boolean `Boolean`: Boolean value to test
-- Resolution `Integer`: Resolution of the grid
+- Resolution `Integer`: Vertices per side of the Y-fast square grid
 
 **Outputs**
 
 - Boolean `Boolean`: Result of the test over the sub-region
 
+### A3D_Circumcenter
+
+**Description**
+
+Computes the center and radius of a triangle's circumcircle in the XY plane.
+
+**Inputs**
+
+- A `Vector`: First triangle vertex
+- B `Vector`: Second triangle vertex
+- C `Vector`: Third triangle vertex
+- Epsilon `Float`: Minimum absolute circumcenter determinant, 2 * cross(B - A, C - A) in XY, accepted as non-degenerate
+
+**Outputs**
+
+- Center `Vector`: Triangle circumcenter in XY, with Z set to zero; A projected to XY when invalid
+- Radius `Float`: XY distance from A to the circumcenter; zero when invalid
+- Valid `Boolean`: False for degenerate or nearly collinear triangles
+
 ### A3D_Circumcircle Test
 
 **Description**
 
-Determines whether a test point lies inside, on, or outside the circumcircle defined by three points.
+Evaluates a point's position relative to a triangle's circumcircle.
 
 **Inputs**
 
@@ -1161,7 +1332,7 @@ Determines whether a test point lies inside, on, or outside the circumcircle def
 
 **Description**
 
-Measures the length of each polygon curve's edges shared with a road boundary in XY. Uses collinear segment overlap, not point proximity: touching at a corner is not frontage. Returns curve-domain Frontage Length and Has Frontage fields on the output curves.
+Measures the length of polygon edges shared with a road boundary in the XY plane.
 
 **Inputs**
 
@@ -1180,7 +1351,7 @@ Measures the length of each polygon curve's edges shared with a road boundary in
 
 **Description**
 
-Computes each element's distance to the nearest open/mesh boundary edge.
+Counts the shortest edge path from each vertex to the mesh boundary.
 
 **Inputs**
 
@@ -1194,7 +1365,7 @@ Computes each element's distance to the nearest open/mesh boundary edge.
 
 **Description**
 
-Reports whether an edge is horizontal or vertical, its direction vector, and its length, for a given edge index.
+Computes an edge's direction, length, and horizontal or vertical alignment.
 
 **Inputs**
 
@@ -1211,7 +1382,7 @@ Reports whether an edge is horizontal or vertical, its direction vector, and its
 
 **Description**
 
-Returns a sortable pair of neighboring vertex indices around a given vertex, along with the total connected vertex and face counts.
+Finds neighboring vertices and connectivity counts around a vertex.
 
 **Inputs**
 
@@ -1229,7 +1400,7 @@ Returns a sortable pair of neighboring vertex indices around a given vertex, alo
 
 **Description**
 
-Returns the position and corner index of a specific corner of a given face, offset from a weighted reference corner.
+Retrieves a corner and its position within a mesh face.
 
 **Inputs**
 
@@ -1246,19 +1417,19 @@ Returns the position and corner index of a specific corner of a given face, offs
 
 **Description**
 
-Returns the signed winding direction (+1/-1) of the current face, useful for detecting flipped normals or inconsistent topology.
+Computes each mesh face's XY winding from its ordered corners, independent of vertex index order.
 
 **Inputs**
 
 **Outputs**
 
-- Sign `Float`: Winding direction of the face, +1 or -1
+- Sign `Float`: Face-domain XY winding: +1 counter-clockwise, -1 clockwise, zero for zero projected area. Requires mesh faces
 
 ### A3D_Inside BBox
 
 **Description**
 
-Tests whether a position lies inside the bounding box of the input geometry.
+Tests whether a position lies inside a geometry bounding box.
 
 **Inputs**
 
@@ -1273,7 +1444,7 @@ Tests whether a position lies inside the bounding box of the input geometry.
 
 **Description**
 
-Tests whether a position lies inside a camera's view frustum, with configurable padding.
+Tests whether a position lies inside a camera's view frustum.
 
 **Inputs**
 
@@ -1291,7 +1462,7 @@ Tests whether a position lies inside a camera's view frustum, with configurable 
 
 **Description**
 
-An earlier frustum-containment test driven by explicit render resolution, padding, and camera FOV rather than direct camera data.
+Tests camera-frustum containment from explicit field-of-view and render dimensions.
 
 **Inputs**
 
@@ -1312,7 +1483,7 @@ An earlier frustum-containment test driven by explicit render resolution, paddin
 
 **Description**
 
-Tests whether a position lies inside a prism volume defined by four reference points.
+Tests whether a position lies inside a prism defined by four reference points.
 
 **Inputs**
 
@@ -1330,7 +1501,7 @@ Tests whether a position lies inside a prism volume defined by four reference po
 
 **Description**
 
-Tests whether a position lies inside the bounds of a specific quad face.
+Tests whether a position lies within a quad face.
 
 **Inputs**
 
@@ -1345,7 +1516,7 @@ Tests whether a position lies inside the bounds of a specific quad face.
 
 **Description**
 
-Tests whether a position lies inside a rectangle defined by three of its corner vertices.
+Tests whether a position lies inside a rectangle defined by three corners.
 
 **Inputs**
 
@@ -1362,7 +1533,7 @@ Tests whether a position lies inside a rectangle defined by three of its corner 
 
 **Description**
 
-Returns a boolean selection marking the largest connected mesh island.
+Selects the largest connected mesh island.
 
 **Inputs**
 
@@ -1370,11 +1541,35 @@ Returns a boolean selection marking the largest connected mesh island.
 
 - Boolean `Boolean`: Is the largest mesh island
 
+### A3D_Largest Rectangle
+
+**Description**
+
+Approximates the largest rotated rectangle that fits inside a closed XY outline, including holes.
+
+**Inputs**
+
+- Curve `Geometry`: Closed curve(s), planar in the XY plane. Smooth curves are evaluated first, so a low resolution keeps this fast
+- Position Samples `Integer`: Candidate centres per axis in the first pass, laid out over the curve's bounding box
+- Angle Samples `Integer`: Candidate rotations in the first pass, spread over 90 degrees
+- Aspect Samples `Integer`: Candidate width/height ratios in the first pass
+- Max Aspect Ratio `Float`: Most elongated rectangle considered, as long side / short side. 1 only searches squares
+- Refine Steps `Integer`: Extra passes that shrink the search window around the best candidate so far. Each pass tightens the result
+
+**Outputs**
+
+- Rectangle `Geometry`: The rectangle as a cyclic 4-point curve. Zero sized when no rectangle fits
+- Area `Float`: Area of the rectangle
+- Width `Float`: Length of the rectangle along its local X axis
+- Height `Float`: Length of the rectangle along its local Y axis
+- Center `Vector`: Centre of the rectangle. Z is the middle of the curve's bounding box
+- Angle `Float`: Rotation of the rectangle around Z
+
 ### A3D_Line Intersect
 
 **Description**
 
-Tests whether two line segments (each defined by two endpoints) intersect.
+Tests whether two line segments intersect.
 
 **Inputs**
 
@@ -1391,7 +1586,7 @@ Tests whether two line segments (each defined by two endpoints) intersect.
 
 **Description**
 
-Computes the intersection point of two line segments (each defined by two endpoints), assuming they intersect.
+Computes the intersection position of two intersecting line segments.
 
 **Inputs**
 
@@ -1408,7 +1603,7 @@ Computes the intersection point of two line segments (each defined by two endpoi
 
 **Description**
 
-Combines intersection testing and position calculation for two line segments into a single node, returning both whether they intersect and where.
+Tests two line segments for intersection and computes their intersection position.
 
 **Inputs**
 
@@ -1422,11 +1617,31 @@ Combines intersection testing and position calculation for two line segments int
 - Intersects `Boolean`: True if the two segments intersect
 - Intersection Position `Vector`: Point where the two segments intersect
 
+### A3D_Linked Cycle Info
+
+**Description**
+
+Labels and ranks disjoint successor-index cycles by pointer doubling, without welding their points.
+
+**Inputs**
+
+- Points `Geometry`: One mesh or point-cloud component; point order and topology are retained
+- Next Index `Integer`: Point-domain successor indices defining a permutation: disjoint directed cycles
+- Seed ID `Integer`: Unique nonnegative point labels; the minimum label chooses each cycle's root
+
+**Outputs**
+
+- Points `Geometry`: Input geometry carrying anonymous Cycle ID, Rank and Size fields; internal attributes are removed
+- Cycle ID `Integer`: Smallest Seed ID on the cycle; -1 for invalid input
+- Rank `Integer`: Number of successor steps to the root, with root rank zero; -1 for invalid input
+- Size `Integer`: Number of points in this cycle; zero for invalid input
+- Valid `Boolean`: Nonempty input, in-range successor permutation, and unique nonnegative Seed IDs
+
 ### A3D_Mesh Boundary
 
 **Description**
 
-Returns a selection of boundary edges
+Selects mesh edges that belong to exactly one face.
 
 **Inputs**
 
@@ -1438,7 +1653,7 @@ Returns a selection of boundary edges
 
 **Description**
 
-Finds the N nearest neighboring points to each input point. Writes each points index and position as 'a3d_neighbor_*'
+Finds each point's nearest neighbors and stores their indices and positions as named attributes.
 
 **Inputs**
 
@@ -1453,7 +1668,7 @@ Finds the N nearest neighboring points to each input point. Writes each points i
 
 **Description**
 
-Returns the index, radius, distance, direction, and offset of the nearest point (optionally within a group ID) to a given position.
+Samples the nearest point and its spatial relationship to a position.
 
 **Inputs**
 
@@ -1472,7 +1687,7 @@ Returns the index, radius, distance, direction, and offset of the nearest point 
 
 **Description**
 
-Returns a weighted, sortable list of a vertex's connected neighbor vertices and their total count.
+Retrieves connected neighboring vertices in weighted order.
 
 **Inputs**
 
@@ -1489,7 +1704,7 @@ Returns a weighted, sortable list of a vertex's connected neighbor vertices and 
 
 **Description**
 
-Builds an octree spatial subdivision of a point cloud between a min and max bound, iterating to the target depth.
+Organizes a point cloud into a hierarchical subdivision of cubic cells.
 
 **Inputs**
 
@@ -1506,7 +1721,7 @@ Builds an octree spatial subdivision of a point cloud between a min and max boun
 
 **Description**
 
-Returns the vertex opposite an edge in a triangle attached to that edge, with weights and a sort index to choose between the attached corners.
+Finds the opposite vertex of a triangle adjoining an edge.
 
 **Inputs**
 
@@ -1522,7 +1737,7 @@ Returns the vertex opposite an edge in a triangle attached to that edge, with we
 
 **Description**
 
-Finds the minimum-area oriented bounding rectangle of XY polygon curves or meshes by testing convex-hull edge directions. Returns its perpendicular axes and side lengths. Empty geometry returns zero sizes.
+Finds the minimum-area rotated bounding rectangle of curves or meshes in the XY plane.
 
 **Inputs**
 
@@ -1535,11 +1750,30 @@ Finds the minimum-area oriented bounding rectangle of XY polygon curves or meshe
 - Size U `Float`: Rectangle length along Axis U
 - Size V `Float`: Rectangle length along Axis V
 
+### A3D_Polygon Metrics 2D
+
+**Description**
+
+Measures signed area, centroid and winding independently on each cyclic polygon curve in XY.
+
+**Inputs**
+
+- Position `Vector`: Point-domain polygon coordinates. Z is ignored; smooth curves must be evaluated to poly splines first
+- Area Epsilon `Float`: Polygons with absolute area at or below this threshold are invalid
+
+**Outputs**
+
+- Signed Area `Float`: Curve-domain signed XY area: positive counter-clockwise, negative clockwise. Zero for open curves
+- Area `Float`: Absolute Signed Area, per curve. Nested loops are measured independently rather than subtracting holes
+- Centroid `Vector`: Area centroid at Z = 0; mean point position in XY for invalid polygons
+- Winding `Float`: Curve-domain orientation: +1 counter-clockwise, -1 clockwise, zero when invalid
+- Valid `Boolean`: Cyclic spline with at least three points and area greater than Area Epsilon; does not certify simplicity or absence of self-intersections
+
 ### A3D_Quad Corners
 
 **Description**
 
-Returns the four corner positions (A–D) of a quad face at a given offset.
+Retrieves the four corner positions of a quad face.
 
 **Inputs**
 
@@ -1552,6 +1786,23 @@ Returns the four corner positions (A–D) of a quad face at a given offset.
 - Corner B `Vector`: Position of the second corner
 - Corner C `Vector`: Position of the third corner
 - Corner D `Vector`: Position of the fourth corner
+
+### A3D_Tetrahedron Volume
+
+**Description**
+
+Computes the signed volume of a tetrahedron defined by four vertices.
+
+**Inputs**
+
+- Vertex A `Vector`: First vertex of the tetrahedron
+- Vertex B `Vector`: Second vertex of the tetrahedron
+- Vertex C `Vector`: Third vertex of the tetrahedron
+- Vertex D `Vector`: Fourth vertex of the tetrahedron
+
+**Outputs**
+
+- Volume `Float`: Signed volume of the tetrahedron
 
 ### A3D_Volume of Mesh
 
@@ -1573,7 +1824,7 @@ Computes the enclosed volume of a mesh.
 
 **Description**
 
-Fills closed 2D curves such as text with clean quads. Expects an outline already resampled to an even spacing (e.g. by A3D_Resample Curve Sharp); output quads are half that spacing and the boundary follows the input curve.
+Fills evenly resampled closed XY outlines with an all-quad mesh that follows the boundary.
 
 **Inputs**
 
@@ -1589,7 +1840,7 @@ Fills closed 2D curves such as text with clean quads. Expects an outline already
 
 **Description**
 
-Fills closed 2D curves with as few squares as possible: an adaptive quadtree of square cells, smallest along the outline and doubling in size towards the inside. Neighbouring cells never differ by more than one size, and a coarse cell next to finer ones is split by a small transition template (quads plus at most one triangle) that includes the fine cells' extra vertices, so the seams between sizes are welded with no T-junctions. Fit Outline fills the gap between the squares and the curve with a band of quads and triangles: the outline is resampled at Cell Size with sharp corners kept, the gap is triangulated and neighbouring triangles are paired into quads. Works in the XY plane like Fill Curve.
+Fills closed XY outlines with an adaptive mesh of square cells that grow larger toward the interior.
 
 **Inputs**
 
@@ -1610,7 +1861,7 @@ Fills closed 2D curves with as few squares as possible: an adaptive quadtree of 
 
 **Description**
 
-Relaxes a curve's selected control points into a catenary (hanging-chain) shape based on a stiffness parameter. Useful for cables, ropes, and chains.
+Shapes a curve into a hanging-chain profile.
 
 **Inputs**
 
@@ -1622,11 +1873,28 @@ Relaxes a curve's selected control points into a catenary (hanging-chain) shape 
 
 - Curve `Geometry`: Curve with a catenary shape
 
+### A3D_Collect Planar Outlines
+
+**Description**
+
+Collects curves and open mesh edges into XY outlines, with optional curve evaluation and polygon conversion.
+
+**Inputs**
+
+- Geometry `Geometry`: Curves, meshes and instances. Mesh edges with fewer than two faces are included; isolated points are ignored
+- Evaluate Curves `Boolean`: Resample smooth curves to evaluated points before flattening
+- Polygonize Curves `Boolean`: Convert curves through an edge mesh to poly splines, matching planar boolean preparation. Evaluates smooth curves and may change attributes
+
+**Outputs**
+
+- Curves `Geometry`: Collected curves at Z = 0. Open inputs remain open; no closing, welding, winding correction or hole classification is performed
+- Edges `Geometry`: The collected outlines converted to an edge mesh at Z = 0
+
 ### A3D_Conform To Surface
 
 **Description**
 
-Snaps or projects a mesh's selected vertices onto a target surface mesh within a snapping distance, with an additional surface offset.
+Snaps mesh vertices onto a target surface.
 
 **Inputs**
 
@@ -1644,7 +1912,7 @@ Snaps or projects a mesh's selected vertices onto a target surface mesh within a
 
 **Description**
 
-Deforms a mesh to conform to a target surface using a UV-space transfer map, with an optional debug output for visualizing the mapping. Input Mesh be placed within a +1 unit bounding box on the XY plane.
+Maps a mesh from the unit XY region onto a target surface through its UV coordinates.
 
 **Inputs**
 
@@ -1662,7 +1930,7 @@ Deforms a mesh to conform to a target surface using a UV-space transfer map, wit
 
 **Description**
 
-Projects an arbitrary direction vector onto a surface's tangent plane defined by a normal, keeping the result tangent to the surface.
+Projects a direction onto a surface's tangent plane.
 
 **Inputs**
 
@@ -1677,7 +1945,7 @@ Projects an arbitrary direction vector onto a surface's tangent plane defined by
 
 **Description**
 
-Grows a path of points across a surface from a starting direction, stepping and rotating with each iteration and staying offset from the surface .
+Grows a point path that follows a surface.
 
 **Inputs**
 
@@ -1696,7 +1964,7 @@ Grows a path of points across a surface from a starting direction, stepping and 
 
 **Description**
 
-Fills closed 2D boundary curves with clean quads that also follow guide curves such as roads or rivers. Guides become unbroken edge loops, meet the boundary and each other cleanly, and Guide Rows sets how many aligned rows flank each guide before the interior grid takes over.
+Fills evenly resampled closed XY outlines with an all-quad mesh whose edges follow interior guide curves.
 
 **Inputs**
 
@@ -1715,7 +1983,7 @@ Fills closed 2D boundary curves with clean quads that also follow guide curves s
 
 **Description**
 
-Converts a cyclic (closed) curve into an acyclic (open) curve while preserving its shape.
+Opens a closed curve while preserving its shape.
 
 **Inputs**
 
@@ -1729,7 +1997,7 @@ Converts a cyclic (closed) curve into an acyclic (open) curve while preserving i
 
 **Description**
 
-Packs curve geometry onto a target panel/surface using a cost-based path-growth algorithm (base cost plus per-step increment), respecting a vertex group and a maximum curve count.
+Packs curves across a target surface through cost-driven path growth.
 
 **Inputs**
 
@@ -1747,17 +2015,32 @@ Packs curve geometry onto a target panel/surface using a cost-based path-growth 
 
 - Curve `Geometry`: Packed curves
 
+### A3D_Planarize Polygons
+
+**Description**
+
+Flattens horizontal polygon outlines and records one elevation reference point per curve. Restore height by source index, never by spatial proximity.
+
+**Inputs**
+
+- Geometry `Geometry`: Horizontal curves or mesh boundaries, optionally instanced. Each outline must have constant Z. Curves precede mesh outlines; holes remain separate outlines
+
+**Outputs**
+
+- Curves `Geometry`: Outlines flattened to Z = 0, in the same order as Height Reference points. Mesh edges with fewer than two faces are collected
+- Height Reference `Geometry`: One point per collected curve in curve order. Position Z is the original first control point height; XY is zero. Sample by source curve index, not nearest position. Empty input produces no points
+
 ### A3D_Project To Plane
 
 **Description**
 
-Projects a position onto a plane defined by an origin and normal.
+Projects a position onto a plane.
 
 **Inputs**
 
 - Position `Vector`: Position to project
 - Origin `Vector`: Origin of the plane
-- Plane Normal `Vector`: Normal of the plane
+- Plane Normal `Vector`: Normal of any length; a zero normal leaves Position unchanged
 
 **Outputs**
 
@@ -1781,7 +2064,7 @@ Computes the tangent vector of a quad face.
 
 **Description**
 
-Resamples curves by length while preserving sharp corners. Each spline is split at corners sharper than the angle threshold and every run between corners is resampled with the most evenly spaced points that fit the target length, keeping corners and endpoints fixed.
+Resamples curves to approximately even spacing while preserving sharp corners and endpoints.
 
 **Inputs**
 
@@ -1798,7 +2081,7 @@ Resamples curves by length while preserving sharp corners. Each spline is split 
 
 **Description**
 
-Rolls (twists) a curve's cross-section around its tangent by a factor and tightness, with a custom roll vector and free/flip controls.
+Curls a curve into a rolled shape.
 
 **Inputs**
 
@@ -1817,7 +2100,7 @@ Rolls (twists) a curve's cross-section around its tangent by a factor and tightn
 
 **Description**
 
-Smooths a curve's control points over a number of iterations, with a selectable mode and target segment count/length.
+Smooths curve control points through repeated resampling and averaging.
 
 **Inputs**
 
@@ -1835,21 +2118,22 @@ Smooths a curve's control points over a number of iterations, with a selectable 
 
 **Description**
 
-Derives a tangential flow direction vector across a surface from an input scalar value field.
+Computes the scalar-field gradient on triangle faces, averaged onto points without discarding its magnitude.
 
 **Inputs**
 
-- Value `Float`: Scalar field to take the gradient of
+- Value `Float`: Point-domain scalar field on a triangulated mesh; triangulate n-gons first
 
 **Outputs**
 
-- Vector `Vector`: Tangential flow direction across the surface
+- Vector `Vector`: Point-domain average of incident triangle gradients; magnitude is change in Value per mesh unit
+- Direction `Vector`: Normalized Vector, pointing toward increasing Value; zero where the averaged gradient is zero
 
 ### A3D_Surface Normal
 
 **Description**
 
-Samples the surface normal of a mesh at a given position (optionally scoped by group ID), with a validity flag for out-of-bounds samples.
+Samples a mesh's surface normal at a position.
 
 **Inputs**
 
@@ -1867,7 +2151,7 @@ Samples the surface normal of a mesh at a given position (optionally scoped by g
 
 **Description**
 
-Sweeps a start and end profile curve along a path curve at a given resolution, producing a lofted mesh.
+Sweeps a changing profile along a curve to create a lofted mesh.
 
 **Inputs**
 
@@ -1885,7 +2169,7 @@ Sweeps a start and end profile curve along a path curve at a given resolution, p
 
 **Description**
 
-Generates a UV-mapped ribbon/strip mesh along a curve using a profile curve, with scale, tilt, UV method, channel-swap, camera-facing, and cap-fill controls.
+Sweeps a profile along a curve to create a UV-mapped strip.
 
 **Inputs**
 
@@ -1910,11 +2194,11 @@ Generates a UV-mapped ribbon/strip mesh along a curve using a profile curve, wit
 
 **Description**
 
-Converts a flat grid index into 2D (X, Y) coordinates for a grid of a given resolution. The inverse of Index of Grid Coordinate.
+Converts a flat square-grid index into coordinates with Y varying fastest, matching Blender Grid.
 
 **Inputs**
 
-- Resolution `Integer`: Resolution of the grid
+- Resolution `Integer`: Vertices per side of the square grid; Y varies fastest
 - Index `Integer`: Flat index into the grid
 
 **Outputs**
@@ -1926,7 +2210,7 @@ Converts a flat grid index into 2D (X, Y) coordinates for a grid of a given reso
 
 **Description**
 
-Converts a flat index into 3D (X, Y, Z) coordinates for a lattice of a given size, with X varying fastest. The inverse of Index of Lattice Coordinate.
+Converts a flat lattice index into three-dimensional coordinates, with X varying fastest.
 
 **Inputs**
 
@@ -1944,7 +2228,7 @@ Converts a flat index into 3D (X, Y, Z) coordinates for a lattice of a given siz
 
 **Description**
 
-Returns the index of the current element for a selectable geometry domain (point, edge, face, etc.), abstracting over Blender's per-domain index nodes.
+Returns element indices evaluated on a geometry domain.
 
 **Inputs**
 
@@ -1954,11 +2238,32 @@ Returns the index of the current element for a selectable geometry domain (point
 
 - Index `Integer`: Index of the selected Domain type.
 
+### A3D_Field Argmin Argmax
+
+**Description**
+
+Finds a field minimum or maximum and its lowest selected index, with deterministic ties and explicit empty-selection handling.
+
+**Inputs**
+
+- Geometry `Geometry`: One geometry component containing the requested domain; instances are not realized
+- Value `Float`: Field to minimize or maximize on the chosen domain. Nonfinite values are ignored
+- Selection `Boolean`: Eligible elements on the chosen domain
+- Domain `Menu`: Domain on which Value and Selection are evaluated
+- Mode `Menu`: Find the Minimum or Maximum selected finite value
+- Tie Tolerance `Float`: Lowest index within this absolute distance of the true extremum wins; Value remains the true extremum
+
+**Outputs**
+
+- Index `Integer`: Lowest eligible index within Tie Tolerance of the extremum; -1 when Found is false
+- Value `Float`: True selected minimum or maximum, or zero when Found is false. With nonzero Tie Tolerance, the winning index's value may differ
+- Found `Boolean`: At least one finite selected value exists on the requested domain
+
 ### A3D_Gaussian Curvature
 
 **Description**
 
-Estimates per-vertex Gaussian curvature via angle defect (the deviation of the sum of incident face angles from 2π), for curvature-driven shading or deformation.
+Estimates Gaussian curvature at mesh vertices from the angles of incident faces.
 
 **Inputs**
 
@@ -1970,53 +2275,53 @@ Estimates per-vertex Gaussian curvature via angle defect (the deviation of the s
 
 **Description**
 
-Samples a 3×3 neighborhood of float values around a given index in a resolution-addressed grid, returning each row of neighboring values.
+Samples a 3-by-3 neighborhood of float values on a two-dimensional grid.
 
 **Inputs**
 
-- Resolution `Integer`: Number of vertices in the X direction
-- Value `Float`: Float value to sample the neighbors of
+- Resolution `Integer`: Vertices per side of a square Y-fast Blender grid
+- Value `Float`: Point-domain field to sample at the eight neighboring grid vertices
 - Index `Integer`: Index of the center cell
 
 **Outputs**
 
-- Row 1 `Float`: Neighbor at row 1 of column 1
-- Row 2 `Float`: Neighbor at row 2 of column 1
-- Row 3 `Float`: Neighbor at row 3 of column 1
-- Row 1 `Float`: Neighbor at row 1 of column 2
-- Row 3 `Float`: Neighbor at row 3 of column 2
-- Row 1 `Float`: Neighbor at row 1 of column 3
-- Row 2 `Float`: Neighbor at row 2 of column 3
-- Row 3 `Float`: Neighbor at row 3 of column 3
+- Row 1 `Float`: Offset (-1, 1) from the center; zero outside the square grid
+- Row 2 `Float`: Offset (-1, 0) from the center; zero outside the square grid
+- Row 3 `Float`: Offset (-1, -1) from the center; zero outside the square grid
+- Row 1 `Float`: Offset (0, 1) from the center; zero outside the square grid
+- Row 3 `Float`: Offset (0, -1) from the center; zero outside the square grid
+- Row 1 `Float`: Offset (1, 1) from the center; zero outside the square grid
+- Row 2 `Float`: Offset (1, 0) from the center; zero outside the square grid
+- Row 3 `Float`: Offset (1, -1) from the center; zero outside the square grid
 
 ### A3D_Grid Integer Neighbors 2D
 
 **Description**
 
-Samples a 3×3 neighborhood of integer values around a given index in a resolution-addressed grid, returning each row of neighboring values.
+Samples a 3-by-3 neighborhood of integer values on a two-dimensional grid.
 
 **Inputs**
 
-- Resolution `Integer`: Number of vertices in the X direction
-- Value `Integer`: Integer value to sample the neighbors of
+- Resolution `Integer`: Vertices per side of a square Y-fast Blender grid
+- Value `Integer`: Point-domain field to sample at the eight neighboring grid vertices
 - Index `Integer`: Index of the center cell
 
 **Outputs**
 
-- Row 1 `Integer`: Neighbor at row 1 of column 1
-- Row 2 `Integer`: Neighbor at row 2 of column 1
-- Row 3 `Integer`: Neighbor at row 3 of column 1
-- Row 1 `Integer`: Neighbor at row 1 of column 2
-- Row 3 `Integer`: Neighbor at row 3 of column 2
-- Row 1 `Integer`: Neighbor at row 1 of column 3
-- Row 2 `Integer`: Neighbor at row 2 of column 3
-- Row 3 `Integer`: Neighbor at row 3 of column 3
+- Row 1 `Integer`: Offset (-1, 1) from the center; zero outside the square grid
+- Row 2 `Integer`: Offset (-1, 0) from the center; zero outside the square grid
+- Row 3 `Integer`: Offset (-1, -1) from the center; zero outside the square grid
+- Row 1 `Integer`: Offset (0, 1) from the center; zero outside the square grid
+- Row 3 `Integer`: Offset (0, -1) from the center; zero outside the square grid
+- Row 1 `Integer`: Offset (1, 1) from the center; zero outside the square grid
+- Row 2 `Integer`: Offset (1, 0) from the center; zero outside the square grid
+- Row 3 `Integer`: Offset (1, -1) from the center; zero outside the square grid
 
 ### A3D_Grid Laplacian 2D
 
 **Description**
 
-Computes a discrete Laplacian (second-difference) of a value field across grid-connected edges, up to a maximum edge count.
+Computes the discrete Laplacian of a field across grid-connected edges.
 
 **Inputs**
 
@@ -2030,11 +2335,11 @@ Computes a discrete Laplacian (second-difference) of a value field across grid-c
 
 **Description**
 
-Builds a boolean selection over a rectangular width/height kernel positioned at an index within a resolution-addressed grid.
+Selects a rectangular region of a two-dimensional grid.
 
 **Inputs**
 
-- Resolution `Integer`: Resolution of the grid
+- Resolution `Integer`: Vertices per side of the Y-fast square grid
 - Index `Integer`: Index of the grid cell the kernel is positioned at
 - Width `Integer`: Width of the kernel in cells
 - Height `Integer`: Height of the kernel in cells
@@ -2047,30 +2352,30 @@ Builds a boolean selection over a rectangular width/height kernel positioned at 
 
 **Description**
 
-Samples a 3×3 neighborhood of vector values around a given index in a resolution-addressed grid, returning each row of neighboring values.
+Samples a 3-by-3 neighborhood of vectors on a two-dimensional grid.
 
 **Inputs**
 
-- Resolution `Integer`: Number of vertices in the X direction
-- Value `Vector`: Vector value to sample the neighbors of
+- Resolution `Integer`: Vertices per side of a square Y-fast Blender grid
+- Value `Vector`: Point-domain field to sample at the eight neighboring grid vertices
 - Index `Integer`: Index of the center cell
 
 **Outputs**
 
-- Row 1 `Vector`: Neighbor at row 1 of column 1
-- Row 2 `Vector`: Neighbor at row 2 of column 1
-- Row 3 `Vector`: Neighbor at row 3 of column 1
-- Row 1 `Vector`: Neighbor at row 1 of column 2
-- Row 3 `Vector`: Neighbor at row 3 of column 2
-- Row 1 `Vector`: Neighbor at row 1 of column 3
-- Row 2 `Vector`: Neighbor at row 2 of column 3
-- Row 3 `Vector`: Neighbor at row 3 of column 3
+- Row 1 `Vector`: Offset (-1, 1) from the center; zero outside the square grid
+- Row 2 `Vector`: Offset (-1, 0) from the center; zero outside the square grid
+- Row 3 `Vector`: Offset (-1, -1) from the center; zero outside the square grid
+- Row 1 `Vector`: Offset (0, 1) from the center; zero outside the square grid
+- Row 3 `Vector`: Offset (0, -1) from the center; zero outside the square grid
+- Row 1 `Vector`: Offset (1, 1) from the center; zero outside the square grid
+- Row 2 `Vector`: Offset (1, 0) from the center; zero outside the square grid
+- Row 3 `Vector`: Offset (1, -1) from the center; zero outside the square grid
 
 ### A3D_Harmonic Field
 
 **Description**
 
-Propagates a starting scalar value across a mesh from source points toward sink points over a number of iterations, returning both the updated mesh and its gradient field.
+Diffuses a scalar field across a mesh between source and sink points.
 
 **Inputs**
 
@@ -2089,11 +2394,11 @@ Propagates a starting scalar value across a mesh from source points toward sink 
 
 **Description**
 
-Converts 2D (X, Y) grid coordinates into a flat index for a grid of a given resolution, with an in-bounds check.
+Converts square-grid coordinates into a flat index with Y varying fastest, matching Blender Grid.
 
 **Inputs**
 
-- Resolution `Integer`: Resolution of the grid
+- Resolution `Integer`: Vertices per side of the square grid; Y varies fastest
 - X `Integer`: X coordinate in the grid
 - Y `Integer`: Y coordinate in the grid
 
@@ -2106,7 +2411,7 @@ Converts 2D (X, Y) grid coordinates into a flat index for a grid of a given reso
 
 **Description**
 
-Converts 3D (X, Y, Z) lattice coordinates into a flat index for a lattice of a given size, with X varying fastest, and checks that the coordinate is inside the lattice.
+Converts three-dimensional lattice coordinates into a flat index, with X varying fastest.
 
 **Inputs**
 
@@ -2126,7 +2431,7 @@ Converts 3D (X, Y, Z) lattice coordinates into a flat index for a lattice of a g
 
 **Description**
 
-A generalized Laplacian (connectivity-based blur) operator that works across float, integer, and vector value types over a given number of iterations.
+Returns the discrete smoothing residual Blur(Value, Iterations) minus Value for float, integer and vector fields.
 
 **Inputs**
 
@@ -2137,15 +2442,15 @@ A generalized Laplacian (connectivity-based blur) operator that works across flo
 
 **Outputs**
 
-- Value `Float`: Blurred float value
-- Integer `Integer`: Blurred integer value
-- Vector `Vector`: Blurred vector value
+- Value `Float`: Blurred float minus original float; zero for a constant field or zero iterations
+- Integer `Integer`: Blurred integer minus original integer, using integer blur rounding
+- Vector `Vector`: Blurred vector minus original vector; zero for a constant field or zero iterations
 
 ### A3D_Looping Coordinates
 
 **Description**
 
-Generates cyclically looping XYZ and W coordinates over a given loop duration, for seamless periodic animation or tiling.
+Generates seamlessly repeating coordinates for periodic animation.
 
 **Inputs**
 
@@ -2160,7 +2465,7 @@ Generates cyclically looping XYZ and W coordinates over a given loop duration, f
 
 **Description**
 
-Remaps a per-element float attribute to the 0–1 range based on the minimum and maximum values found across the field's domain.
+Remaps a float field to the zero-to-one range using its domain-wide bounds.
 
 **Inputs**
 
@@ -2175,7 +2480,7 @@ Remaps a per-element float attribute to the 0–1 range based on the minimum and
 
 **Description**
 
-Splits the current position attribute into its X, Y, and Z components.
+Separates the current position into X, Y, and Z components.
 
 **Inputs**
 
@@ -2206,7 +2511,7 @@ Computes each point's distance to the nearest UV seam.
 
 **Description**
 
-Sets a mesh's point positions directly from a named vector attribute.
+Sets mesh vertex positions from a named vector attribute.
 
 **Inputs**
 
@@ -2223,7 +2528,7 @@ Sets a mesh's point positions directly from a named vector attribute.
 
 **Description**
 
-Returns the bounding min, max, and origin of the current instance.
+Computes the bounds and origin of the current instance.
 
 **Inputs**
 
@@ -2237,7 +2542,7 @@ Returns the bounding min, max, and origin of the current instance.
 
 **Description**
 
-An earlier version of Instance Info that takes an explicit instances input rather than reading the current instance context.
+Computes instance bounds and origins from explicitly supplied instances.
 
 **Inputs**
 
@@ -2253,7 +2558,7 @@ An earlier version of Instance Info that takes an explicit instances input rathe
 
 **Description**
 
-Builds an instance transform matrix from a mesh and instance geometry, with depth, selection, and instance-index/pick-instance controls.
+Fits instances to quad faces using their corner directions and surface normals.
 
 **Inputs**
 
@@ -2272,7 +2577,7 @@ Builds an instance transform matrix from a mesh and instance geometry, with dept
 
 **Description**
 
-Instances geometry onto selected faces of a mesh, with pick-instance and instance-index controls for choosing which instance goes where.
+Places instances on mesh faces.
 
 **Inputs**
 
@@ -2290,7 +2595,7 @@ Instances geometry onto selected faces of a mesh, with pick-instance and instanc
 
 **Description**
 
-Splits geometry into separate instances by a chosen domain and group ID, with a selectable pivot point.
+Separates geometry groups into instances with independent pivots.
 
 **Inputs**
 
@@ -2309,91 +2614,91 @@ Splits geometry into separate instances by a chosen domain and group ID, with a 
 
 **Description**
 
-Domain-locked variant of A3D_Split to Instances that splits geometry into separate instances per edge, with a pivot point type and group ID.
+Separates groups of mesh edges into instances with independent pivots.
 
 **Inputs**
 
-- Pivot Point Type `Integer`: Type of pivot point of each instance
+- Pivot Point Type `Integer`: Pivot: 0 element-position average, 1 bounding-box center, 2 world origin
 - Geometry `Geometry`: Geometry to split into instances
 - Selection `Boolean`: Elements to include
 - Group ID `Integer`: Elements with the same ID go into the same instance
 
 **Outputs**
 
-- Instances `Geometry`: Generated instances
-- Group ID `Integer`: Group ID of each instance
+- Instances `Geometry`: Generated instances with the selected pivot convention
+- Group ID `Integer`: Group ID of each output instance
 
 ### A3D_Split to Instances_Face
 
 **Description**
 
-Domain-locked variant of A3D_Split to Instances that splits geometry into separate instances per face, with a pivot point type and group ID.
+Separates groups of mesh faces into instances with independent pivots.
 
 **Inputs**
 
-- Pivot Point Type `Integer`: Type of pivot point of each instance
+- Pivot Point Type `Integer`: Pivot: 0 element-position average, 1 bounding-box center, 2 world origin
 - Geometry `Geometry`: Geometry to split into instances
 - Selection `Boolean`: Elements to include
 - Group ID `Integer`: Elements with the same ID go into the same instance
 
 **Outputs**
 
-- Instances `Geometry`: Generated instances
-- Group ID `Integer`: Group ID of each instance
+- Instances `Geometry`: Generated instances with the selected pivot convention
+- Group ID `Integer`: Group ID of each output instance
 
 ### A3D_Split to Instances_Instance
 
 **Description**
 
-Domain-locked variant of A3D_Split to Instances that splits geometry into separate instances per existing instance, with a pivot point type and group ID.
+Regroups existing instances into instances with independent pivots.
 
 **Inputs**
 
-- Pivot Point Type `Integer`: Type of pivot point of each instance
+- Pivot Point Type `Integer`: Pivot: 0 element-position average, 1 bounding-box center, 2 world origin
 - Geometry `Geometry`: Geometry to split into instances
 - Selection `Boolean`: Elements to include
 - Group ID `Integer`: Elements with the same ID go into the same instance
 
 **Outputs**
 
-- Instances `Geometry`: Generated instances
-- Group ID `Integer`: Group ID of each instance
+- Instances `Geometry`: Generated instances with the selected pivot convention
+- Group ID `Integer`: Group ID of each output instance
 
 ### A3D_Split to Instances_Point
 
 **Description**
 
-Domain-locked variant of A3D_Split to Instances that splits geometry into separate instances per point, with a pivot point type and group ID.
+Separates groups of points into instances with independent pivots.
 
 **Inputs**
 
-- Pivot Point Type `Integer`: Type of pivot point of each instance
+- Pivot Point Type `Integer`: Pivot: 0 element-position average, 1 bounding-box center, 2 world origin
 - Geometry `Geometry`: Geometry to split into instances
 - Selection `Boolean`: Elements to include
 - Group ID `Integer`: Elements with the same ID go into the same instance
 
 **Outputs**
 
-- Instances `Geometry`: Generated instances
-- Group ID `Integer`: Group ID of each instance
+- Instances `Geometry`: Generated instances with the selected pivot convention
+- Group ID `Integer`: Group ID of each output instance
 
 ### A3D_Split to Instances_Spline
 
 **Description**
 
-Domain-locked variant of A3D_Split to Instances that splits geometry into separate instances per spline, with a pivot point type and group ID.
+Separates groups of curve splines into instances with independent pivots.
 
 **Inputs**
 
-- Pivot Point Type `Integer`: Type of pivot point of each instance
+- Pivot Point Type `Integer`: Pivot: 0 element-position average, 1 bounding-box center, 2 world origin
 - Geometry `Geometry`: Geometry to split into instances
 - Selection `Boolean`: Elements to include
 - Group ID `Integer`: Elements with the same ID go into the same instance
 
 **Outputs**
 
-- Instances `Geometry`: Generated instances
-- Group ID `Integer`: Group ID of each instance
+- Instances `Geometry`: Generated instances with the selected pivot convention
+- Group ID `Integer`: Group ID of each output instance
 
 ## Simulation & Dynamics
 
@@ -2401,7 +2706,7 @@ Domain-locked variant of A3D_Split to Instances that splits geometry into separa
 
 **Description**
 
-A 2D fluid solver operating on a grid, advecting velocity, pressure, density, and color fields with configurable damping and external force/collision input, for smoke and liquid style simulations.
+Simulates two-dimensional fluid flow on a grid using the Navier-Stokes equations.
 
 **Inputs**
 
@@ -2426,7 +2731,7 @@ A 2D fluid solver operating on a grid, advecting velocity, pressure, density, an
 
 **Description**
 
-Deletes Geometry on the selected Domain when `age` is greater than or equal to `max_age`. Used with other Age* nodes.
+Deletes geometry elements whose age has reached their stored maximum lifetime.
 
 **Inputs**
 
@@ -2442,7 +2747,7 @@ Deletes Geometry on the selected Domain when `age` is greater than or equal to `
 
 **Description**
 
-Write the attribute `max_age` on the selected Domain. Used with other Age* nodes.
+Stores the maximum lifetime of geometry elements for age-based culling.
 
 **Inputs**
 
@@ -2459,7 +2764,7 @@ Write the attribute `max_age` on the selected Domain. Used with other Age* nodes
 
 **Description**
 
-Increments the attribute `age` by input `Delta Time` on the selected Domain. Used with other Age* nodes.
+Advances the stored age of geometry elements by elapsed time.
 
 **Inputs**
 
@@ -2472,27 +2777,48 @@ Increments the attribute `age` by input `Delta Time` on the selected Domain. Use
 
 - Geometry `Geometry`: Geometry with the age attribute updated
 
+### A3D_ARAP Deform
+
+**Description**
+
+Deforms a mesh toward handle targets while preserving local shape with an as-rigid-as-possible solver.
+
+**Inputs**
+
+- Mesh `Geometry`: Mesh to deform. Only points connected by faces take part in the solve
+- Handles `Boolean`: Points that are moved to their target position
+- Target Position `Vector`: Where each handle point is moved to. Ignored for non-handle points
+- Pinned `Boolean`: Points that stay exactly where they are. Overrides Handles
+- Iterations `Integer`: Number of local/global ARAP iterations
+- Solver Steps `Integer`: Conjugate gradient steps per iteration for the global position solve. Dense meshes need more
+- Weights `Menu`: How each edge's rigidity is weighted: by the cotangents of its opposite angles, or equally
+
+**Outputs**
+
+- Mesh `Geometry`: The deformed mesh
+- Rotation `Rotation`: Best-fit rotation of each point's neighbourhood from rest to deformed
+
 ### A3D_Derive Velocity
 
 **Description**
 
-Derives a per-point velocity vector from the difference between a previous and current position, with damping applied.
+Computes damped displacement per step from current and previous positions, as used by Verlet integration.
 
 **Inputs**
 
 - Previous Position `Vector`: Position on the previous step
 - Position `Vector`: Current position
-- Damping `Float`: Damping applied to the velocity
+- Damping `Float`: Fraction of displacement removed: zero keeps all motion, one removes it
 
 **Outputs**
 
-- Vector `Vector`: Derived velocity
+- Vector `Vector`: Damped displacement per step, (Position - Previous Position) * (1 - Damping). Divide by elapsed seconds for velocity per second
 
 ### A3D_Geometry Motion Path
 
 **Description**
 
-Builds a trailing motion-path mesh from a set of animated points, with configurable substeps and a maximum trail age.
+Traces animated points into trailing motion paths.
 
 **Inputs**
 
@@ -2505,31 +2831,11 @@ Builds a trailing motion-path mesh from a set of animated points, with configura
 
 - Geometry `Geometry`: Generated motion path geometry
 
-### A3D_Ground Impact Solve
-
-**Description**
-
-Analytically solves for where and when a ballistic trajectory (defined by an initial position, velocity, and gravity) intersects a plane, returning the impact time, position, and velocity.
-
-**Inputs**
-
-- Initial Position `Vector`: Position at launch
-- Initial Velocity `Vector`: Velocity at launch
-- Gravity `Vector`: Gravity acceleration vector
-- Plane Point `Vector`: Point on the plane
-- Plane Normal `Vector`: Normal of the plane
-
-**Outputs**
-
-- Impact Time `Float`: Time until the trajectory reaches the plane
-- Impact Position `Vector`: Position where the trajectory reaches the plane
-- Impact Velocity `Vector`: Velocity at the moment of impact
-
 ### A3D_IK Solver
 
 **Description**
 
-Solves inverse kinematics for a chain of geometry between a start and end point (with an optional pole target), iterating to convergence.
+Fits a geometry chain between endpoints using inverse kinematics.
 
 **Inputs**
 
@@ -2547,7 +2853,7 @@ Solves inverse kinematics for a chain of geometry between a start and end point 
 
 **Description**
 
-Builds a trailing motion-path mesh tracking an object's movement over time, with configurable substeps and maximum trail age.
+Traces an object's movement into a trailing motion path.
 
 **Inputs**
 
@@ -2563,7 +2869,7 @@ Builds a trailing motion-path mesh tracking an object's movement over time, with
 
 **Description**
 
-Emits and tracks particles toward a target position with per-particle emission/tracking delay and velocity ranges plus noise-driven trajectory variation, outputting velocity and age attributes.
+Emits particles that follow varied trajectories toward a target.
 
 **Inputs**
 
@@ -2589,7 +2895,7 @@ Emits and tracks particles toward a target position with per-particle emission/t
 
 **Description**
 
-Computes the position correction vector for a point that applies an internal pressure force to the geometry, scaled by a pressure coefficient and the simulation time step.
+Computes a point's position correction from internal pressure.
 
 **Inputs**
 
@@ -2605,23 +2911,27 @@ Computes the position correction vector for a point that applies an internal pre
 
 **Description**
 
-Solves extended position-based dynamics (XPBD) edge/distance constraints for a given stiffness and tension over a maximum iteration count, returning the accumulated position correction.
+Solves mesh distance constraints with XPBD compliance and one accumulated multiplier per edge. Multipliers reset on each call, so call once per integration substep. Jacobi relaxation scales both multiplier and position increments by the inverse maximum vertex degree. Temporary attributes use the reserved _a3d_xpbd_edge_ prefix.
 
 **Inputs**
 
-- Max Iterations `Integer`: Maximum number of solver iterations
-- Stiffness `Float`: Stiffness of the edge constraints
-- Tension `Float`: Tension in the edges
+- Geometry `Geometry`: Mesh whose topology stays fixed during the constraint solve
+- Iterations `Integer`: Jacobi constraint iterations; multipliers persist between these iterations
+- Delta Time `Float`: Integration substep duration in seconds
+- Inverse Mass `Float`: Point field of inverse masses; zero fixes a point
+- Rest Length `Float`: Edge field of target lengths, evaluated before the iteration loop
+- Compliance `Float`: Edge field of inverse spring stiffness; zero is rigid
 
 **Outputs**
 
-- Accumulated Correction `Vector`: Sum of the correction vectors for the point
+- Geometry `Geometry`: Mesh after XPBD distance-constraint iterations, without temporary named attributes
+- Lambda `Float`: Edge field of total constraint multipliers from the final iteration, on the returned mesh
 
 ### A3D_Sphere Collision
 
 **Description**
 
-Tests two indexed spheres for collision, returning whether they collided, their overlap amount, and the collision normal.
+Tests two point-based spheres for overlap and computes their collision response direction.
 
 **Inputs**
 
@@ -2638,7 +2948,7 @@ Tests two indexed spheres for collision, returning whether they collided, their 
 
 **Description**
 
-Derives and writes a per-point velocity attribute across simulation steps, with damping.
+Tracks per-point velocity across simulation steps.
 
 **Inputs**
 
@@ -2652,94 +2962,148 @@ Derives and writes a per-point velocity attribute across simulation steps, with 
 - Geometry `Geometry`: Geometry with the updated velocity
 - Velocity `Vector`: Simulated velocity of each element
 
+### A3D_Wiggle
+
+**Description**
+
+Simulates mesh jiggle driven by the host object's movement.
+
+**Inputs**
+
+- Geometry `Geometry`: The mesh to apply the wiggle to
+- Influence `Float`: Per-point strength of the wobble
+- Damping `Float`: How quickly the oscillation dies out
+- Frequency `Float`: How fast the mesh oscillates, in Hz
+- Gravity `Vector`: Constant acceleration in world space
+
+**Outputs**
+
+- Geometry `Geometry`: The input geometry with the simulated wobble applied to its point positions.
+
+### A3D_XPBD Distance Constraint
+
+**Description**
+
+Evaluates one XPBD distance constraint. Returns the multiplier increment and endpoint corrections without changing geometry. Lambda is accumulated across iterations and reset for each integration substep.
+
+**Inputs**
+
+- Position A `Vector`: Current position of the first endpoint
+- Position B `Vector`: Current position of the second endpoint
+- Inverse Mass A `Float`: First endpoint inverse mass; zero makes it immobile
+- Inverse Mass B `Float`: Second endpoint inverse mass; zero makes it immobile
+- Rest Length `Float`: Target distance between endpoints
+- Compliance `Float`: Inverse spring stiffness in m/N; zero is a rigid distance constraint
+- Delta Time `Float`: Actual integration substep duration in seconds
+- Lambda `Float`: Total multiplier from earlier iterations of this integration substep
+
+**Outputs**
+
+- Delta Lambda `Float`: Multiplier increment; add it to Lambda after consistent relaxation
+- Correction A `Vector`: Position correction for endpoint A; relax by the same factor as Delta Lambda
+- Correction B `Vector`: Position correction for endpoint B; relax by the same factor as Delta Lambda
+- Edge Delta `Vector`: Unit direction from B to A times Delta Lambda; multiply by endpoint inverse mass and orientation
+
 ### A3D_XPBD Solver
 
 **Description**
 
-A full extended position-based dynamics (XPBD) cloth/soft-body solver. Supports fixed points, external force, damping, stretch stiffness, pretension, pressure, friction, and mesh collision, with pre/post-solve closures for custom constraint injection.
+Simulates a constant-topology mesh in world space using compliant XPBD distance constraints, true time substeps and persistent velocity. Stretch Compliance replaces Stretch Stiffness; Substeps now divides frame time, while Solver Iterations controls projections. Closure signatures use Geometry, Velocity and Delta Time. Pressure and contact friction remain geometric corrections, not compliant volume or Coulomb constraints.
 
 **Inputs**
 
 - Geometry `Geometry`: Geometry to simulate
-- Substeps `Integer`: Quality of simulation
+- Substeps `Integer`: Actual integration steps per frame; each uses frame Delta Time divided by Substeps
+- Solver Iterations `Integer`: XPBD distance projections per integration substep
 - Fixed Points `Boolean`: Which points are fixed/immobile
 - Animated `Boolean`: Are fixed points animated/updating every frame (use for rigs)
-- External Force `Vector`: External force acting on simulation
-- Damping `Float`: Velocity reduction (recommended >0)
-- Stretch Stiffness `Float`: How much the rope resists stretching. High values require higher steps
-- Pretension `Float`: Tension in the rope before simulation. Helps keep ropes stiff
-- Pre Solve Closure `Closure`: Closure run before each solve step
-- Post Solve Closure `Closure`: Closure run after each solve step
+- Initial Velocity `Vector`: Initial point velocity in world-space distance units per second
+- Inverse Mass `Float`: Point inverse mass for distance constraints; zero makes a point immobile
+- External Force `Vector`: World-space acceleration per second squared, independent of mass
+- Damping `Float`: Fraction of velocity removed per frame, distributed over Substeps
+- Stretch Compliance `Float`: Edge field of inverse spring stiffness in m/N; zero is rigid, larger is softer
+- Pretension `Float`: Fraction removed from initial edge lengths; zero preserves the rest shape
+- Pre Solve Closure `Closure`: Before each frame: Geometry and Velocity in world space, Delta Time in seconds; keep point order and topology unchanged
+- Post Solve Closure `Closure`: After each frame: Geometry and Velocity in world space, Delta Time in seconds; return Velocity when changing motion
 - Pressure `Boolean`: Enable pressure forces
 - Pressure Coefficient `Float`: Strength of the pressure force
 - Friction `Boolean`: Enable friction
-- Friction Coefficient `Float`: Strength of the friction
+- Friction Coefficient `Float`: Tangential contact damping fraction per frame, distributed over integration substeps
 - Collision `Boolean`: Enable collision
-- Collision Substeps `Integer`: Number of substeps used for collision
+- Collision Substeps `Integer`: Surface projection passes per integration substep
 - Collision Use Object `Boolean`: Collide with an object instead of a mesh
 - Collision Object `Object`: Object to collide with
-- Collision Mesh `Geometry`: Mesh to collide with
+- Collision Mesh `Geometry`: Collider mesh in the simulated object's local space, with outward-facing normals
 
 **Outputs**
 
 - Geometry `Geometry`: Simulated Geometry
+- Velocity `Vector`: Point field of simulated world-space velocity per second
 
 ### A3D_XPBD Solver Repeat
 
 **Description**
 
-Runs a position-based dynamics (PBD) solve over multiple outer iterations and substeps, with fixed points, external force, damping, stretch stiffness, pretension, volume preservation, and mesh collision.
+Advances a constant-topology mesh through repeated XPBD time steps with persistent world-space velocity. Iterations counts time steps, Substeps divides each Time Step, and Solver Iterations controls compliant distance projections. Stretch Compliance replaces Stretch Stiffness. Pressure remains a separate geometric correction.
 
 **Inputs**
 
-- Geometry `Geometry`: Rope geometry to simulate
-- Iterations `Integer`: Number of constraint solver iterations
-- Substeps `Integer`: Quality of simulation
+- Geometry `Geometry`: Mesh to simulate with constant topology
+- Iterations `Integer`: Number of complete Time Steps to advance
+- Time Step `Float`: Duration in seconds of each outer iteration
+- Substeps `Integer`: Actual integration steps per Time Step
+- Solver Iterations `Integer`: XPBD distance projections per integration substep
 - Fixed Points `Boolean`: Which points are fixed/immobile
 - Animated `Boolean`: Are fixed points animated/updating every frame (use for rigs)
-- External Force `Vector`: External force acting on simulation
-- Damping `Float`: Velocity reduction (recommended >0)
-- Stretch Stiffness `Float`: How much the rope resists stretching. High values require higher steps
-- Pretension `Float`: Tension in the rope before simulation. Helps keep ropes stiff
-- Pressure `Boolean`: Keep the rope from losing volume when stretched
+- Initial Velocity `Vector`: Initial point velocity in world-space distance units per second
+- Inverse Mass `Float`: Point inverse mass; zero fixes a point
+- External Force `Vector`: World-space acceleration per second squared, independent of mass
+- Damping `Float`: Fraction of velocity removed per Time Step, distributed over Substeps
+- Stretch Compliance `Float`: Edge field of inverse spring stiffness in m/N; zero is rigid, larger is softer
+- Pretension `Float`: Fraction removed from initial edge lengths; zero preserves the rest shape
+- Pressure `Boolean`: Apply geometric volume inflation after each substep's distance solve
 - Pressure Coefficient `Float`: Strength of the pressure force
 - Collision `Boolean`: Enable collision with a mesh
-- Collision Substeps `Integer`: Number of substeps used for collision
-- Collision Mesh `Geometry`: Mesh the rope collides with
+- Collision Substeps `Integer`: Surface projection passes per integration substep
+- Collision Mesh `Geometry`: Collider in the simulated object's local space, with outward-facing normals
 
 **Outputs**
 
-- Geometry `Geometry`: Simulated rope geometry
+- Geometry `Geometry`: Simulated mesh in the object's local space
+- Velocity `Vector`: Point field of final world-space velocity per second
 
 ### A3D_XPBD Solver Step
 
 **Description**
 
-A single time-stepped iteration of the XPBD solver, taking an explicit delta time and previous position and exposing the same stiffness/pressure/friction/collision controls as the full solver.
+Advances a mesh with true time substeps, explicit velocity, and compliant XPBD distance constraints. Edge multipliers accumulate across Solver Iterations and reset for every substep. Damping and contact-friction fractions are distributed across substeps. Pressure and surface contact remain separate geometric corrections. Reserved _a3d_xpbd_step_ attributes are removed before output.
 
 **Inputs**
 
-- Delta Time `Float`: Time step of the simulation
-- Geometry `Geometry`: Rope geometry to simulate
-- Previous Position `Vector`: Positions from the previous step
-- Substeps `Integer`: Number of substeps
+- Delta Time `Float`: Total elapsed seconds; zero or negative time leaves positions unchanged
+- Geometry `Geometry`: Mesh to simulate with constant topology during this step; pressure requires point rest_volume
+- Velocity `Vector`: Point field of velocity in distance units per second
+- Substeps `Integer`: Actual integration steps of duration Delta Time / Substeps; values below one use one step
+- Solver Iterations `Integer`: Compliant distance projections per integration substep; zero skips edge constraints
 - Fixed `Boolean`: Which points are fixed in place
-- External Force `Vector`: External force acting on the simulation
-- Damping `Float`: Velocity reduction applied each step
-- Stiffness `Float`: How much the rope resists stretching
-- Pretension `Float`: Tension in the rope before simulation
+- Inverse Mass `Float`: Point inverse mass for constraint weighting; zero makes a point immobile
+- External Force `Vector`: Point field of external acceleration in distance units per second squared; independent of mass
+- Damping `Float`: Fraction of velocity removed over this whole call, distributed across integration substeps
+- Rest Length `Float`: Edge field of undeformed lengths; captured before integration
+- Compliance `Float`: Edge inverse spring stiffness in m/N; zero is rigid, larger values are softer
+- Pretension `Float`: Fraction removed from rest lengths; zero keeps the supplied rest shape
 - Pressure `Boolean`: Enable pressure forces
 - Pressure Coefficient `Float`: Strength of the pressure force
 - Friction `Boolean`: Enable friction
-- Friction Coefficient `Float`: Strength of the friction
-- Collision `Boolean`: Enable collision
-- Collision Substeps `Integer`: Number of substeps used for collision
-- Collision Mesh `Geometry`: Mesh to collide with
+- Friction Coefficient `Float`: Whole-call tangential contact damping fraction, distributed across substeps; geometric friction rather than a Coulomb contact solve
+- Collision `Boolean`: Enable surface penetration projection after edge solving in each substep
+- Collision Substeps `Integer`: Surface projection passes per integration substep
+- Collision Mesh `Geometry`: Collider in the same coordinate space as Geometry, with outward-facing normals
 
 **Outputs**
 
-- Geometry `Geometry`: Simulated rope geometry
-- Position `Vector`: Updated positions
+- Geometry `Geometry`: Mesh after integration, XPBD edge constraints and optional geometric contact corrections
+- Velocity `Vector`: Point field of final corrected velocity per second; feed into the next call
 
 ## Debugging & Visualization
 
@@ -2747,7 +3111,7 @@ A single time-stepped iteration of the XPBD solver, taking an explicit delta tim
 
 **Description**
 
-Generates arrow-like geometry that visualizes vectors, for debugging vector data.
+Visualizes vector fields as arrows.
 
 **Inputs**
 
@@ -2767,7 +3131,7 @@ Generates arrow-like geometry that visualizes vectors, for debugging vector data
 
 **Description**
 
-Returns the transform (and separately, location/rotation/scale) of the scene's active camera, with a mode switch for which representation to output.
+Returns the scene's active camera transform in world or relative space.
 
 **Inputs**
 
@@ -2784,7 +3148,7 @@ Returns the transform (and separately, location/rotation/scale) of the scene's a
 
 **Description**
 
-Removes or masks geometry that falls outside a camera's view frustum, with padding and a minimum-distance cutoff, useful for render-time optimization.
+Removes geometry outside a camera's viewing region.
 
 **Inputs**
 
@@ -2803,7 +3167,7 @@ Removes or masks geometry that falls outside a camera's view frustum, with paddi
 
 **Description**
 
-Returns the horizontal and vertical field of view of a camera, optionally defaulting to the active scene camera.
+Computes a camera's horizontal and vertical field of view.
 
 **Inputs**
 
@@ -2819,7 +3183,7 @@ Returns the horizontal and vertical field of view of a camera, optionally defaul
 
 **Description**
 
-A comprehensive camera data node. combines transform, projection matrix, focal length, sensor size, shift, clipping planes, focus distance, orthographic state/scale, and both view distance/direction and field-of-view in one lookup.
+Returns a camera's transform, projection, and viewing properties.
 
 **Inputs**
 
@@ -2850,7 +3214,7 @@ A comprehensive camera data node. combines transform, projection matrix, focal l
 
 **Description**
 
-Applies the self object's transform matrix to the input geometry, with optional inversion.
+Applies the host object's transform or its inverse to geometry.
 
 **Inputs**
 
@@ -2865,7 +3229,7 @@ Applies the self object's transform matrix to the input geometry, with optional 
 
 **Description**
 
-Transforms a world-space position through a camera's view into view-space, clip-space (with W), and NDC coordinates.
+Transforms a position into camera view, clip, and normalized device coordinates.
 
 **Inputs**
 
@@ -2879,26 +3243,3 @@ Transforms a world-space position through a camera's view into view-space, clip-
 - Clip Space Position `Vector`: Position transformed to clip space
 - Clip Space W `Float`: Depth of transformed point in clip space
 - NDC Position `Vector`: Position transformed to normalized device coordinates
-
-## Uncategorized
-
-### A3D_ARAP Deform
-
-**Description**
-
-As-rigid-as-possible deformation: moves handle points to their target positions and bends the rest of the mesh while keeping each neighbourhood locally rigid.
-
-**Inputs**
-
-- Mesh `Geometry`: Mesh to deform. Only points connected by faces take part in the solve
-- Handles `Boolean`: Points that are moved to their target position
-- Target Position `Vector`: Where each handle point is moved to. Ignored for non-handle points
-- Pinned `Boolean`: Points that stay exactly where they are. Overrides Handles
-- Iterations `Integer`: Number of local/global ARAP iterations
-- Solver Steps `Integer`: Conjugate gradient steps per iteration for the global position solve. Dense meshes need more
-- Weights `Menu`: How each edge's rigidity is weighted: by the cotangents of its opposite angles, or equally
-
-**Outputs**
-
-- Mesh `Geometry`: The deformed mesh
-- Rotation `Rotation`: Best-fit rotation of each point's neighbourhood from rest to deformed
