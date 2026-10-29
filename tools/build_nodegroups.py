@@ -21,6 +21,7 @@ sys.path.insert(0, str(CONFIG.path("source").parent))
 from nodebpy.builder import CustomGeometryGroup
 from nodegroup_assets import discover_groups, read_assets, reconcile_assets, validate_assets, write_assets
 from node_reference import read_catalogs
+from nodegroup_previews import assign_icon_preview, read_icon_previews
 
 
 def main():
@@ -55,6 +56,10 @@ def main():
     if not catalogs.is_file():
         raise ValueError(f"Catalog file missing: {catalogs}")
     validate_assets(assets, read_catalogs(catalogs))
+    previews = (read_icon_previews(CONFIG.path("icon_manifest"), assets)
+                if "icon_manifest" in CONFIG.data["paths"] else {})
+    if previews:
+        print(f"Validated {len(previews)} asset icons", flush=True)
     for name, meta in assets.items():
         group = groups[name].create_group()
         if group.name != name:
@@ -68,6 +73,8 @@ def main():
             data.author = meta["author"]
             for tag in meta["tags"]:
                 data.tags.new(tag, skip_if_exists=True)
+            if name in previews:
+                assign_icon_preview(group, previews[name])
 
     missing = [n for n in assets if n not in bpy.data.node_groups]
     if missing:
@@ -77,6 +84,8 @@ def main():
         import shutil
         shutil.copy2(catalogs, out.parent / "blender_assets.cats.txt")
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=CONFIG.data["build"]["compress"])
+    if previews:
+        print(f"embedded {len(previews)} custom asset previews")
     print(f"built {len(assets)} node groups -> {out}")
 
 

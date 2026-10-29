@@ -3,6 +3,7 @@
 Pages are generated straight from the parsed reference (see reference.py); the
 page template, CSS, JS and colors live in tools/site/. No third-party packages.
 """
+import base64
 import html
 import json
 import re
@@ -68,6 +69,28 @@ def load_theme():
     return theme_css, socket_css
 
 
+def load_fonts():
+    """Bundle the portfolio fonts so the generated page stays portable."""
+    fonts = (
+        ("Barlow", "400", "barlow-400.ttf"),
+        ("Barlow", "600", "barlow-600.ttf"),
+        ("Orbitron", "400 900", "orbitron-variable.ttf"),
+        ("IBM Plex Mono", "400", "ibm-plex-mono-400.ttf"),
+    )
+    licenses = ("barlow-OFL.txt", "orbitron-OFL.txt", "ibmplexmono-OFL.txt")
+    notices = "\n".join(
+        "/*\n" + (SITE / "fonts" / filename).read_text(encoding="utf-8") + "\n*/"
+        for filename in licenses
+    )
+    return notices + "\n" + "\n".join(
+        "@font-face{font-family:'" + family + "';font-style:normal;font-weight:" + weight
+        + ";font-display:swap;src:url(data:font/ttf;base64,"
+        + base64.b64encode((SITE / "fonts" / filename).read_bytes()).decode("ascii")
+        + ") format('truetype')}"
+        for family, weight, filename in fonts
+    )
+
+
 def find_images(directory):
     """{node name (casefolded): [image paths]} for files named after nodes."""
     found = {}
@@ -109,11 +132,13 @@ def render_sockets(sockets, kind):
 def render_node(node, node_id, images):
     description = f"<p>{inline(node.description)}</p>" if node.description else ""
     return (
+        '<article class="node-entry">'
         f'<h3 id="{node_id}">{esc(node.name)}</h3>'
         f"{render_images(node, images)}"
         f'<p class="sec sec-Description">Description</p>{description}'
         f'<p class="sec sec-Inputs">Inputs</p>        {render_sockets(node.inputs, "inputs")}'
-                f'<p class="sec sec-Outputs">Outputs</p>{render_sockets(node.outputs, "outputs")}'
+        f'<p class="sec sec-Outputs">Outputs</p>{render_sockets(node.outputs, "outputs")}'
+        '</article>'
     )
 
 
@@ -151,11 +176,14 @@ def build_page(ref, images):
         (SITE / "template.html").read_text(encoding="utf-8"),
         pack_name=html.escape(CONFIG.data["pack"]["name"], quote=True),
         theme_css=theme_css,
+        font_css=load_fonts(),
         socket_css=socket_css,
         style=(SITE / "style.css").read_text(encoding="utf-8"),
         script=(SITE / "script.js").read_text(encoding="utf-8"),
         nav=nav,
         body=body,
+        node_count=str(len(ref.nodes())),
+        category_count=str(sum(c.name is not None for c in ref.categories)),
     )
 
 

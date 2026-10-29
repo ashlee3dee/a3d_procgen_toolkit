@@ -7,9 +7,10 @@
     "tags": ["A3D"],
     "catalog_parent": "A3D_Procgen Toolkit"
   },
-  "paths": {
+"paths": {
     "source": "nodegroups",
     "manifest": "nodegroups/assets.json",
+    "icon_manifest": "assets/node_icons/manifest.json",
     "catalogs": "blender_assets.cats.txt",
     "blend": "build/A3D_Procgen Toolkit.blend",
     "output": "build/A3D_Procgen Toolkit.blend",
@@ -22,7 +23,7 @@
     "site_template": "tools/site"
   },
   "runtime": {
-    "blender": "T:/Blender/daily/blender-5.3.0-alpha+daily.4423777e9ab0/blender.exe",
+    "blender": "T:\\Blender\\stable\\blender-5.2.2-lts.d13f752e3b9c\\blender.exe",
     "minimum_blender": [5, 2, 0],
     "nodebpy": "nodebpy==520.31.0",
     "gifsicle": "gifsicle"

@@ -1,15 +1,40 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{pack_name}} - Node Reference</title>
+<meta name="theme-color" content="#f1f0eb">
+<meta name="description" content="{{pack_name}} — Geometry Nodes reference, inputs and outputs.">
+<title>{{pack_name}} — Node Reference</title>
 <style>
+{{font_css}}
 {{theme_css}}
 {{style}}
-{{socket_css}}</style></head><body>
-<header>{{pack_name}}</header>
-<div class="wrap">
-<nav><input id="q" placeholder="Filter nodes..." aria-label="Filter nodes">{{nav}}</nav>
-<main><h1>{{pack_name}} - Node Reference</h1>{{body}}</main>
+{{socket_css}}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#reference">Skip to reference</a>
+<div class="page">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-top mono"><span>{{pack_name}}</span><span>Blender / Geometry Nodes</span></div>
+    <h1 id="page-title">Node<br>reference<span class="red">.</span></h1>
+    <div class="hero-bottom"><span class="mono">{{node_count}} nodes <span class="red">/</span> {{category_count}} categories</span><a class="round-link" href="#reference" aria-label="Browse node reference">↓</a></div>
+  </section>
+  <div class="reference-layout" id="reference">
+    <nav class="index" aria-label="Node index">
+      <div class="index-heading mono"><span>01 / Node index</span><span class="red">↘</span></div>
+      <label class="mono" for="q">Find a node</label>
+      <input id="q" type="search" placeholder="Search nodes…" autocomplete="off" aria-controls="node-links">
+      <p id="filter-status" class="mono" role="status" aria-live="polite">{{node_count}} nodes</p>
+      <div id="node-links">{{nav}}</div>
+    </nav>
+    <main id="node-content" tabindex="-1" aria-label="Node reference">{{body}}</main>
+  </div>
+  <footer class="footer mono"><span>{{pack_name}}</span><span>Art × Systems / ashlee3dee</span><a href="#top">Back to top ↑</a></footer>
 </div>
 <script>
-{{script}}</script></body></html>
+{{script}}
+</script>
+</body>
+</html>

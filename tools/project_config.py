@@ -19,6 +19,8 @@ SCHEMA = {
     "documentation": dict(exclude=list),
     "gifs": dict(lossy=int, colors=int),
 }
+# Older or unrelated packs can build without an icon library.
+OPTIONAL_KEYS = {"paths": {"icon_manifest": str}}
 
 
 class Config:
@@ -32,10 +34,13 @@ class Config:
             raise ValueError("Configuration has missing or unknown sections")
         for section, defaults in SCHEMA.items():
             values = self.data[section]
-            if not isinstance(values, dict) or set(values) != set(defaults):
+            optional = OPTIONAL_KEYS.get(section, {})
+            if (not isinstance(values, dict) or not set(defaults) <= set(values)
+                    or set(values) - set(defaults) - set(optional)):
                 raise ValueError(f"Invalid keys in configuration section {section}")
             for key, value in values.items():
-                if type(value) is not defaults[key]:
+                expected = defaults[key] if key in defaults else optional[key]
+                if type(value) is not expected:
                     raise ValueError(f"Invalid type for {section}.{key}")
         for key, value in self.data["paths"].items():
             if not value.strip():

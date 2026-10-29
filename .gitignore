@@ -1,5 +1,6 @@
 /assets/node_images_originals/
 /assets/node_images/
+/assets/node_icons/
 /build/
 
 __pycache__/
@@ -30,3 +31,7 @@ venv/
 
 AGENTS.md
 *.zip
+/tools/*
+!/tools/site/
+/tools/site/*
+!/tools/site/fonts/
