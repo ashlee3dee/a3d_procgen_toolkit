@@ -32,7 +32,6 @@ venv/
 
 AGENTS.md
 *.zip
-/tools/*
 !/tools/site/
 /tools/site/*
 !/tools/site/fonts/
