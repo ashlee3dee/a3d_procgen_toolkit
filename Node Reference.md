@@ -841,6 +841,25 @@ Combines closed curves or mesh boundaries with boolean operations in the XY plan
 - Boundary ID `Integer`: Unique curve-domain index for each outer or hole loop; available on Boundaries only
 - Is Hole `Boolean`: Curve-domain flag for clockwise hole loops; false on outer loops. Available on Boundaries only
 
+### A3D_2D Cell Fracture
+
+**Description**
+
+Fractures a closed XY boundary into point-defined Voronoi cells. Concave outlines, disconnected outlines and holes use even-odd filling, independent of winding. Reuses Cell Fracture on an internal normalized prism and returns curves and filled faces at Z = 0. Z and input attributes are discarded. Each merged site has one Cell ID even when its clipped region is disconnected. Empty sites return empty geometry. Cost grows quadratically with site count; start with tens of sites. Features below roughly 1e-7 of the boundary span may collapse.
+
+**Inputs**
+
+- Boundary `Geometry`: Closed curves or mesh boundary edges. Instances are realized and smooth curves evaluated. XY is used; Z and attributes are discarded. Nested loops form holes by even-odd filling; overlapping loops cancel
+- Points `Geometry`: Voronoi sites from point clouds, mesh vertices or evaluated curves, including instances. Z is ignored before merging. Outside sites are allowed; resample strokes upstream to control site spacing
+- Gap `Float`: Distance removed between neighboring cells, measured perpendicular to the bisector. Does not inset the input boundary
+- Merge Distance `Float`: Merge sites within this XY distance. Cell ID refers to merged site order; sites differing only in Z are duplicates
+
+**Outputs**
+
+- Curves `Geometry`: Closed polygon boundaries at Z = 0. Holes remain separate loops; fill all loops sharing a Cell ID together to retain holes. Winding is not guaranteed
+- Faces `Geometry`: Filled cell mesh at Z = 0 with upward normals. Concavities and holes follow Boundary. Adjacent cells retain separate vertices even when Gap is zero
+- Cell ID `Integer`: Merged site index on Faces and Curves, including their points. IDs may have gaps when sites produce no region; disconnected regions of the same site share the ID
+
 ### A3D_2D Line Cut
 
 **Description**
@@ -884,23 +903,21 @@ Cuts a planar mesh along the shape of a tool mesh.
 
 **Description**
 
-Fractures geometry into separate cell-shaped pieces.
+Cuts a closed manifold mesh into explicit Voronoi cells defined by supplied sites. Preserves the source exterior without voxel remeshing. Sites can be point clouds, mesh vertices or evaluated curves, including realized instances. Duplicate sites are merged. Empty sites return no pieces. Cost grows quadratically with site count; start with tens of sites.
 
 **Inputs**
 
-- Geometry `Geometry`: Geometry to fracture
-- Fracture Scale `Float`: Scale of Voronoi noise
-- Fracture Detail `Float`: The scale of a Voronoi layer relative to that of the previous layer
-- Fracture Gap `Float`: Spacing between cells
-- Seed `Integer`: Random seed for the fracture pattern
-- Remesh Mode `Menu`: How the geometry is remeshed before fracturing
-- Remesh Voxel Size `Float`: Size of the voxels used when remeshing
-- Remesh Accuracy `Integer`: Accuracy of the remesh
-- Edge Wear Seed `Integer`: Random seed for the edge wear pattern
+- Mesh `Geometry`: Closed manifold mesh to fracture; instances are realized. Surface attributes are preserved by mesh booleans
+- Points `Geometry`: Cell sites from point clouds, mesh vertices or evaluated curve points. Resample drawn strokes upstream to control density. Instances are realized
+- Gap `Float`: Distance removed between adjacent cells, measured perpendicular to each bisector
+- Merge Distance `Float`: Merge sites closer than this distance; Source Index refers to the resulting merged site order
 
 **Outputs**
 
-- Instances `Geometry`: Fractured pieces as instances
+- Instances `Geometry`: One instance per nonempty seed cell, possibly containing disconnected mesh islands. Origins remain in source coordinates
+- Piece ID `Integer`: Unique cell ID on the instance domain; equal to Source Index. IDs can have gaps when cells miss the source
+- Source Index `Integer`: Merged site index on the instance domain and on faces after realizing instances
+- Interior `Boolean`: Face selection for newly cut interior surfaces; evaluate after Realize Instances
 
 ### A3D_Delaunay Triangulation
 
@@ -1226,6 +1243,28 @@ Unwraps mesh faces into UV coordinates along seam edges.
 
 - Geometry `Geometry`: Geometry with the unwrapped UVs
 - UV `Vector`: UV coordinates between 0 and 1 for each face corner in the selected faces
+
+### A3D_Volumetric Fracture
+
+**Description**
+
+Samples a mesh volume, groups samples by seeded 4D Voronoi noise and builds a convex hull for each cell. Sharp uses a regular grid; Rounded uses random volume samples. This preserves the original volumetric fracture method: pieces approximate the source and can bridge concavities. Use Cell Fracture for explicit point sites and source-preserving boolean cuts.
+
+**Inputs**
+
+- Geometry `Geometry`: Mesh to sample as a volume; convex cell hulls approximate its shape
+- Fracture Scale `Float`: Scale of the 4D Voronoi noise; larger magnitudes create smaller cells
+- Fracture Detail `Float`: Lacunarity of the second Voronoi octave relative to the first
+- Fracture Gap `Float`: Discard samples this close to a Voronoi boundary in normalized texture space. This is a noise threshold, not a uniform world-space gap
+- Seed `Integer`: Seed for the Voronoi pattern; independent of the Rounded sampling seed
+- Remesh Mode `Menu`: Sharp uses grid samples; Rounded uses random samples. Each retained sample cluster becomes a convex hull
+- Remesh Voxel Size `Float`: Voxel size used to convert the source mesh to a volume, and the grid spacing in Sharp mode. Use a positive value
+- Remesh Accuracy `Integer`: Rounded sampling density is 10^Accuracy divided by Voxel Size. Ignored in Sharp mode; increasing this by one uses ten times as many samples
+- Edge Wear Seed `Integer`: Seed for random volume samples in Rounded mode. Ignored in Sharp mode; does not change the Voronoi sites
+
+**Outputs**
+
+- Instances `Geometry`: One convex-hull instance per retained noise cell. Small clusters can produce degenerate hulls; concave exterior details are approximated
 
 ## Geometry Queries & Topology
 
@@ -1993,6 +2032,26 @@ Opens a closed curve while preserving its shape.
 
 - Curve `Geometry`: Curve with cyclic splines made acyclic
 
+### A3D_N-fold Orientation Field
+
+**Description**
+
+Smooths tangent directions on mesh faces as an N-fold rotationally symmetric orientation field, with fixed point constraints.
+
+**Inputs**
+
+- Mesh `Geometry`: Surface mesh. Directions propagate over face edges; loose edges and isolated points do not contribute
+- Direction `Vector`: Initial direction on each point, projected into its tangent plane
+- Fixed `Boolean`: Keep the initial tangent direction at these points
+- Symmetry `Integer`: Number of equivalent directions in one full turn
+- Iterations `Integer`: Number of parallel neighbor-smoothing iterations
+
+**Outputs**
+
+- Mesh `Geometry`: Input mesh carrying the output orientation field
+- Direction `Vector`: Unit tangent direction representing the N-fold orientation; zero where the normal is invalid
+- Valid `Boolean`: The point has a nonzero surface normal
+
 ### A3D_Pack Curves
 
 **Description**
@@ -2014,6 +2073,43 @@ Packs curves across a target surface through cost-driven path growth.
 **Outputs**
 
 - Curve `Geometry`: Packed curves
+
+### A3D_Pipe
+
+**Description**
+
+Builds pipes along curves or mesh edges, with filleted bends, an optional inner wall, caps, separate collars and a UV map. Junctions use Manifold booleans on closed pipe solids: union the outside, union the bores, then subtract for connected interiors. All overlaps are intended connections. Individual sweeps must not self-intersect. Cut faces retain the uncut sweep's corner normals for smooth walls and crisp junction seams, including bends and tapered radii. Boolean cuts interpolate per-run UVs, not a continuous junction unwrap. Numerically short connected edges are collapsed at 1e-5 times the smallest outer radius; separate surfaces are never welded by this cleanup. The original Boolean topology is retained if collapsing edges would leave an empty or non-manifold shell, so difficult intersections can retain slivers. Coplanar sheets and negligible fragments are removed with radius-relative volume tolerances (1e-6 * area * radius and 1e-8 * radius cubed, applied to triple volume). Junctions Valid checks a nonempty shell with two faces per edge before optional free-end cap removal; it does not detect self-intersections. Collars remain separate closed shells when Merge is enabled.
+
+**Inputs**
+
+- Geometry `Geometry`: Curves, or a mesh whose edges are the pipe paths. Meshes split into separate runs at vertices with more than two edges
+- Radius `Float`: Point field of the outer pipe radius, evaluated on the filleted path
+- Resolution `Integer`: Number of vertices around the pipe
+- Fill Caps `Boolean`: Close open pipe ends. Ends that meet another pipe's end are left open
+- Junctions `Boolean`: Boolean-union all intersecting pipes and subtract the combined bores for connected hollow interiors. Individual sweeps must not self-intersect. Collars stay separate. Slower and changes topology; boolean seams are joined independently of Merge. Per-run UVs are interpolated at cuts
+- Shade Smooth `Boolean`: Use the uncut sweep's corner normals for smooth walls, including bends and tapers. Junction seams and cap rims stay sharp; cuts interpolate the source normals
+- Fillet Radius `Float`: Point field of the bend radius at the input's corners. 0 keeps sharp corners
+- Fillet Segments `Integer`: Points added along each bend
+- Limit Fillet `Boolean`: Shrink bends that would overlap their neighbours
+- Inner Wall `Boolean`: Make the pipe hollow with an inside wall whose normals face inwards; caps become rings
+- Wall Thickness `Float`: Point field of the distance between the outer and inner walls
+- Merge `Boolean`: Weld coincident vertices into watertight shells: the pipe's walls, caps and touching runs, and each collar. Collars are not welded to the pipe
+- Merge Distance `Float`: Vertices closer than this are welded
+- Collars `Boolean`: Add collars at input joints, both ends of bends and flush with free ends. With Junctions enabled, shared branch endpoints do not spawn collars
+- Collar Length `Float`: Length of each collar along the pipe
+- Collar Thickness `Float`: How far collars stand out from the pipe surface
+- Collar Spacing `Float`: Also split straight runs into equal segments about this long, with a collar at each split. 0 adds collars only at joints
+- UV Mode `Menu`: Factor: U and V run 0 to 1 around and along each pipe. Length: U and V are in scene units
+- UV Map `String`: Name of the face-corner UV attribute to store. Leave empty to only output the field
+
+**Outputs**
+
+- Mesh `Geometry`: Pipe mesh
+- UV Map `Vector`: Face-corner field of the UV coordinates
+- Inner Wall `Boolean`: Face field: faces of the inner wall
+- Caps `Boolean`: Face field: cap and cap ring faces
+- Collars `Boolean`: Face field: collar faces
+- Junctions Valid `Boolean`: True when junctions are disabled or the boolean pipe shell is nonempty with two faces per edge before optional end-cap removal. False indicates degenerate geometry or a boolean failure. Does not test self-intersections or collar geometry
 
 ### A3D_Planarize Polygons
 
@@ -2164,6 +2260,24 @@ Sweeps a changing profile along a curve to create a lofted mesh.
 **Outputs**
 
 - Mesh `Geometry`: Swept mesh
+
+### A3D_Tangent Frame Transport
+
+**Description**
+
+Transports a tangent vector between surface normals by the shortest rotation. Opposite normals use a deterministic, but non-unique, half turn.
+
+**Inputs**
+
+- Vector `Vector`: Vector to transport; its component along Source Normal is removed
+- Source Normal `Vector`: Normal of the source tangent plane
+- Target Normal `Vector`: Normal of the destination tangent plane
+
+**Outputs**
+
+- Vector `Vector`: Transported tangent vector, preserving the length of the source-plane projection; zero if either normal is invalid
+- Valid `Boolean`: Both input normals have nonzero length
+- Ambiguous `Boolean`: The normals are opposite, so the half-turn axis is not unique
 
 ### A3D_UV Mapped Strip
 
@@ -2781,14 +2895,15 @@ Advances the stored age of geometry elements by elapsed time.
 
 **Description**
 
-Deforms a mesh toward handle targets while preserving local shape with an as-rigid-as-possible solver.
+Deforms a mesh toward handle targets while preserving local shape with an as-rigid-as-possible solver. Auto Rotate Handles lets connected handle regions turn rigidly around their target centers while pinned points remain fixed.
 
 **Inputs**
 
 - Mesh `Geometry`: Mesh to deform. Only points connected by faces take part in the solve
-- Handles `Boolean`: Points that are moved to their target position
-- Target Position `Vector`: Where each handle point is moved to. Ignored for non-handle points
+- Handles `Boolean`: Points moved to their target positions, or connected rigid regions when Auto Rotate Handles is enabled
+- Target Position `Vector`: Target for each handle point. Auto Rotate Handles uses the mean target per connected handle region as its center. Ignored for non-handle points
 - Pinned `Boolean`: Points that stay exactly where they are. Overrides Handles
+- Auto Rotate Handles `Boolean`: Let each connected handle region rotate rigidly about its mean Target Position. Preserves its rest shape; individual target positions set only the center. Pinned points stay fixed
 - Iterations `Integer`: Number of local/global ARAP iterations
 - Solver Steps `Integer`: Conjugate gradient steps per iteration for the global position solve. Dense meshes need more
 - Weights `Menu`: How each edge's rigidity is weighted: by the cotangents of its opposite angles, or equally
@@ -2948,19 +3063,19 @@ Tests two point-based spheres for overlap and computes their collision response 
 
 **Description**
 
-Tracks per-point velocity across simulation steps.
+Tracks damped per-point displacement per simulation step as current minus previous position. Points are matched by index; keep point count and order stable. Divide by elapsed seconds for velocity per second.
 
 **Inputs**
 
-- Geometry `Geometry`: Geometry to simulate velocity on
-- Damping `Float`: How much to damp the velocity
+- Geometry `Geometry`: Current geometry; points are matched to the previous step by index, so keep point count and order stable
+- Damping `Float`: Fraction of displacement removed: zero keeps all motion, one removes it
 - Write Attribute `Boolean`: Store Named Attribute containing Velocity value
 - Velocity Attribute `String`: Name of the attribute to store
 
 **Outputs**
 
 - Geometry `Geometry`: Geometry with the updated velocity
-- Velocity `Vector`: Simulated velocity of each element
+- Velocity `Vector`: Damped displacement per step, (current position - previous position) * (1 - Damping); zero on initialization. Divide by elapsed seconds for velocity per second
 
 ### A3D_Wiggle
 
@@ -3008,7 +3123,7 @@ Evaluates one XPBD distance constraint. Returns the multiplier increment and end
 
 **Description**
 
-Simulates a constant-topology mesh in world space using compliant XPBD distance constraints, true time substeps and persistent velocity. Stretch Compliance replaces Stretch Stiffness; Substeps now divides frame time, while Solver Iterations controls projections. Closure signatures use Geometry, Velocity and Delta Time. Pressure and contact friction remain geometric corrections, not compliant volume or Coulomb constraints.
+Simulates a constant-topology mesh in world space using compliant XPBD distance constraints, true time substeps and persistent velocity. Stretch Compliance replaces Stretch Stiffness; Substeps now divides frame time, while Solver Iterations controls projections. Previous collider geometry is retained automatically and interpolated across substeps when topology and point order are stable. Closure signatures use Geometry, Velocity and Delta Time. Pressure and contact friction remain geometric corrections, not compliant volume or Coulomb constraints.
 
 **Inputs**
 
@@ -3076,7 +3191,7 @@ Advances a constant-topology mesh through repeated XPBD time steps with persiste
 
 **Description**
 
-Advances a mesh with true time substeps, explicit velocity, and compliant XPBD distance constraints. Edge multipliers accumulate across Solver Iterations and reset for every substep. Damping and contact-friction fractions are distributed across substeps. Pressure and surface contact remain separate geometric corrections. Reserved _a3d_xpbd_step_ attributes are removed before output.
+Advances a mesh with true time substeps, explicit velocity, and compliant XPBD distance constraints. Edge multipliers accumulate across Solver Iterations and reset for every substep. Damping and contact-friction fractions are distributed across substeps. Pressure and surface contact remain separate geometric corrections. Matching previous collider geometry is interpolated across time substeps; empty or changed-size history uses the current collider. Reserved _a3d_xpbd_step_ attributes are removed before output.
 
 **Inputs**
 
@@ -3099,6 +3214,7 @@ Advances a mesh with true time substeps, explicit velocity, and compliant XPBD d
 - Collision `Boolean`: Enable surface penetration projection after edge solving in each substep
 - Collision Substeps `Integer`: Surface projection passes per integration substep
 - Collision Mesh `Geometry`: Collider in the same coordinate space as Geometry, with outward-facing normals
+- Previous Collision Mesh `Geometry`: Optional collider at the start of this call, in the same space with matching topology and point order. Interpolated toward Collision Mesh per substep; empty or changed-size history uses the current mesh
 
 **Outputs**
 
