@@ -7,7 +7,8 @@ __pycache__/
 *.pyc
 
 # Editors / OS
-.vscode/
+/.vscode/*
+!/.vscode/tasks.json
 .idea/
 .obsidian/workspace.json
 .DS_Store

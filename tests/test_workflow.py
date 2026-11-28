@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from project_config import Config, DEFAULT_CONFIG
 import cli
 from nodegroup_assets import discover_groups, reconcile_assets, validate_assets
+from nodegroup_previews import read_icon_previews
 
 
 class ConfigTests(unittest.TestCase):
@@ -113,3 +114,48 @@ class ManifestTests(unittest.TestCase):
         with patch.dict(sys.modules, {"fake_pack": package}):
             with self.assertRaisesRegex(ValueError, "Duplicate"):
                 discover_groups("fake_pack", base)
+
+
+class IconPreviewTests(unittest.TestCase):
+    def test_unused_icons_do_not_block_active_previews(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            (path / "active.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"/>',
+                encoding="utf-8",
+            )
+            manifest = {
+                "schema_version": 1,
+                "palette": {"paper": "#ffffff"},
+                "icons": [
+                    {"node": "Unused", "module": "old", "file": "missing.svg"},
+                    {"node": "Unused", "module": "old", "file": "missing.svg"},
+                    {"node": "Active", "module": "active", "file": "active.svg"},
+                ],
+            }
+            manifest_path = path / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            assets = {"Active": {"module": "active", "catalog_id": "catalog"}}
+            previews = read_icon_previews(manifest_path, assets)
+            self.assertEqual(set(previews), {"Active"})
+
+    def test_active_assignments_still_require_valid_icons(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "manifest.json"
+            manifest = {
+                "schema_version": 1,
+                "palette": {"paper": "#ffffff"},
+                "icons": [{"node": "Active", "module": "active", "file": "missing.svg"}],
+            }
+            assets = {"Active": {"module": "active", "catalog_id": "catalog"}}
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "SVG icon file missing"):
+                read_icon_previews(path, assets)
+            manifest["icons"][0]["module"] = "wrong"
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "icon module does not match"):
+                read_icon_previews(path, assets)
+            manifest["icons"] = []
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Missing asset icons: Active"):
+                read_icon_previews(path, assets)

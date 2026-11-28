@@ -21,6 +21,16 @@
     "class": "A3D2DBoolean",
     "module": "a3d_2d_boolean"
   },
+  "A3D_2D Cell Fracture": {
+    "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
+    "description": "Fractures a closed XY boundary into point-defined Voronoi cells. Concave outlines, disconnected outlines and holes use even-odd filling, independent of winding. Reuses Cell Fracture on an internal normalized prism and returns curves and filled faces at Z = 0. Z and input attributes are discarded. Each merged site has one Cell ID even when its clipped region is disconnected. Empty sites return empty geometry. Cost grows quadratically with site count; start with tens of sites. Features below roughly 1e-7 of the boundary span may collapse.",
+    "tags": [
+      "A3D"
+    ],
+    "author": "ashlee3dee",
+    "class": "A3D2DCellFracture",
+    "module": "a3d_2d_cell_fracture"
+  },
   "A3D_2D Line Cut": {
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Cuts a planar mesh along the edges of a tool mesh.",
@@ -1290,6 +1300,16 @@
     "class": "A3DPatchMesh",
     "module": "a3d_patch_mesh"
   },
+  "A3D_Pipe": {
+    "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
+    "description": "Builds pipes along curves or mesh edges, with filleted bends, an optional inner wall, caps, separate collars and a UV map. Boolean junctions connect hollow bores, preserve sweep normals for smooth walls and crisp seams, and collapse numerical slivers along connected edges. Shared branch endpoints do not spawn collars. Junctions Valid checks the closed boolean shell; cuts interpolate per-run UVs.",
+    "tags": [
+      "A3D"
+    ],
+    "author": "ashlee3dee",
+    "class": "A3DPipe",
+    "module": "a3d_pipe"
+  },
   "A3D_Planarize Polygons": {
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Flattens horizontal polygon outlines and records one elevation reference point per curve. Restore height by source index, never by spatial proximity.",
@@ -1818,10 +1838,9 @@
   },
   "A3D_Velocity Simulation": {
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
-    "description": "Tracks per-point velocity across simulation steps.",
+    "description": "Tracks damped per-point displacement per simulation step as current minus previous position. Points are matched by index; keep point count and order stable. Divide by elapsed seconds for velocity per second.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DVelocitySimulation",
