@@ -1179,6 +1179,16 @@
     "class": "A3DNNearestNeighbors",
     "module": "a3d_n_nearest_neighbors"
   },
+  "A3D_N-fold Orientation Field": {
+    "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
+    "description": "Smooths tangent directions on mesh faces as an N-fold rotationally symmetric orientation field, with fixed point constraints.",
+    "tags": [
+      "A3D"
+    ],
+    "author": "ashlee3dee",
+    "class": "A3DNFoldOrientationField",
+    "module": "a3d_n_fold_orientation_field"
+  },
   "A3D_Nearest Point Info": {
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Samples the nearest point and its spatial relationship to a position.",
@@ -1759,6 +1769,16 @@
     "author": "ashlee3dee",
     "class": "A3DSweepCurve",
     "module": "a3d_sweep_curve"
+  },
+  "A3D_Tangent Frame Transport": {
+    "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
+    "description": "Transports a tangent vector between surface normals by the shortest rotation. Opposite normals use a deterministic, but non-unique, half turn.",
+    "tags": [
+      "A3D"
+    ],
+    "author": "ashlee3dee",
+    "class": "A3DTangentFrameTransport",
+    "module": "a3d_tangent_frame_transport"
   },
   "A3D_Tetrahedron": {
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
