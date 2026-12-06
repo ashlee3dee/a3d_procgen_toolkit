@@ -10,7 +10,7 @@ TOOLS = Path(__file__).resolve().parent
 COMMANDS = {
     "config": "validate and display configuration",
     "doctor": "check Blender, dependencies, source imports, and manifest",
-    "setup": "install the configured nodebpy into Blender's local library",
+    "setup": "install nodebpy and generate missing bundled asset icons",
     "build": "build synchronized sources (options: --output FILE)",
     "sync": "explicitly reconcile assets.json with source discovery",
     "export": "export to an empty directory (--output DIR, --keep-positions, --keep-reroutes)",

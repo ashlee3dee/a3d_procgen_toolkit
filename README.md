@@ -7,7 +7,7 @@ and their metadata are versioned; Blender files are build products.
 ## Install and build
 
 Install Python 3.10+ and Blender matching `runtime.minimum_blender` (currently
-5.2+). Clone the repository, open a terminal in its directory, then run:
+5.3+). Clone the repository, open a terminal in its directory, then run:
 
 ```sh
 python tools/run.py setup --blender /path/to/blender
@@ -19,6 +19,8 @@ On Windows use a quoted path to `blender.exe`. If Blender is on PATH, omit
 `--blender`. Alternatively set the `BLENDER` environment variable. Setup installs
 the pinned nodebpy dependency with Blender's bundled Python into `.blender_libs`;
 it does not install `bpy` into your host Python. Setup requires network access.
+Setup also generates missing bundled asset icons from the tracked icon designs
+and fonts. Existing icons are validated without being overwritten.
 `doctor` imports the source groups and checks the runtime, manifest, and catalog.
 
 Build writes the configured `.blend` plus `blender_assets.cats.txt` into `build/`.

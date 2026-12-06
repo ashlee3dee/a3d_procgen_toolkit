@@ -514,9 +514,13 @@ def all_designs():
         path("M10 14 L45 10 L55 28 L49 51 L14 54 L8 36 Z")
         + path("M10 14 L30 30 L8 36 M30 30 L45 10 M30 30 L49 51",RED)
         + points([(17,28),(40,27),(25,44)],INK,2.5))
-    add("Rasterize Point Velocity", "Point momentum spreads into weighted neighboring voxels.",
-        grid(22,22,11,3) + dot(12,12,INK,3.5) + arrow(17,17,28,28)
-        + square(38.5,38.5,RED,6) + square(27.5,38.5,RED,3)
-        + square(38.5,27.5,RED,3) + square(49.5,38.5,RED,3)
-        + square(38.5,49.5,RED,3))
+    add("N-fold Orientation Field", "Equivalent tangent directions align across a surface.",
+        path("M8 46 L20 14 L54 20 L44 53 Z M20 14 L44 53 M8 46 L54 20", width=1.8)
+        + arrow(22,32,42,32) + arrow(32,42,32,22)
+        + arrow(32,32,22,32) + arrow(32,32,32,42))
+    add("Tangent Frame Transport", "A tangent vector rotates between two surface planes.",
+        path("M7 38 L23 31 L32 44 L16 51 Z M35 16 L49 10 L57 25 L43 31 Z")
+        + arrow(13,42,26,39) + arrow(41,24,50,18)
+        + path("M22 25 Q29 9 39 13", RED)
+        + path("M34 8 L39 13 L33 17", RED))
     return result

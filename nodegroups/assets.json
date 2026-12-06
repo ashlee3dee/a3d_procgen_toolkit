@@ -3,8 +3,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Combines two values with a math operation, then raises the result to a power.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DAOpBN",
@@ -14,8 +13,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Combines closed curves or mesh boundaries with boolean operations in the XY plane, supporting holes through even-odd filling.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3D2DBoolean",
@@ -35,8 +33,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Cuts a planar mesh along the edges of a tool mesh.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3D2DLineCut",
@@ -46,8 +43,7 @@
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
     "description": "Simulates two-dimensional fluid flow on a grid using the Navier-Stokes equations.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3D2DNavierStokesSolver",
@@ -67,8 +63,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Cuts a planar mesh along the shape of a tool mesh.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3D2DShapeCut",
@@ -78,8 +73,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Raises two values to a power before combining them with a math operation.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DANOpBN",
@@ -99,8 +93,7 @@
     "catalog_id": "79edff09-4687-43ee-a70d-a914b48a7064",
     "description": "Returns the scene's active camera transform in world or relative space.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DActiveCameraTransform",
@@ -110,8 +103,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Fills closed XY outlines with an adaptive mesh of square cells that grow larger toward the interior.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DAdaptiveQuadFill",
@@ -151,8 +143,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Computes the angle in radians between two vectors.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DAngleBetweenVectors",
@@ -162,8 +153,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Converts an angle in radians into a unit direction vector in the XY plane.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DAngleToVector",
@@ -193,8 +183,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Tests whether a vector is aligned with each coordinate axis.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DAxisAlignment",
@@ -204,8 +193,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Returns a unit vector along a coordinate axis.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DAxisPicker",
@@ -215,8 +203,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Evaluates a projectile's position and velocity along a ballistic trajectory.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DBallisticArc",
@@ -226,8 +213,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Evaluates a Gaussian bell curve.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DBellCurve",
@@ -247,8 +233,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Reflects velocity off a surface with energy loss from bounce and friction.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DBounceReflect",
@@ -258,8 +243,7 @@
     "catalog_id": "79edff09-4687-43ee-a70d-a914b48a7064",
     "description": "Removes geometry outside a camera's viewing region.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DCameraCull",
@@ -269,8 +253,7 @@
     "catalog_id": "79edff09-4687-43ee-a70d-a914b48a7064",
     "description": "Computes a camera's horizontal and vertical field of view.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DCameraFOV",
@@ -280,8 +263,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Shapes a curve into a hanging-chain profile.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DCatenaryCurve",
@@ -311,8 +293,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Evaluates a point's position relative to a triangle's circumcircle.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DCircumcircleTest",
@@ -322,8 +303,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Clamps each vector component between corresponding bounds.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DClampVector",
@@ -343,8 +323,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Snaps mesh vertices onto a target surface.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DConformToSurface",
@@ -364,8 +343,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Converts a flat lattice index into three-dimensional coordinates, with X varying fastest.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DCoordinateOfLatticeIndex",
@@ -375,8 +353,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Computes the cotangent of an angle in radians.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DCotangent",
@@ -386,8 +363,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Removes dead-end road branches up to their first junction while preserving loops and connections between junctions.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DCullDeadEndRoads",
@@ -397,8 +373,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Measures the length of polygon edges shared with a road boundary in the XY plane.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DCurveFrontage",
@@ -408,8 +383,7 @@
     "catalog_id": "b51d9561-01fe-4ea7-9858-650c5bd4956a",
     "description": "Visualizes vector fields as arrows.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DDebugVectors",
@@ -419,8 +393,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Maps a mesh from the unit XY region onto a target surface through its UV coordinates.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DDeformToUVSurface",
@@ -430,8 +403,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Creates a Delaunay triangulation of points in the XY plane.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DDelaunayTriangulation",
@@ -461,8 +433,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Projects a direction onto a surface's tangent plane.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DDirectionOnSurface",
@@ -472,8 +443,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Computes the perpendicular distance from a position to an infinite axis.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DDistanceFromAxis",
@@ -493,8 +463,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Counts the shortest edge path from each vertex to the mesh boundary.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DDistanceToBoundary",
@@ -504,8 +473,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Generates a regular dodecahedron mesh.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DDodecahedron",
@@ -515,8 +483,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Returns element indices evaluated on a geometry domain.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DDomainIndex",
@@ -526,8 +493,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Distributes repeated geometry along mesh edges.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DEdgeArray",
@@ -537,8 +503,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Computes an edge's direction, length, and horizontal or vertical alignment.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DEdgeInfo",
@@ -548,8 +513,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Grows or shrinks a selection across neighboring geometry elements.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DExpandSelection",
@@ -559,8 +523,7 @@
     "catalog_id": "79edff09-4687-43ee-a70d-a914b48a7064",
     "description": "Returns a camera's transform, projection, and viewing properties.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DExtendedCameraInfo",
@@ -570,8 +533,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Finds neighboring vertices and connectivity counts around a vertex.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DExtendedVertexNeighbors",
@@ -591,8 +553,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Retrieves a corner and its position within a mesh face.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DFaceCornerInfo",
@@ -612,8 +573,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Distributes points in a Fermat spiral for even radial packing.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DFermatSpiral",
@@ -633,8 +593,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Adjusts closed mesh loops toward target edge lengths while preserving topology, centroid, and plane.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DFitPolygonEdgeLengths",
@@ -644,8 +603,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Estimates Gaussian curvature at mesh vertices from the angles of incident faces.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DGaussianCurvature",
@@ -655,8 +613,7 @@
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
     "description": "Traces animated points into trailing motion paths.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DGeometryMotionPath",
@@ -666,8 +623,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Returns the golden ratio constant.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DGoldenRatio",
@@ -697,8 +653,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Computes the discrete Laplacian of a field across grid-connected edges.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DGridLaplacian2D",
@@ -728,8 +683,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Computes when and where a ballistic trajectory intersects a plane.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DGroundImpactSolve",
@@ -739,8 +693,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Grows a point path that follows a surface.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DGrowOnSurface",
@@ -760,8 +713,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Diffuses a scalar field across a mesh between source and sink points.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DHarmonicField",
@@ -771,8 +723,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Deforms a curve into a helical pattern around its path.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DHelix",
@@ -782,8 +733,7 @@
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
     "description": "Fits a geometry chain between endpoints using inverse kinematics.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DIKSolver",
@@ -803,8 +753,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Converts three-dimensional lattice coordinates into a flat index, with X varying fastest.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DIndexOfLatticeCoordinate",
@@ -814,8 +763,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Insets mesh faces individually or as connected regions.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInsetFaces",
@@ -825,8 +773,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Tests whether a position lies inside a geometry bounding box.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInsideBBox",
@@ -836,8 +783,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Tests whether a position lies inside a camera's view frustum.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInsideFrustum",
@@ -847,8 +793,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Tests camera-frustum containment from explicit field-of-view and render dimensions.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInsideFrustumLegacy",
@@ -858,8 +803,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Tests whether a position lies inside a prism defined by four reference points.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInsidePrism",
@@ -869,8 +813,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Tests whether a position lies within a quad face.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInsideQuadFace",
@@ -880,8 +823,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Tests whether a position lies inside a rectangle defined by three corners.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInsideRectangle",
@@ -891,8 +833,7 @@
     "catalog_id": "42b69b86-583a-426e-aefa-48a51eb2acb5",
     "description": "Computes the bounds and origin of the current instance.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInstanceInfo",
@@ -902,8 +843,7 @@
     "catalog_id": "42b69b86-583a-426e-aefa-48a51eb2acb5",
     "description": "Computes instance bounds and origins from explicitly supplied instances.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInstanceInfoLegacy",
@@ -913,8 +853,7 @@
     "catalog_id": "42b69b86-583a-426e-aefa-48a51eb2acb5",
     "description": "Fits instances to quad faces using their corner directions and surface normals.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInstanceMatrix",
@@ -924,8 +863,7 @@
     "catalog_id": "42b69b86-583a-426e-aefa-48a51eb2acb5",
     "description": "Places instances on mesh faces.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DInstanceOnFaces",
@@ -935,8 +873,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Clamps an integer between lower and upper bounds.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DIntegerClamp",
@@ -946,8 +883,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Processes mesh edges sequentially with a closure, carrying state between edges.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DIterateOverEdges",
@@ -987,8 +923,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Selects the largest connected mesh island.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DLargestIsland",
@@ -998,8 +933,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Approximates the largest rotated rectangle that fits inside a closed XY outline, including holes.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DLargestRectangle",
@@ -1009,8 +943,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Tests whether two line segments intersect.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DLineIntersect",
@@ -1020,8 +953,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Computes the intersection position of two intersecting line segments.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DLineIntersectPoint",
@@ -1031,8 +963,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Tests two line segments for intersection and computes their intersection position.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DLineLineIntersection",
@@ -1062,8 +993,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Generates seamlessly repeating coordinates for periodic animation.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DLoopingCoordinates",
@@ -1073,8 +1003,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Recursively divides horizontal polygons into smaller lots at their original elevations, optionally preserving boundary access. Holes are not supported.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DLotSubdivision",
@@ -1084,8 +1013,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Opens a closed curve while preserving its shape.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DMakeCurveAcyclic",
@@ -1095,8 +1023,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Welds nearby mesh vertices within geometry groups.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DMergeByDistance",
@@ -1106,8 +1033,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Selects mesh edges that belong to exactly one face.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DMeshBoundary",
@@ -1117,8 +1043,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Converts a mesh into a repeating lattice-cell structure.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DMeshToLattice",
@@ -1128,8 +1053,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Converts a midpoint and range into lower and upper bounds.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DMidpointRangeToMinMax",
@@ -1139,8 +1063,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Finds a minimum-weight tree connecting all vertices of a connected mesh.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DMinimumSpanningTree",
@@ -1150,8 +1073,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Mirrors a mesh across coordinate planes relative to an origin or object.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DMirror",
@@ -1161,8 +1083,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Approximates a root of a system of equations using Newton's method.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DMultivariateNewtonSolver",
@@ -1172,8 +1093,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Finds each point's nearest neighbors and stores their indices and positions as named attributes.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DNNearestNeighbors",
@@ -1193,8 +1113,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Samples the nearest point and its spatial relationship to a position.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DNearestPointInfo",
@@ -1204,8 +1123,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Retrieves connected neighboring vertices in weighted order.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DNeighborsOfVertex",
@@ -1215,8 +1133,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Generates a tube mesh along a curve.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DNoodle",
@@ -1226,8 +1143,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Remaps a float field to the zero-to-one range using its domain-wide bounds.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DNormalizeField",
@@ -1237,8 +1153,7 @@
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
     "description": "Traces an object's movement into a trailing motion path.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DObjectMotionPath",
@@ -1248,8 +1163,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Organizes a point cloud into a hierarchical subdivision of cubic cells.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DOctree",
@@ -1259,8 +1173,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Finds the opposite vertex of a triangle adjoining an edge.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DOppositeCornerOfTriangleAdjacentToEdge",
@@ -1270,8 +1183,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Finds the minimum-area rotated bounding rectangle of curves or meshes in the XY plane.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DOrientedBounds2D",
@@ -1281,8 +1193,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Packs curves across a target surface through cost-driven path growth.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPackCurves",
@@ -1292,8 +1203,7 @@
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
     "description": "Emits particles that follow varied trajectories toward a target.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DParticleTracking",
@@ -1303,8 +1213,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Fills holes in a mesh.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPatchMesh",
@@ -1334,8 +1243,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Computes the normal of a plane defined by three points.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPlaneNormal",
@@ -1345,8 +1253,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Connects nearby points into a network of mesh edges.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPlexus",
@@ -1356,8 +1263,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Generates a regular three-dimensional point lattice covering a bounding box, with X varying fastest.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPointLattice",
@@ -1367,8 +1273,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Constructs a line segment from a point and slope.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPointSlopeLine",
@@ -1378,8 +1283,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Splits mesh faces into triangle fans around their centers.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPokeFaces",
@@ -1389,8 +1293,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Splits a face into a triangle fan around a position.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPokeTriangle",
@@ -1400,8 +1303,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Decomposes a matrix's linear transform into rotation and symmetric stretch.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPolarDecomposition",
@@ -1421,8 +1323,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Separates the current position into X, Y, and Z components.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPositionComponents",
@@ -1432,8 +1333,7 @@
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
     "description": "Computes a point's position correction from internal pressure.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DPressureCorrection",
@@ -1453,8 +1353,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Retrieves the four corner positions of a quad face.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DQuadCorners",
@@ -1464,8 +1363,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Generates a sphere mesh with quad topology.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DQuadSphere",
@@ -1475,8 +1373,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Computes the tangent vector of a quad face.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DQuadTangent",
@@ -1486,8 +1383,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Divides horizontal polygons into city blocks at their original elevations, separated by ring roads and radial streets. Holes are not supported.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DRadialCityBlocks",
@@ -1497,8 +1393,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Generates a random point within a spherical shell.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DRandomPointInShell",
@@ -1508,8 +1403,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Triangulates a randomly selected subset of mesh faces.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DRandomTriangulate",
@@ -1519,8 +1413,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Generates a random vector with separate planar and vertical ranges.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DRandomXYZ",
@@ -1540,8 +1433,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Resamples curves to approximately even spacing while preserving sharp corners and endpoints.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DResampleCurveSharp",
@@ -1551,8 +1443,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Curls a curve into a rolled shape.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DRollCurve",
@@ -1562,8 +1453,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Rounds a value to a multiple of a step size.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DRoundToStep",
@@ -1573,8 +1463,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Distributes points across a mesh surface, with rest-position sampling to stabilize placement on deformed meshes.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DScatterPoints",
@@ -1584,8 +1473,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Computes each point's distance to the nearest UV seam.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSeamDistance",
@@ -1595,8 +1483,7 @@
     "catalog_id": "79edff09-4687-43ee-a70d-a914b48a7064",
     "description": "Applies the host object's transform or its inverse to geometry.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSelfTransform",
@@ -1606,8 +1493,7 @@
     "catalog_id": "0ae45307-5d97-4d18-8e17-e6b76337f494",
     "description": "Sets mesh vertex positions from a named vector attribute.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSetPositionByAttribute",
@@ -1617,8 +1503,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Smooths curve control points through repeated resampling and averaging.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSmoothCurve",
@@ -1638,8 +1523,7 @@
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
     "description": "Tests two point-based spheres for overlap and computes their collision response direction.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSphereCollision",
@@ -1649,8 +1533,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Subdivides quad faces along a chosen direction.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSplitQuad",
@@ -1660,8 +1543,7 @@
     "catalog_id": "42b69b86-583a-426e-aefa-48a51eb2acb5",
     "description": "Separates geometry groups into instances with independent pivots.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSplitToInstances",
@@ -1731,8 +1613,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Builds roof facets from a straight skeleton, adding roof rise to each polygon elevation independently.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DStraightSkeletonRoof",
@@ -1752,8 +1633,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Samples a mesh's surface normal at a position.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSurfaceNormal",
@@ -1763,8 +1643,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Sweeps a changing profile along a curve to create a lofted mesh.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DSweepCurve",
@@ -1784,8 +1663,7 @@
     "catalog_id": "d01b4103-9bd9-4000-85ac-01daecc6f8fb",
     "description": "Generates a regular tetrahedron mesh.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DTetrahedron",
@@ -1795,8 +1673,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Computes the signed volume of a tetrahedron defined by four vertices.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DTetrahedronVolume",
@@ -1816,8 +1693,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Approximates a root of a single-variable function using Newton's method.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DUnivariateNewtonSolver",
@@ -1827,8 +1703,7 @@
     "catalog_id": "a00613a9-35de-4a6b-b228-aa56f2e0b2e2",
     "description": "Sweeps a profile along a curve to create a UV-mapped strip.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DUVMappedStrip",
@@ -1838,8 +1713,7 @@
     "catalog_id": "98d25f91-6eaf-46b3-86d1-d8d0ce8bf438",
     "description": "Unwraps mesh faces into UV coordinates along seam edges.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DUVUnwrap",
@@ -1849,8 +1723,7 @@
     "catalog_id": "4b43fdc1-9966-43b0-aa00-59debb089aef",
     "description": "Converts an XY direction vector into an angle in radians.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DVectorToAngle",
@@ -1870,8 +1743,7 @@
     "catalog_id": "79edff09-4687-43ee-a70d-a914b48a7064",
     "description": "Transforms a position into camera view, clip, and normalized device coordinates.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DViewTransform",
@@ -1881,8 +1753,7 @@
     "catalog_id": "e10d27b4-df88-49b5-b1c5-d0de12a2f657",
     "description": "Computes the enclosed volume of a mesh.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DVolumeOfMesh",
@@ -1912,8 +1783,7 @@
     "catalog_id": "5041e8cb-20f4-45eb-b105-ede09977e7df",
     "description": "Simulates mesh jiggle driven by the host object's movement.",
     "tags": [
-      "A3D",
-      "Geometry Nodes"
+      "A3D"
     ],
     "author": "ashlee3dee",
     "class": "A3DWiggle",

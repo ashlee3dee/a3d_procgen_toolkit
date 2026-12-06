@@ -14,6 +14,25 @@ PREVIEW_SIZE = 256
 PADDING_FRACTION = 0.125
 
 
+def prepare_icon_previews(config, assets, *, generate_missing=False):
+    """Generate missing bundled icons during setup, then validate coverage."""
+    if "icon_manifest" not in config.data["paths"]:
+        return {}
+    manifest = config.path("icon_manifest")
+    if not manifest.is_file():
+        bundled_source = Path(__file__).resolve().parents[1] / "nodegroups"
+        if (generate_missing and config.path("source") == bundled_source
+                and manifest.name == "manifest.json"):
+            from generate_node_icons import main
+            main(output=manifest.parent)
+        else:
+            raise ValueError(
+                f"Icon manifest missing: {manifest}. Run setup for the bundled pack; "
+                "other packs must supply their configured icon manifest."
+            )
+    return read_icon_previews(manifest, assets)
+
+
 def preview_svg(source, paper):
     """Wrap an SVG in an opaque paper tile using only the standard library."""
     root = ET.fromstring(source)

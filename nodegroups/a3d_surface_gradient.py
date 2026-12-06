@@ -32,5 +32,3 @@ class A3DSurfaceGradient(CustomGeometryGroup):
             point_gradient = face_gradient.point.evaluate()
             point_gradient >> vector
             point_gradient.normalize() >> direction
-        with g.Frame("4. Warn when input faces are not triangles"):
-            g.Warning.info(g.FaceNeighbors().o.vertex_count != 3, "Surface Gradient requires triangle faces")

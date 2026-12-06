@@ -18,7 +18,7 @@ from node_icon_designs import all_designs
 
 
 OUTPUT = ROOT / "assets" / "node_icons"
-FONT_SOURCE = OUTPUT / "study-01" / "fonts"
+FONT_SOURCE = ROOT / "tools" / "site" / "fonts"
 
 
 def categories():
@@ -37,14 +37,14 @@ def inline(svg, prefix, size):
             .replace('width="64" height="64"', f'width="{size}" height="{size}"'))
 
 
-def gallery(entries):
+def gallery(entries, output=OUTPUT):
     sections = []
     for number, category in enumerate(sorted({e["category"] for e in entries}), 1):
         cards = []
         for e in entries:
             if e["category"] != category:
                 continue
-            svg = (OUTPUT / e["file"]).read_text(encoding="utf-8")
+            svg = (output / e["file"]).read_text(encoding="utf-8")
             samples = "".join(f'<span>{inline(svg,e["module"]+str(s),s)}<b>{s}</b></span>' for s in (24,32,48))
             cards.append(f'''<article data-search="{escape((e['name']+' '+e['description']).lower(),quote=True)}">
 <div class="index"><span>GN / {e['index']:03d}</span><a href="{e['file']}" download aria-label="Download {escape(e['name'])} SVG">SVG ↗</a></div>
@@ -76,7 +76,7 @@ for(const button of document.querySelectorAll('button[data-mode]'))button.onclic
     return html.replace('__ICON_COUNT__', str(len(entries)))
 
 
-def overview(entries):
+def overview(entries, output=OUTPUT):
     """A compact, label-bearing overview suitable for raster rendering or print."""
     cols, cell_w, cell_h = 10, 160, 112
     height = 142 + ((len(entries)+cols-1)//cols)*cell_h
@@ -86,7 +86,7 @@ def overview(entries):
             f'<text x="40" y="91" fill="{RED}" font-family="monospace" font-size="11">{len(entries)} NODE ICONS / ART × SYSTEMS / 01</text>']
     for i, e in enumerate(entries):
         x, y = 40+(i%cols)*cell_w, 116+(i//cols)*cell_h
-        svg = ET.fromstring((OUTPUT/e["file"]).read_text(encoding="utf-8"))
+        svg = ET.fromstring((output/e["file"]).read_text(encoding="utf-8"))
         drawing = ET.tostring(list(svg)[2],encoding="unicode")
         body.append(f'<path d="M{x} {y} h{cell_w}" stroke="#c8c8c0" stroke-width="1"/>')
         body.append(f'<g transform="translate({x+48},{y+6})">{drawing}</g>')
@@ -101,7 +101,9 @@ def overview(entries):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="{height}" viewBox="0 0 1680 {height}">'+"".join(body)+"</svg>"
 
 
-def main():
+def main(output=OUTPUT):
+    # An explicit destination also lets setup verify a clean icon generation.
+    OUTPUT = Path(output)
     assets=json.loads((ROOT/"nodegroups/assets.json").read_text(encoding="utf-8"))
     designs=all_designs()
     names={name[4:] for name in assets}
@@ -141,8 +143,8 @@ def main():
               "palette":{"ink":INK,"signal":RED,"paper":PAPER},"transparent":True,
               "icons":entries}
     (OUTPUT/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    (OUTPUT/"index.html").write_text(gallery(entries),encoding="utf-8")
-    (OUTPUT/"overview.svg").write_text(overview(entries),encoding="utf-8")
+    (OUTPUT/"index.html").write_text(gallery(entries, OUTPUT),encoding="utf-8")
+    (OUTPUT/"overview.svg").write_text(overview(entries, OUTPUT),encoding="utf-8")
     with ZipFile(OUTPUT/"A3D_Node_Icons.zip","w",ZIP_DEFLATED) as archive:
         for folder in ["svg","mono","fonts"]:
             for source in sorted((OUTPUT/folder).iterdir()):

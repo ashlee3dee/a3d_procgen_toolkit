@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from project_config import Config, DEFAULT_CONFIG
 import cli
 from nodegroup_assets import discover_groups, reconcile_assets, validate_assets
-from nodegroup_previews import read_icon_previews
+from nodegroup_previews import prepare_icon_previews, read_icon_previews
 
 
 class ConfigTests(unittest.TestCase):
@@ -51,7 +51,7 @@ class ConfigTests(unittest.TestCase):
     def test_executable_override(self):
         cfg = self.load()
         with patch.dict(os.environ, {"BLENDER": "bin/blender"}):
-            self.assertEqual(cfg.executable("blender"), str(self.path.parent / "bin" / "blender"))
+            self.assertEqual(Path(cfg.executable("blender")), self.path.parent / "bin" / "blender")
 
 
 class CommandTests(unittest.TestCase):
@@ -117,6 +117,20 @@ class ManifestTests(unittest.TestCase):
 
 
 class IconPreviewTests(unittest.TestCase):
+    def test_clean_setup_generates_icons_from_tracked_sources(self):
+        cfg = Config(DEFAULT_CONFIG)
+        assets = json.loads(cfg.path("manifest").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg.data["paths"]["icon_manifest"] = str(Path(tmp) / "manifest.json")
+            with self.assertRaisesRegex(ValueError, "Run setup"):
+                prepare_icon_previews(cfg, assets)
+            previews = prepare_icon_previews(cfg, assets, generate_missing=True)
+            self.assertEqual(set(previews), set(assets))
+            self.assertTrue((Path(tmp) / "fonts" / "orbitron-variable.ttf").is_file())
+            self.assertTrue((Path(tmp) / "index.html").is_file())
+            with patch("generate_node_icons.main", side_effect=AssertionError("Existing icons overwritten")):
+                self.assertEqual(prepare_icon_previews(cfg, assets, generate_missing=True), previews)
+
     def test_unused_icons_do_not_block_active_previews(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)

@@ -54,6 +54,9 @@ def main():
     if not CONFIG.path("catalogs").is_file():
         raise RuntimeError(f"Catalog file missing: {CONFIG.path('catalogs')}")
     validate_assets(desired, read_catalogs(CONFIG.path("catalogs")))
+    from nodegroup_previews import prepare_icon_previews
+    previews = prepare_icon_previews(CONFIG, desired, generate_missing=args.command == "setup")
+    print(f"Asset icons: {len(previews)} validated")
 
 
 if __name__ == "__main__":
