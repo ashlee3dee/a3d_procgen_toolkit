@@ -30,7 +30,7 @@ class ConfigTests(unittest.TestCase):
     def test_paths_follow_config_not_working_directory(self):
         self.data["paths"]["source"] = "src/my_pack"
         cfg = self.load()
-        self.assertEqual(cfg.path("source"), self.path.parent / "src" / "my_pack")
+        self.assertEqual(cfg.path("source"), (self.path.parent / "src" / "my_pack").resolve())
         self.assertEqual(cfg.package, "my_pack")
 
     def test_rejects_invalid_configuration(self):
@@ -51,7 +51,7 @@ class ConfigTests(unittest.TestCase):
     def test_executable_override(self):
         cfg = self.load()
         with patch.dict(os.environ, {"BLENDER": "bin/blender"}):
-            self.assertEqual(Path(cfg.executable("blender")), self.path.parent / "bin" / "blender")
+            self.assertEqual(Path(cfg.executable("blender")), (self.path.parent / "bin" / "blender").resolve())
 
 
 class CommandTests(unittest.TestCase):
@@ -80,7 +80,7 @@ class CommandTests(unittest.TestCase):
                 run.return_value.returncode = 0
                 self.assertEqual(cli.main(["test", "--config", str(config)]), 0)
                 self.assertEqual(os.environ["NODEPACK_CONFIG"], str(config.resolve()))
-                self.assertEqual(run.call_args.kwargs["cwd"], config.parent)
+                self.assertEqual(run.call_args.kwargs["cwd"], config.parent.resolve())
 
 
 class ManifestTests(unittest.TestCase):
