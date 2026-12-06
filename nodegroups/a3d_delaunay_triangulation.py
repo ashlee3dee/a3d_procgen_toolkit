@@ -32,7 +32,7 @@ class A3DDelaunayTriangulation(CustomGeometryGroup):
         boolean_math = (g.NamedAttribute.integer("_dt_a").o.attribute >= domain_size.o.point_count) | (g.NamedAttribute.integer("_dt_b").o.attribute >= domain_size.o.point_count)
         boolean_math_1 = boolean_math | (g.NamedAttribute.integer("_dt_c").o.attribute >= domain_size.o.point_count)
         math_1 = g.Math.minimum(named_attribute_3.o.attribute, named_attribute_4.o.attribute).o.value * (domain_size.o.point_count + 3)
-        accumulate_field = g.AccumulateField.point.integer(group_index=math_1 + g.Math.maximum(named_attribute_3.o.attribute, named_attribute_4.o.attribute))
+        accumulate_field = g.AccumulateField.point.integer(group_id=math_1 + g.Math.maximum(named_attribute_3.o.attribute, named_attribute_4.o.attribute))
         store_named_attribute = (
             g.Points()
             >> g.StoreNamedAttribute.point.integer(name="_dt_a", value=domain_size.o.point_count)
@@ -40,7 +40,7 @@ class A3DDelaunayTriangulation(CustomGeometryGroup):
             >> g.StoreNamedAttribute.point.integer(name="_dt_c", value=domain_size.o.point_count + 2)
         )
         repeat_zone = g.RepeatZone(domain_size.o.point_count)
-        triangles = repeat_zone.items.geometry("Triangles", store_named_attribute)
+        triangles = repeat_zone.items.geometry(store_named_attribute, "Triangles")
         vector = (bounding_box.o.min + bounding_box.o.max) * 0.5
         vector_1 = bounding_box.o.max - bounding_box.o.min
         math_2 = vector_1.x.max(vector_1.y).max(0.00001)

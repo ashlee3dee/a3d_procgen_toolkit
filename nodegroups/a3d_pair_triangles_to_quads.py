@@ -55,10 +55,10 @@ class A3DTrianglesToQuads(CustomGeometryGroup):
             paired = leader | mutual.o.result & leader.face.at(partner_face)
         with g.Frame("5. Rebuild one quad per leader from its corner positions"):
             capture = g.CaptureAttribute.face(geometry=mesh)
-            a0 = capture.items.vector("A0", corner_a0)
-            b = capture.items.vector("B", corner_b)
-            a1 = capture.items.vector("A1", corner_a1)
-            a2 = capture.items.vector("A2", corner_a2)
+            a0 = capture.items.vector(corner_a0, "A0")
+            b = capture.items.vector(corner_b, "B")
+            a1 = capture.items.vector(corner_a1, "A1")
+            a2 = capture.items.vector(corner_a2, "A2")
             corner_position = g.IndexSwitch.vector(g.Index().o.index.modulo(4), (a0.output, b.output, a1.output, a2.output))
             quads = (
                 capture.o.geometry

@@ -16,9 +16,9 @@ class A3DPatchMesh(CustomGeometryGroup):
         for_each = g.ForEachGeometryElementZone(geometry=mesh >> g.SeparateGeometry.edge(selection=A3DMeshBoundary()) >> g.MeshToCurve(), domain="CURVE")
         curve_to_mesh = g.CurveToMesh(curve=for_each.input.o.element)
         set_position = g.SetPosition(geometry=g.MeshCircle.n_gon(g.DomainSize(geometry=curve_to_mesh).o.point_count), position=g.SampleIndex.point.vector(curve_to_mesh, g.Position(), g.Index()))
-        set_position >> for_each.generation.input
+        patch = for_each.generated_items.geometry(set_position, "Patch")
         (
-            g.JoinGeometry(geometry=(for_each.generation.output, mesh))
+            g.JoinGeometry(geometry=(patch.output, mesh))
             >> g.MergeByDistance()
             >> mesh_1
         )

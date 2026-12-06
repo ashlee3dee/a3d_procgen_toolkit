@@ -27,8 +27,8 @@ class A3DOrientedBounds2D(CustomGeometryGroup):
         with g.Frame("2. Test each edge direction for the smallest rectangle"):
             edge_vertices = g.EdgeVertices()
             repeat_zone = g.RepeatZone(domain_size.o.edge_count)
-            best_area = repeat_zone.items.float("Best Area", 1_000_000_000_000_000_000_000_000_000_000.0)
-            best_axis = repeat_zone.items.vector("Best Axis", (1.0, 0.0, 0.0))
+            best_area = repeat_zone.items.float(1_000_000_000_000_000_000_000_000_000_000.0, "Best Area")
+            best_axis = repeat_zone.items.vector((1.0, 0.0, 0.0), "Best Axis")
             vector = edge_vertices.o.position_2 - edge_vertices.o.position_1
             sample_index = g.SampleIndex.edge.vector(convex_hull, g.CombineXYZ(x=vector.x, y=vector.y), repeat_zone.iteration)
             vector_math = sample_index.o.value.normalize()

@@ -41,15 +41,15 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
             )
         with g.Frame("3. Quadtree: split cells the outline may cross, one level per s"):
             repeat_zone = g.RepeatZone(levels)
-            active = repeat_zone.items.geometry("Active", mesh_to_points)
-            leaves = repeat_zone.items.geometry("Leaves")
-            cell_size_1 = repeat_zone.items.float("Cell Size", math_1)
-            level_1 = repeat_zone.items.integer("Level", levels)
+            active = repeat_zone.items.geometry(mesh_to_points, "Active")
+            leaves = repeat_zone.items.geometry(name="Leaves")
+            cell_size_1 = repeat_zone.items.float(math_1, "Cell Size")
+            level_1 = repeat_zone.items.integer(levels, "Level")
             with g.Frame("Near = outline within half a diagonal (+ Grading, + clearance)"):
-                compare = g.GeometryProximity(target=curve_to_mesh, target_element="EDGES").o.distance < cell_size_1.current * (grading + 0.7071068) + switch
+                compare = g.GeometryProximity(geometry=curve_to_mesh, target_element="EDGES").o.distance < cell_size_1.current * (grading + 0.7071068) + switch
             with g.Frame("Far cells inside the shape are finished; far cells outside go"):
                 store_named_attribute = (
-                    g.DeleteGeometry.point(active.current, compare | ~(g.GeometryProximity(target=fill_curve).o.distance < cell_size * 0.001))
+                    g.DeleteGeometry.point(active.current, compare | ~(g.GeometryProximity(geometry=fill_curve).o.distance < cell_size * 0.001))
                     >> g.StoreNamedAttribute.point.integer(name=".a3d_quadtree_level", value=level_1.current)
                     >> g.StoreNamedAttribute.point.float(name=".a3d_quadtree_size", value=cell_size_1.current)
                 )
@@ -67,8 +67,8 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
             level_1.current - 1 >> level_1.next
         with g.Frame("4. Keep the smallest cells whose centres are inside"):
             with g.Frame("With Fit Outline, keep whole cells clear of the outline"):
-                compare_1 = g.GeometryProximity(target=curve_to_mesh, target_element="EDGES").o.distance >= fit_outline.switch.float(true=cell_size * 0.7071068 + switch)
-                boolean_math = (g.GeometryProximity(target=fill_curve).o.distance < cell_size * 0.001) & compare_1
+                compare_1 = g.GeometryProximity(geometry=curve_to_mesh, target_element="EDGES").o.distance >= fit_outline.switch.float(true=cell_size * 0.7071068 + switch)
+                boolean_math = (g.GeometryProximity(geometry=fill_curve).o.distance < cell_size * 0.001) & compare_1
             store_named_attribute_1 = (
                 active.result
                 >> g.DeleteGeometry.point(selection=~boolean_math)
@@ -78,7 +78,7 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
             join_geometry_1 = g.JoinGeometry(geometry=(leaves.result, store_named_attribute_1))
         with g.Frame("5. Balance: split cells beside cells under half their size"):
             repeat_zone_1 = g.RepeatZone(levels * 2)
-            cells = repeat_zone_1.items.geometry("Cells", join_geometry_1)
+            cells = repeat_zone_1.items.geometry(join_geometry_1, "Cells")
             with g.Frame("Every cell as a square face (face index = cell index)"):
                 instance_on_points = g.InstanceOnPoints(points=cells.current, instance=g.Grid(vertices_x=2, vertices_y=2), scale=g.NamedAttribute.float(".a3d_quadtree_size").o.attribute)
                 realize_instances = g.RealizeInstances(geometry=instance_on_points)
@@ -88,13 +88,13 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
                 vector_math = index_switch.o.output * (g.NamedAttribute.float(".a3d_quadtree_size").o.attribute * 0.75)
                 set_position_2 = duplicate_elements_1 >> g.SetPosition(offset=vector_math)
             with g.Frame("The cell there must be at most twice the prober's size"):
-                compare_2 = g.GeometryProximity(target=realize_instances).o.distance < g.NamedAttribute.float(".a3d_quadtree_size").o.attribute * 0.1
+                compare_2 = g.GeometryProximity(geometry=realize_instances).o.distance < g.NamedAttribute.float(".a3d_quadtree_size").o.attribute * 0.1
                 sample_nearest = g.SampleNearest.face(realize_instances, g.Position())
                 sample_index = g.SampleIndex.point.float(cells.current, g.NamedAttribute.float(".a3d_quadtree_size").o.attribute, sample_nearest)
                 boolean_math_1 = compare_2 & (sample_index > g.NamedAttribute.float(".a3d_quadtree_size").o.attribute * 3.0)
                 capture = g.CaptureAttribute.point(geometry=set_position_2)
-                cell_across = capture.items.integer("Cell Across", sample_nearest)
-                too_big = capture.items.boolean("Too Big", boolean_math_1)
+                cell_across = capture.items.integer(sample_nearest, "Cell Across")
+                too_big = capture.items.boolean(boolean_math_1, "Too Big")
                 delete_geometry = (
                     capture.o.geometry
                     >> g.DeleteGeometry.point(selection=~too_big.output)
@@ -105,7 +105,7 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
                     >> g.GeometryProximity(group_id=cell_across.output, sample_group_id=g.Index(), target_element="POINTS")
                 )
                 capture_1 = g.CaptureAttribute.point(geometry=cells.current)
-                split = capture_1.items.boolean("Split", geometry_proximity.o.is_valid)
+                split = capture_1.items.boolean(geometry_proximity.o.is_valid, "Split")
                 duplicate_elements_2 = (
                     capture_1.o.geometry
                     >> g.DuplicateElements.point(amount=split.output.switch.integer(1, 4))
@@ -122,30 +122,30 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
         with g.Frame("6. Which sides touch half-size cells (a 4-bit mask)"):
             with g.Frame("Side 0: is either half-size cell centre past it there?"):
                 vector_math_2 = g.CombineXYZ(x=-0.25, y=-0.75).o.vector * g.NamedAttribute.float(".a3d_quadtree_size").o.attribute
-                geometry_proximity_1 = g.GeometryProximity(target=cells.result, source_position=g.Position().o.position + vector_math_2, target_element="POINTS")
+                geometry_proximity_1 = g.GeometryProximity(geometry=cells.result, sample_position=g.Position().o.position + vector_math_2, target_element="POINTS")
                 vector_math_3 = g.CombineXYZ(x=0.25, y=-0.75).o.vector * g.NamedAttribute.float(".a3d_quadtree_size").o.attribute
-                geometry_proximity_2 = g.GeometryProximity(target=cells.result, source_position=g.Position().o.position + vector_math_3, target_element="POINTS")
+                geometry_proximity_2 = g.GeometryProximity(geometry=cells.result, sample_position=g.Position().o.position + vector_math_3, target_element="POINTS")
                 compare_3 = geometry_proximity_1.o.distance.min(geometry_proximity_2.o.distance) < g.NamedAttribute.float(".a3d_quadtree_size").o.attribute * 0.1
                 switch_1 = compare_3.switch.integer(true=1)
             with g.Frame("Side 1: is either half-size cell centre past it there?"):
                 vector_math_4 = g.CombineXYZ(x=0.75, y=-0.25).o.vector * g.NamedAttribute.float(".a3d_quadtree_size").o.attribute
-                geometry_proximity_3 = g.GeometryProximity(target=cells.result, source_position=g.Position().o.position + vector_math_4, target_element="POINTS")
+                geometry_proximity_3 = g.GeometryProximity(geometry=cells.result, sample_position=g.Position().o.position + vector_math_4, target_element="POINTS")
                 vector_math_5 = g.CombineXYZ(x=0.75, y=0.25).o.vector * g.NamedAttribute.float(".a3d_quadtree_size").o.attribute
-                geometry_proximity_4 = g.GeometryProximity(target=cells.result, source_position=g.Position().o.position + vector_math_5, target_element="POINTS")
+                geometry_proximity_4 = g.GeometryProximity(geometry=cells.result, sample_position=g.Position().o.position + vector_math_5, target_element="POINTS")
                 compare_4 = geometry_proximity_3.o.distance.min(geometry_proximity_4.o.distance) < g.NamedAttribute.float(".a3d_quadtree_size").o.attribute * 0.1
                 switch_2 = compare_4.switch.integer(true=2)
             with g.Frame("Side 2: is either half-size cell centre past it there?"):
                 vector_math_6 = g.CombineXYZ(x=0.25, y=0.75).o.vector * g.NamedAttribute.float(".a3d_quadtree_size").o.attribute
-                geometry_proximity_5 = g.GeometryProximity(target=cells.result, source_position=g.Position().o.position + vector_math_6, target_element="POINTS")
+                geometry_proximity_5 = g.GeometryProximity(geometry=cells.result, sample_position=g.Position().o.position + vector_math_6, target_element="POINTS")
                 vector_math_7 = g.CombineXYZ(x=-0.25, y=0.75).o.vector * g.NamedAttribute.float(".a3d_quadtree_size").o.attribute
-                geometry_proximity_6 = g.GeometryProximity(target=cells.result, source_position=g.Position().o.position + vector_math_7, target_element="POINTS")
+                geometry_proximity_6 = g.GeometryProximity(geometry=cells.result, sample_position=g.Position().o.position + vector_math_7, target_element="POINTS")
                 compare_5 = geometry_proximity_5.o.distance.min(geometry_proximity_6.o.distance) < g.NamedAttribute.float(".a3d_quadtree_size").o.attribute * 0.1
                 switch_3 = compare_5.switch.integer(true=4)
             with g.Frame("Side 3: is either half-size cell centre past it there?"):
                 vector_math_8 = g.CombineXYZ(x=-0.75, y=0.25).o.vector * g.NamedAttribute.float(".a3d_quadtree_size").o.attribute
-                geometry_proximity_7 = g.GeometryProximity(target=cells.result, source_position=g.Position().o.position + vector_math_8, target_element="POINTS")
+                geometry_proximity_7 = g.GeometryProximity(geometry=cells.result, sample_position=g.Position().o.position + vector_math_8, target_element="POINTS")
                 vector_math_9 = g.CombineXYZ(x=-0.75, y=-0.25).o.vector * g.NamedAttribute.float(".a3d_quadtree_size").o.attribute
-                geometry_proximity_8 = g.GeometryProximity(target=cells.result, source_position=g.Position().o.position + vector_math_9, target_element="POINTS")
+                geometry_proximity_8 = g.GeometryProximity(geometry=cells.result, sample_position=g.Position().o.position + vector_math_9, target_element="POINTS")
                 compare_6 = geometry_proximity_7.o.distance.min(geometry_proximity_8.o.distance) < g.NamedAttribute.float(".a3d_quadtree_size").o.attribute * 0.1
                 switch_4 = compare_6.switch.integer(true=8)
             integer_math = switch_1 + switch_2 + switch_3 + switch_4
@@ -153,12 +153,12 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
                 index_switch_1 = g.IndexSwitch.integer(integer_math, (0, 1, 1, 2, 1, 3, 2, 4, 1, 2, 3, 4, 2, 4, 4, 5))
                 index_switch_2 = g.IndexSwitch.integer(integer_math, (0, 0, 1, 0, 2, 0, 1, 0, 3, 3, 1, 3, 2, 2, 1, 0))
             capture_2 = g.CaptureAttribute.point(geometry=cells.result)
-            centre = capture_2.items.vector("Centre", g.Position())
-            size = capture_2.items.float("Size", g.NamedAttribute.float(".a3d_quadtree_size").o.attribute)
-            template = capture_2.items.integer("Template", index_switch_1)
-            turns = capture_2.items.integer("Turns", index_switch_2)
-            level_2 = capture_2.items.integer("Level", g.NamedAttribute.integer(".a3d_quadtree_level").o.attribute)
-            square_1 = capture_2.items.boolean("Square", g.Compare.integer.equal(integer_math, 0))
+            centre = capture_2.items.vector(g.Position(), "Centre")
+            size = capture_2.items.float(g.NamedAttribute.float(".a3d_quadtree_size").o.attribute, "Size")
+            template = capture_2.items.integer(index_switch_1, "Template")
+            turns = capture_2.items.integer(index_switch_2, "Turns")
+            level_2 = capture_2.items.integer(g.NamedAttribute.integer(".a3d_quadtree_level").o.attribute, "Level")
+            square_1 = capture_2.items.boolean(g.Compare.integer.equal(integer_math, 0), "Square")
         with g.Frame("7. Build each template face from a unit quad"):
             with g.Frame("One copy of the cell per template face"):
                 duplicate_elements_3 = (
@@ -180,8 +180,8 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
             )
             with g.Frame("Keep level and square flags on the faces before welding"):
                 capture_3 = g.CaptureAttribute.face(geometry=set_position_3)
-                level_3 = capture_3.items.integer("Level", level_2.output)
-                square_2 = capture_3.items.boolean("Square", square_1.output)
+                level_3 = capture_3.items.integer(level_2.output, "Level")
+                square_2 = capture_3.items.boolean(square_1.output, "Square")
         with g.Frame("8. Weld: shared corners and midpoints merge, triangles lose the"):
             merge_by_distance = (
                 capture_3.o.geometry
@@ -189,7 +189,7 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
             )
             with g.Frame("Cells touching only at a corner: drop the faces there"):
                 repeat_zone_2 = g.RepeatZone(3)
-                mesh_1 = repeat_zone_2.items.geometry("Mesh", merge_by_distance)
+                mesh_1 = repeat_zone_2.items.geometry(merge_by_distance, "Mesh")
                 with g.Frame("Bowtie = two more edges than faces at a vertex"):
                     vertex_neighbors = g.VertexNeighbors()
                     compare_7 = vertex_neighbors.o.vertex_count - vertex_neighbors.o.face_count >= 2
@@ -214,7 +214,7 @@ class A3DAdaptiveQuadFill(CustomGeometryGroup):
                 join_geometry_2 = A3DTrianglesToQuads(Mesh=flip_faces).o.mesh
             with g.Frame("Mark the band before joining it to the squares"):
                 capture_5 = g.CaptureAttribute.face(geometry=join_geometry_2)
-                band = capture_5.items.boolean("Band", True)
+                band = capture_5.items.boolean(True, "Band")
             merge_by_distance_1 = g.MergeByDistance(geometry=g.JoinGeometry(geometry=(mesh_1.result, capture_5.o.geometry)), distance=cell_size * 0.001)
             switch_8 = fit_outline.switch.geometry(mesh_1.result, merge_by_distance_1)
         with g.Frame("10. Make every face point up (+Z), tidy attributes"):

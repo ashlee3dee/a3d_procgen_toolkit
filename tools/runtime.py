@@ -21,8 +21,12 @@ def main():
     if args.command == "setup":
         libraries.mkdir(parents=True, exist_ok=True)
         subprocess.run([sys.executable, "-m", "ensurepip", "--upgrade"], check=True)
+        # Pull in the "networkx" extra too: nodebpy's node-arrange layout uses it
+        # for the Sugiyama auto-arrangement and otherwise falls back to a plainer
+        # column layout for every generated tree.
+        package, version = CONFIG.data["runtime"]["nodebpy"].split("==", 1)
         subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "--target",
-                        str(libraries), CONFIG.data["runtime"]["nodebpy"]], check=True)
+                        str(libraries), f"{package}[networkx]=={version}"], check=True)
     sys.path.insert(0, str(libraries))
     installed = importlib.metadata.version("nodebpy")
     expected = CONFIG.data["runtime"]["nodebpy"].split("==", 1)[1]
@@ -38,8 +42,13 @@ def main():
     existing = read_assets(CONFIG.path("manifest"))
     desired = reconcile_assets(groups, existing, CONFIG.package,
                                author=CONFIG.data["pack"]["author"], tags=CONFIG.data["pack"]["tags"])
+    try:
+        import networkx
+        arrange_status = f"networkx {networkx.__version__} (Sugiyama)"
+    except ImportError:
+        arrange_status = "missing (falling back to simple arrangement; run setup)"
     print(f"Blender: {bpy.app.version_string}; Python: {sys.version.split()[0]}")
-    print(f"nodebpy: {installed}; groups: {len(groups)}")
+    print(f"nodebpy: {installed}; groups: {len(groups)}; auto-arrange: {arrange_status}")
     print(f"Configuration: {CONFIG.filename}")
     print("Manifest: synchronized" if existing == desired else "Manifest differs: run sync and review the diff")
     if not CONFIG.path("catalogs").is_file():

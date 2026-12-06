@@ -20,7 +20,7 @@ class A3DUnivariateNewtonSolver(CustomGeometryGroup):
 
         with g.Frame("1. Newton iterations: X -= f(X) / derivative"):
             repeat_zone = g.RepeatZone(iterations)
-            x = repeat_zone.items.float("x", initial_guess)
+            x = repeat_zone.items.float(initial_guess, "x")
             derivative = A3DDerivative(**{"Function Closure": function_closure}, X=x.current, Delta=step_size)
             needs_step = abs(derivative.o.value) > epsilon.max(0.0)
             usable_slope = abs(derivative.o.slope) > 0.000000000001

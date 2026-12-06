@@ -14,6 +14,6 @@ class A3DLinearFaceSubdivision(CustomGeometryGroup):
         output = tree.outputs.geometry("Mesh", description="Subdivided mesh with linearly interpolated positions; face-varying attribute handling follows Subdivision Surface")
         with g.Frame("1. Capture unsmoothed point positions"):
             capture = g.CaptureAttribute.point(geometry=mesh)
-            rest = capture.items.vector("Linear Position", g.Position())
+            rest = capture.items.vector(g.Position(), "Linear Position")
         with g.Frame("2. Subdivide topology and restore interpolated positions"):
             capture.o.geometry >> g.SubdivisionSurface(level=level) >> g.SetPosition(position=rest.output) >> output

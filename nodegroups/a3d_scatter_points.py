@@ -25,7 +25,7 @@ class A3DScatterPoints(CustomGeometryGroup):
         with g.Frame():
             menu_switch = g.MenuSwitch.integer(mode, {"Random": 0, "Poisson Disk": 1})
             capture = g.CaptureAttribute.point(geometry=mesh)
-            value = capture.items.vector("Value", g.Position())
+            value = capture.items.vector(g.Position(), "Value")
             set_position = g.SetPosition(geometry=capture.o.geometry, position=g.NamedAttribute.vector("rest_position").o.attribute)
             switch = use_rest_position.switch.geometry(capture.o.geometry, set_position)
             distribute_points_on_faces = g.DistributePointsOnFaces(mesh=switch, selection=selection, distance_min=distance_min, density_max=density, density_factor=density_factor, seed=seed, distribute_method="POISSON")

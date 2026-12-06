@@ -37,15 +37,15 @@ class A3DResampleCurveSharp(CustomGeometryGroup):
         switch_5 = (g.IsSplineCyclic().o.cyclic & g.Compare.integer.equal(accumulate_field, 0)).switch.integer(accumulate_field, accumulate_field_1)
         integer_math_1 = integer_math + g.CurveOfPoint().o.curve_index + boolean_math_3.switch.integer(accumulate_field - 1, accumulate_field_1)
         capture = g.CaptureAttribute.point(geometry=g.ResampleCurve(curve=curve, mode="Evaluated"))
-        run_id = capture.items.integer("Run ID", integer_math + g.CurveOfPoint().o.curve_index + switch_5)
-        copy_id = capture.items.integer("Copy ID", integer_math_1)
-        rel = capture.items.float("Rel", switch_4)
-        copy_rel = capture.items.float("Copy Rel", boolean_math_3.switch.float(switch_4, g.SplineLength().o.length))
-        spline = capture.items.integer("Spline", g.CurveOfPoint().o.curve_index)
-        cyclic = capture.items.float("Cyclic", g.IsSplineCyclic().o.cyclic.switch.float(true=1.0))
-        open_end = capture.items.float("Open End", switch)
-        copies = capture.items.integer("Copies", (boolean_math_1 | boolean_math_3).switch.integer(1, 2))
-        tilt = capture.items.float("Tilt", g.CurveTilt())
+        run_id = capture.items.integer(integer_math + g.CurveOfPoint().o.curve_index + switch_5, "Run ID")
+        copy_id = capture.items.integer(integer_math_1, "Copy ID")
+        rel = capture.items.float(switch_4, "Rel")
+        copy_rel = capture.items.float(boolean_math_3.switch.float(switch_4, g.SplineLength().o.length), "Copy Rel")
+        spline = capture.items.integer(g.CurveOfPoint().o.curve_index, "Spline")
+        cyclic = capture.items.float(g.IsSplineCyclic().o.cyclic.switch.float(true=1.0), "Cyclic")
+        open_end = capture.items.float(switch, "Open End")
+        copies = capture.items.integer((boolean_math_1 | boolean_math_3).switch.integer(1, 2), "Copies")
+        tilt = capture.items.float(g.CurveTilt(), "Tilt")
         duplicate_elements = (
             capture.o.geometry
             >> g.CurveToPoints.evaluated()
@@ -54,7 +54,7 @@ class A3DResampleCurveSharp(CustomGeometryGroup):
         compare_1 = g.Compare.integer.equal(duplicate_elements.o.duplicate_index, 1)
         switch_6 = compare_1.o.result.switch.float(rel.output, copy_rel.output)
         capture_1 = g.CaptureAttribute.point(geometry=duplicate_elements)
-        rel_1 = capture_1.items.float("Rel", switch_6)
+        rel_1 = capture_1.items.float(switch_6, "Rel")
         (
             capture_1.o.geometry
             >> g.PointsToCurves(curve_group_id=compare_1.o.result.switch.integer(run_id.output, copy_id.output), weight=switch_6)

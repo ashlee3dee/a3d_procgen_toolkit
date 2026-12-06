@@ -70,7 +70,7 @@ class A3DNFoldOrientationField(CustomGeometryGroup):
             )
         with g.Frame("2. Align symmetric neighbor directions and smooth"):
             repeat = g.RepeatZone(iterations)
-            state = repeat.items.geometry("Mesh", prepared)
+            state = repeat.items.geometry(prepared, "Mesh")
             left = _compatible_neighbor(-1, symmetry)
             right = _compatible_neighbor(1, symmetry)
             average = (left + right).corner.evaluate()
@@ -84,8 +84,8 @@ class A3DNFoldOrientationField(CustomGeometryGroup):
             ) >> state.next
         with g.Frame("3. Return the field and remove temporary attributes"):
             capture = g.CaptureAttribute.point(geometry=state.result)
-            field = capture.items.vector("Direction", _vector("direction"))
-            valid_field = capture.items.boolean("Valid", _vector("normal").length() > 1e-12)
+            field = capture.items.vector(_vector("direction"), "Direction")
+            valid_field = capture.items.boolean(_vector("normal").length() > 1e-12, "Valid")
             clean = capture.o.geometry
             for name in ("normal", "direction", "fixed"):
                 clean = g.RemoveNamedAttribute(geometry=clean, name="_a3d_orientation_" + name)

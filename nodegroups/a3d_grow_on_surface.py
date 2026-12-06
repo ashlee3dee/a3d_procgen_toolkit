@@ -21,14 +21,14 @@ class A3DGrowOnSurface(CustomGeometryGroup):
         _random_value = g.RandomValue.vector((-1.0, -1.0, -1.0), (1.0, 1.0, 1.0))
         sample_nearest_surface = g.SampleNearestSurface.vector(geometry, g.Normal().o.normal)
         simulation_zone = g.SimulationZone()
-        geometry_2 = simulation_zone.items.geometry("Geometry", (points >> g.PointsToVertices() >> g.ExtrudeMesh()).o.mesh)
-        top = simulation_zone.items.boolean("Top", True)
-        value = simulation_zone.items.vector("Value", A3DDirectionOnSurface(Direction=start_direction, Normal=sample_nearest_surface.o.value))
+        geometry_2 = simulation_zone.items.geometry((points >> g.PointsToVertices() >> g.ExtrudeMesh()).o.mesh, "Geometry")
+        top = simulation_zone.items.boolean(True, "Top")
+        value = simulation_zone.items.vector(A3DDirectionOnSurface(Direction=start_direction, Normal=sample_nearest_surface.o.value), "Value")
         vector_rotate = g.VectorRotate(vector=A3DDirectionOnSurface(Direction=value.current, Normal=sample_nearest_surface.o.value), angle=rotation_angle)
         extrude_mesh = g.ExtrudeMesh.vertices(geometry_2.current, top.current, vector_rotate, step_size)
         (
             extrude_mesh
-            >> g.SetPosition(position=g.GeometryProximity(target=geometry).o.position)
+            >> g.SetPosition(position=g.GeometryProximity(geometry=geometry).o.position)
             >> geometry_2.next
         )
         extrude_mesh.o.top >> top.next

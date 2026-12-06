@@ -30,18 +30,18 @@ class A3DEdgeArray(CustomGeometryGroup):
         for_each = g.ForEachGeometryElementZone(geometry=mesh, selection=selection, domain="FACE")
         a3d_inset_faces = A3DInsetFaces(Mesh=for_each.input.o.element, Individual=True, Thickness=inset)
         capture = g.CaptureAttribute.edge(geometry=(a3d_inset_faces >> g.SeparateGeometry.face(selection=a3d_inset_faces.o.inner)).o.selection)
-        normal = capture.items.vector("Normal", g.Normal().o.normal)
-        direction = capture.items.vector("Direction", A3DEdgeInfo().o.direction)
+        normal = capture.items.vector(g.Normal().o.normal, "Normal")
+        direction = capture.items.vector(A3DEdgeInfo().o.direction, "Direction")
         align_rotation_to_vector = g.AlignRotationToVector(rotation=g.AlignRotationToVector(vector=normal.output), vector=direction.output, axis="X", pivot_axis="Z")
         for_each_1 = g.ForEachGeometryElementZone(geometry=capture.o.geometry >> g.DeleteGeometry.only_faces(domain="FACE"), domain="EDGE")
         resample_curve = g.ResampleCurve(curve=g.MeshToCurve(mesh=for_each_1.input.o.element), length=length, mode="Length", keep_last_segment=True)
-        resample_curve >> for_each_1.generation.input
+        resample_curve_item = for_each_1.generated_items.geometry(resample_curve, "Curve")
         rotate_rotation = align.switch.rotation((0.0, 0.0, 0.0), align_rotation_to_vector).rotate(rotation, rotation_space="LOCAL")
         instance_on_points = (
-            g.CurveToPoints.evaluated(for_each_1.generation.output)
+            g.CurveToPoints.evaluated(resample_curve_item.output)
             >> g.MergeByDistance()
             >> g.InstanceOnPoints(selection=g.RandomValue.boolean(probability, g.Index(), for_each.index + seed), instance=instance, pick_instance=pick_instance, instance_index=g.RandomValue.integer(max=2147483647, seed=seed), rotation=rotate_rotation, scale=scale)
         )
-        instance_on_points >> for_each.generation.input
+        geometry_item = for_each.generated_items.geometry(instance_on_points, "Geometry")
 
-        for_each.generation.output >> mesh_1
+        geometry_item.output >> mesh_1

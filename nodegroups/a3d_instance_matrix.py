@@ -25,8 +25,8 @@ class A3DInstanceMatrix(CustomGeometryGroup):
             vector_2 = g.Normal().o.normal * depth
         combine_matrix = g.CombineMatrix(column_1_row_1=vector.x, column_1_row_2=vector.y, column_1_row_3=vector.z, column_2_row_1=vector_1.x, column_2_row_2=vector_1.y, column_2_row_3=vector_1.z, column_3_row_1=vector_2.x, column_3_row_2=vector_2.y, column_3_row_3=vector_2.z, column_4_row_1=a3d_quad_corners.o.corner_b.x, column_4_row_2=a3d_quad_corners.o.corner_b.y, column_4_row_3=a3d_quad_corners.o.corner_b.z)
         capture = g.CaptureAttribute.face(geometry=mesh)
-        matrix = capture.items.matrix("Matrix", combine_matrix)
-        capture.items.float("Value", g.RandomValue.float())
+        matrix = capture.items.matrix(combine_matrix, "Matrix")
+        capture.items.float(g.RandomValue.float(), "Value")
         (
             capture.o.geometry
             >> g.MeshToPoints.faces(radius=0.1)

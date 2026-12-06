@@ -42,8 +42,8 @@ class A3DXPBDSolverRepeat(CustomGeometryGroup):
             initialized = g.StoreNamedAttribute.point.float(store_named_attribute, name="rest_volume", value=rest_volume)
         with g.Frame("2. Carry geometry and velocity between time steps"):
             repeat_zone = g.RepeatZone(iterations)
-            geometry_2 = repeat_zone.items.geometry("Geometry", initialized)
-            velocity = repeat_zone.items.vector("Velocity", initial_velocity)
+            geometry_2 = repeat_zone.items.geometry(initialized, "Geometry")
+            velocity = repeat_zone.items.vector(initial_velocity, "Velocity")
         with g.Frame("3. Update fixed roots and put collider in world space"):
             set_position = g.SetPosition(geometry=geometry_2.current, selection=fixed_points & animated, position=g.SampleIndex.point.vector(transform_geometry, g.Position(), g.Index()))
             collider_world = g.TransformGeometry(geometry=collision_mesh, transform=g.ObjectInfo(object=g.SelfObject()).o.transform, mode="Matrix")

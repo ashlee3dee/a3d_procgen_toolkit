@@ -45,7 +45,7 @@ class A3D2DNavierStokesSolver(CustomGeometryGroup):
             separate_xyz_1 = g.SeparateXYZ(vector=a3d_grid_float_neighbors_2d.o[3] - a3d_grid_float_neighbors_2d.o[4])
             vector_math = (g.CombineXYZ(x=separate_xyz.o.x, y=separate_xyz_1.o.y).o.vector + (0.001, 0.001, 0.0)).normalize()
         simulation_zone = g.SimulationZone()
-        geometry_1 = simulation_zone.items.geometry("Geometry", store_named_attribute)
+        geometry_1 = simulation_zone.items.geometry(store_named_attribute, "Geometry")
         with g.Frame("pressure gradient"):
             with g.Frame():
                 a3d_grid_float_neighbors_2d_1 = A3DGridFloatNeighbors2D(Resolution=resolution, Value=g.NamedAttribute.float("pressure").o.attribute)
@@ -57,7 +57,7 @@ class A3D2DNavierStokesSolver(CustomGeometryGroup):
             vector_math_3 = g.Position().o.position - g.NamedAttribute.vector("velocity").o.attribute * simulation_zone.delta_time
             vector_math_4 = g.VectorMath.wrap(vector_math_3 - (-0.5, -0.5, 0.0), vector_002=(1.0, 1.0, 1.0))
         capture = g.CaptureAttribute.point(geometry=geometry_1.current)
-        back_pos = capture.items.vector("Back Pos", vector_math_4.o.vector)
+        back_pos = capture.items.vector(vector_math_4.o.vector, "Back Pos")
         with g.Frame("advect velocity"):
             sample_uv_surface = g.SampleUVSurface.vector(capture.o.geometry, g.NamedAttribute.vector("velocity").o.attribute, g.NamedAttribute.vector("UVMap").o.attribute, back_pos.output)
             store_named_attribute_1 = g.StoreNamedAttribute.point.vector_2d(capture.o.geometry, name="velocity", value=sample_uv_surface.o.value)
@@ -70,7 +70,7 @@ class A3D2DNavierStokesSolver(CustomGeometryGroup):
         with g.Frame("external forces"):
             with g.Frame("add velocity from object"):
                 a3d_velocity_simulation = A3DVelocitySimulation(Geometry=g.ObjectInfo(object=external_object, transform_space="RELATIVE").o.geometry, Damping=external_dampening)
-                compare = g.GeometryProximity(target=a3d_velocity_simulation).o.distance < external_collision_proximity
+                compare = g.GeometryProximity(geometry=a3d_velocity_simulation).o.distance < external_collision_proximity
                 sample_nearest_surface = g.SampleNearestSurface.vector(a3d_velocity_simulation, a3d_velocity_simulation.o.velocity)
                 switch = compare.switch.vector((0.0, 0.0, 0.0), sample_nearest_surface.o.value)
             store_named_attribute_4 = (
@@ -88,7 +88,7 @@ class A3D2DNavierStokesSolver(CustomGeometryGroup):
             a3d_grid_float_neighbors_2d_2 = A3DGridFloatNeighbors2D(Resolution=resolution, Value=g.NamedAttribute.float("pressure").o.attribute)
             math_2 = a3d_grid_float_neighbors_2d_2.o[1] + a3d_grid_float_neighbors_2d_2.o[6] + (a3d_grid_float_neighbors_2d_2.o[3] + a3d_grid_float_neighbors_2d_2.o[4])
             repeat_zone = g.RepeatZone(iterations)
-            geometry_2 = repeat_zone.items.geometry("Geometry", store_named_attribute_5 >> g.StoreNamedAttribute.point.float(name="pressure"))
+            geometry_2 = repeat_zone.items.geometry(store_named_attribute_5 >> g.StoreNamedAttribute.point.float(name="pressure"), "Geometry")
             store_named_attribute_6 = g.StoreNamedAttribute.point.float(geometry_2.current, name="pressure", value=(math_2 - g.NamedAttribute.float("divergence").o.attribute) / 4.0)
             store_named_attribute_6 >> geometry_2.next
         with g.Frame("curl"):

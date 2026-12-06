@@ -18,7 +18,7 @@ class A3DExtractGraphLots(CustomGeometryGroup):
         with g.Frame("1. Half-edges and angular successors"):
             domain_size = g.DomainSize(geometry=network)
             index_1 = g.Index()
-            accumulate_field = g.AccumulateField.point.integer(group_index=g.NamedAttribute.integer("lot_origin").o.attribute)
+            accumulate_field = g.AccumulateField.point.integer(group_id=g.NamedAttribute.integer("lot_origin").o.attribute)
             named_attribute = g.NamedAttribute.integer("lot_dart")
             switch_2 = (accumulate_field.o.trailing > 0).switch.integer(index_1.o.index + accumulate_field.o.total - 1, index_1.o.index - 1)
             switch_3 = (named_attribute.o.attribute >= domain_size.o.edge_count).switch.integer(named_attribute.o.attribute + domain_size.o.edge_count, named_attribute.o.attribute - domain_size.o.edge_count)
@@ -32,7 +32,7 @@ class A3DExtractGraphLots(CustomGeometryGroup):
             cycle = A3DLinkedCycleInfo(Points=store_named_attribute_1, **{"Next Index": g.NamedAttribute.integer("lot_next").o.attribute, "Seed ID": g.NamedAttribute.integer("lot_dart").o.attribute})
             ordered_darts = cycle.o.points >> g.StoreNamedAttribute.point.integer(name="lot_face", value=cycle.o.cycle_id) >> g.StoreNamedAttribute.point.integer(name="lot_steps", value=cycle.o.rank)
         with g.Frame("3. Bounded faces -> lot curves -> N-gons"):
-            accumulate_field_1 = g.AccumulateField.point.integer(group_index=g.NamedAttribute.integer("lot_face").o.attribute)
+            accumulate_field_1 = g.AccumulateField.point.integer(group_id=g.NamedAttribute.integer("lot_face").o.attribute)
             sample_index_9 = g.SampleIndex.point.vector(network, g.Position(), g.NamedAttribute.integer("lot_target").o.attribute)
             position = g.Position().o.position
             accumulate_field_2 = ((position.x * sample_index_9.o.value.y - position.y * sample_index_9.o.value.x) * 0.5).point.total(g.NamedAttribute.integer("lot_face").o.attribute)

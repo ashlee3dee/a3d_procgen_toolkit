@@ -53,7 +53,7 @@ class A3DParticleTracking(CustomGeometryGroup):
         with g.Frame("tracking velocity"):
             vector_math_3 = (target_position - g.Position()).normalize() * tracking_velocity
         simulation_zone = g.SimulationZone()
-        missiles = simulation_zone.items.geometry("Missiles", points_to_vertices)
+        missiles = simulation_zone.items.geometry(points_to_vertices, "Missiles")
         mix = g.Mix.vector(0.1, named_attribute.o.attribute, g.VectorRotate.euler(vector_math_3, rotation=vector_math_1), clamp_factor=True)
         switch = compare.switch.vector(named_attribute.o.attribute, mix.o.result_vector)
         store_named_attribute = (

@@ -46,8 +46,8 @@ class A3DFitPolygonEdgeLengths(CustomGeometryGroup):
             compare_1 = g.AttributeStatistic.edge.float(store_named_attribute, attribute=abs(math_1)).o.max <= tolerance.max(0.0)
             math_2 = (edge_vertices_3.o.position_2 - edge_vertices_3.o.position_1).length() - g.NamedAttribute.float("a3d_fit_polygon_target").o.attribute
             repeat_zone = g.RepeatZone(boolean_math_3.switch.integer(true=iterations))
-            mesh_2 = repeat_zone.items.geometry("Mesh", store_named_attribute)
-            converged_1 = repeat_zone.items.boolean("Converged", compare_1)
+            mesh_2 = repeat_zone.items.geometry(store_named_attribute, "Mesh")
+            converged_1 = repeat_zone.items.boolean(compare_1, "Converged")
             with g.Frame("Both incident edges read the same old positions"):
                 with g.Frame("Incident edge 1: signed endpoint correction"):
                     edge_vertices_4 = g.EdgeVertices()
@@ -81,7 +81,7 @@ class A3DFitPolygonEdgeLengths(CustomGeometryGroup):
             math_4 = (edge_vertices_7.o.position_2 - edge_vertices_7.o.position_1).length() - g.NamedAttribute.float("a3d_fit_polygon_target").o.attribute
             attribute_statistic_2 = g.AttributeStatistic.edge.float(mesh_2.result, attribute=abs(math_4))
             capture = g.CaptureAttribute.edge(geometry=mesh_2.result)
-            edge_error_1 = capture.items.float("Edge Error", math_3)
+            edge_error_1 = capture.items.float(math_3, "Edge Error")
             (
                 (boolean_math_3 & (attribute_statistic_2.o.max <= tolerance.max(0.0)))
                 >> converged

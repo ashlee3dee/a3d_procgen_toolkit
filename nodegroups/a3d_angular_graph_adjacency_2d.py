@@ -29,7 +29,7 @@ class A3DAngularGraphAdjacency2D(CustomGeometryGroup):
             names = {key: "_a3d_ray_" + key for key in ("id", "origin", "target", "angle", "direction", "length")}
             rays = angular_rays(graph, names)
         with g.Frame("2. Circular neighbors stay within the origin's ray group"):
-            counts = g.AccumulateField.point.integer(group_index=_integer("origin"))
+            counts = g.AccumulateField.point.integer(group_id=_integer("origin"))
             first = g.Index().o.index - counts.o.trailing
             last = first + counts.o.total - 1
             next_index = (counts.o.trailing + 1 >= counts.o.total).switch.integer(g.Index().o.index + 1, first)
@@ -43,7 +43,7 @@ class A3DAngularGraphAdjacency2D(CustomGeometryGroup):
             capture = g.CaptureAttribute.point(geometry=indexed)
             fields = (("Edge", _integer("id") // 2, edge, "integer"), ("Origin", _integer("origin"), origin, "integer"), ("Target", _integer("target"), target, "integer"), ("Direction", g.NamedAttribute.vector("_a3d_ray_direction").o.attribute.normalize(), direction, "vector"), ("Length", g.NamedAttribute.float("_a3d_ray_length").o.attribute, length, "float"), ("Previous", previous_index, previous, "integer"), ("Next", next_index, following, "integer"), ("Twin", twin_index, twin, "integer"), ("Degree", counts.o.total, degree, "integer"))
             for name, field, socket, kind in fields:
-                getattr(capture.items, kind)(name, field).output >> socket
+                getattr(capture.items, kind)(field, name).output >> socket
             clean = capture.o.geometry
             for name in (*names.values(), "_a3d_ray_sorted"):
                 clean = g.RemoveNamedAttribute(geometry=clean, name=name)

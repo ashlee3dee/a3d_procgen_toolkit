@@ -30,7 +30,7 @@ class A3DWiggle(CustomGeometryGroup):
             mix = g.Mix.vector(influence, g.NamedAttribute.vector("rest_position").o.attribute, g.Position(), clamp_factor=True)
             invert_matrix = g.ObjectInfo(object=g.SelfObject()).o.transform.invert()
             with g.Frame("rest_eff"):
-                vector_math = g.NamedAttribute.vector("rest_position").o.attribute + invert_matrix.transform_direction(gravity) / math_4
+                vector_math = g.NamedAttribute.vector("rest_position").o.attribute + gravity.transform_direction(invert_matrix) / math_4
             multiply_matrices = g.MultiplyMatrices(matrix=invert_matrix, matrix_001=g.NamedAttribute.matrix("m_prev").o.attribute)
             store_named_attribute = (
                 geometry
@@ -39,7 +39,7 @@ class A3DWiggle(CustomGeometryGroup):
                 >> g.StoreNamedAttribute.point.matrix(name="m_prev", value=g.NamedAttribute.matrix("m_init").o.attribute)
             )
             simulation_zone = g.SimulationZone()
-            geometry_2 = simulation_zone.items.geometry("Geometry", store_named_attribute)
+            geometry_2 = simulation_zone.items.geometry(store_named_attribute, "Geometry")
             with g.Frame("e"):
                 math_5 = g.Math.exponent(math_1 * (-1.0 * damping) * simulation_zone.delta_time)
             math_6 = math_3 * simulation_zone.delta_time
@@ -48,7 +48,7 @@ class A3DWiggle(CustomGeometryGroup):
             with g.Frame("S"):
                 math_8 = math_6.sin()
             with g.Frame("V1"):
-                transform_direction = multiply_matrices.o.matrix.transform_direction(named_attribute.o.attribute)
+                transform_direction = named_attribute.o.attribute.transform_direction(multiply_matrices.o.matrix)
             with g.Frame("P1"):
                 transform_point = position.o.position.transform(multiply_matrices)
             with g.Frame("x0"):
@@ -68,8 +68,8 @@ class A3DWiggle(CustomGeometryGroup):
                     vector_math_7 = vector_math_1 * math_4
                 vector_math_8 = (vector_math_6 - (vector_math_7 + vector_math_5) / math_3 * math_8) * math_5
             capture = g.CaptureAttribute.point(geometry=geometry_2.current)
-            x1 = capture.items.vector("x1", vector_math_4)
-            v2 = capture.items.vector("v2", vector_math_8)
+            x1 = capture.items.vector(vector_math_4, "x1")
+            v2 = capture.items.vector(vector_math_8, "v2")
             store_named_attribute_1 = (
                 capture.o.geometry
                 >> g.SetPosition(position=x1.output + vector_math)

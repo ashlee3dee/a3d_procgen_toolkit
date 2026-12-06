@@ -36,9 +36,9 @@ class A3DLotSubdivision(CustomGeometryGroup):
         with g.Frame("Read the source index of the current lot"):
             named_attribute = g.NamedAttribute.integer("source_index")
         repeat_zone = g.RepeatZone(max_depth)
-        geometry = repeat_zone.items.geometry("Geometry", store_named_attribute)
+        geometry = repeat_zone.items.geometry(store_named_attribute, "Geometry")
         for_each = g.ForEachGeometryElementZone(geometry=geometry.current, domain="CURVE")
-        source = for_each.inputs.integer("Source", named_attribute.o.attribute)
+        source = for_each.items.integer(named_attribute.o.attribute, "Source")
         with g.Frame("2. Measure the lot (runs once per lot)"):
             with g.Frame("Edge vectors: each point to the next (XY)"):
                 position_1 = g.Position()
@@ -130,8 +130,8 @@ class A3DLotSubdivision(CustomGeometryGroup):
             boolean_math = require_frontage & (math_3 > max_area) & (math_3 >= min_area * 2.0) & (math_6 > 0.000001)
             switch_4 = boolean_math.switch.integer(true=align_to_longest_edge.switch.integer(2, domain_size.o.edge_count + 2) * 6)
             repeat_zone_1 = g.RepeatZone(switch_4)
-            best_lots = repeat_zone_1.items.geometry("Best Lots", for_each.input.o.element)
-            best_score = repeat_zone_1.items.float("Best Score", 1_000_000_000_000_000_000_000_000_000_000.0)
+            best_lots = repeat_zone_1.items.geometry(for_each.input.o.element, "Best Lots")
+            best_score = repeat_zone_1.items.float(1_000_000_000_000_000_000_000_000_000_000.0, "Best Score")
             float_to_integer = g.FloatToInteger(float=repeat_zone_1.iteration / 6.0, rounding_mode="FLOOR")
             random_value = g.RandomValue.float(-0.24, 0.24, for_each.index, seed + repeat_zone.iteration * 7919 + float_to_integer)
             index_switch = g.IndexSwitch.float(repeat_zone_1.iteration.modulo(6), (0.5 + random_value.o.value * split_variation, 0.5, 0.4, 0.6, 0.3, 0.7))
@@ -176,15 +176,15 @@ class A3DLotSubdivision(CustomGeometryGroup):
                 )
             a3d_curve_frontage = A3DCurveFrontage(Curves=store_named_attribute_2, Boundary=separate_geometry.o.selection, **{"Min Frontage": min_frontage}, Tolerance=math_11)
             for_each_1 = g.ForEachGeometryElementZone(geometry=a3d_curve_frontage.o.curves, domain="CURVE")
-            area = for_each_1.generated.float("Area", domain="CURVE")
-            weighted_shape = for_each_1.generated.float("Weighted Shape", domain="CURVE")
+            curve_1 = for_each_1.generated_items.geometry(for_each_1.input.o.element, "Curve")
+            area = for_each_1.generated_items.float(name="Area", domain="CURVE")
+            weighted_shape = for_each_1.generated_items.float(name="Weighted Shape", domain="CURVE")
             a3d_oriented_bounds_2d_1 = A3DOrientedBounds2D(Geometry=for_each_1.input.o.element)
             math_15 = g.SampleIndex.spline.float(for_each_1.input.o.element, A3DPolygonMetrics2D().o.area, 0).o.value
             math_16 = a3d_oriented_bounds_2d_1.o.size_u.max(a3d_oriented_bounds_2d_1.o.size_v) / a3d_oriented_bounds_2d_1.o.size_u.min(a3d_oriented_bounds_2d_1.o.size_v).max(0.000001)
-            for_each_1.input.o.element >> for_each_1.generation.input
             math_15 >> area.input
             math_16 * math_15 >> weighted_shape.input
-            store_named_attribute_3 = g.StoreNamedAttribute.spline.float(for_each_1.generation.output, name="_a3d_child_area", value=area.output)
+            store_named_attribute_3 = g.StoreNamedAttribute.spline.float(curve_1.output, name="_a3d_child_area", value=area.output)
             store_named_attribute_4 = g.StoreNamedAttribute.spline.float(store_named_attribute_3, name="_a3d_child_shape", value=weighted_shape.output)
             with g.Frame("Reject inland children; prefer balanced compact lots"):
                 attribute_statistic_5 = g.AttributeStatistic.spline.float(store_named_attribute_4, attribute=g.NamedAttribute.float("_a3d_child_area").o.attribute)
@@ -205,8 +205,8 @@ class A3DLotSubdivision(CustomGeometryGroup):
             with g.Frame("Split only lots over Max Area"):
                 switch_9 = require_frontage.switch.geometry(compare_4.switch.geometry(for_each.input.o.element, store_named_attribute_1), best_lots.result)
                 switch_10 = ((math_3 > max_area) & (math_3 >= min_area * 2.0) & (math_6 > 0.000001)).switch.geometry(for_each.input.o.element, switch_9)
-        switch_10 >> for_each.generation.input
-        for_each.generation.output >> geometry.next
+        geometry_result = for_each.generated_items.geometry(switch_10, "Geometry")
+        geometry_result.output >> geometry.next
         with g.Frame("7. Finish: orient, number and fill the lots"):
             with g.Frame("Make lots counter-clockwise"):
                 reverse_curve = (
@@ -231,18 +231,18 @@ class A3DLotSubdivision(CustomGeometryGroup):
             switch_11 = require_frontage.switch.geometry(store_named_attribute_5, remove_named_attribute)
             with g.Frame("Fill each 2D lot (with Lot ID and Source Index)"):
                 for_each_2 = g.ForEachGeometryElementZone(geometry=switch_11, domain="CURVE")
-                source_1 = for_each_2.inputs.integer("Source", g.NamedAttribute.integer("source_index").o.attribute)
-                lot_id_1 = for_each_2.generated.integer("Lot ID", domain="FACE")
-                source_index_1 = for_each_2.generated.integer("Source Index", domain="FACE")
-                (
+                source_1 = for_each_2.items.integer(g.NamedAttribute.integer("source_index").o.attribute, "Source")
+                filled = for_each_2.generated_items.geometry(
                     g.FillCurve(curve=for_each_2.input.o.element, mode="N-gons")
-                    >> g.SetPosition(offset=g.CombineXYZ(z=g.SampleIndex.point.vector(prepared.o.height_reference, g.Position(), source_1.output).o.value.z))
-                    >> for_each_2.generation.input
+                    >> g.SetPosition(offset=g.CombineXYZ(z=g.SampleIndex.point.vector(prepared.o.height_reference, g.Position(), source_1.output).o.value.z)),
+                    "Faces",
                 )
+                lot_id_1 = for_each_2.generated_items.integer(name="Lot ID", domain="FACE")
+                source_index_1 = for_each_2.generated_items.integer(name="Source Index", domain="FACE")
                 for_each_2.index >> lot_id_1.input
                 source_1.output >> source_index_1.input
                 (
-                    g.StoreNamedAttribute.face.integer(for_each_2.generation.output, name="lot_id", value=lot_id_1.output)
+                    g.StoreNamedAttribute.face.integer(filled.output, name="lot_id", value=lot_id_1.output)
                     >> g.StoreNamedAttribute.face.integer(name="source_index", value=source_index_1.output)
                     >> faces
                 )

@@ -27,9 +27,9 @@ class A3DNoodle(CustomGeometryGroup):
             )
         curve_to_mesh = g.CurveToMesh(curve=curve, profile_curve=g.CurveCircle(resolution=profile_resolution), scale=named_attribute.o.exists.switch.float(scale, named_attribute.o.attribute))
         capture = g.CaptureAttribute.point(geometry=curve)
-        start = capture.items.boolean("Start", g.EndpointSelection(end_size=0))
-        end = capture.items.boolean("End", g.EndpointSelection(start_size=0))
-        radius = capture.items.float("Radius", named_attribute_1.o.exists.switch.float(scale, named_attribute_1.o.attribute))
+        start = capture.items.boolean(g.EndpointSelection(end_size=0), "Start")
+        end = capture.items.boolean(g.EndpointSelection(start_size=0), "End")
+        radius = capture.items.float(named_attribute_1.o.exists.switch.float(scale, named_attribute_1.o.attribute), "Radius")
         curve_to_points = capture.o.geometry >> g.CurveToPoints(count=2)
         with g.Frame():
             align_rotation_to_vector = g.AlignRotationToVector(rotation=curve_to_points.o.rotation, vector=curve_to_points.o.tangent, pivot_axis="X")

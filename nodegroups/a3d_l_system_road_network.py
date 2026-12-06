@@ -882,10 +882,10 @@ class A3DLSystemRoadNetwork(CustomGeometryGroup):
 
         with g.Frame("3. Grow roads: one simulation step or a batch"):
             repeat = g.RepeatZone(iterations)
-            graph_state = repeat.items.geometry("Road Graph", current_graph)
-            tip_state = repeat.items.geometry("Active Tips", current_tips)
-            step_state = repeat.items.integer("Step", step)
-            count_state = repeat.items.integer("Accepted Segments", accepted_count)
+            graph_state = repeat.items.geometry(current_graph, "Road Graph")
+            tip_state = repeat.items.geometry(current_tips, "Active Tips")
+            step_state = repeat.items.integer(step, "Step")
+            count_state = repeat.items.integer(accepted_count, "Accepted Segments")
             next_graph, next_tips, next_step, next_count = _grow_one(
                 graph_state.current, tip_state.current,
                 step_state.current, count_state.current,

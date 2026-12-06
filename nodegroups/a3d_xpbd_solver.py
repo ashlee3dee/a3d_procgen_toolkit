@@ -50,15 +50,15 @@ class A3DXPBDSolver(CustomGeometryGroup):
             collider_world = g.TransformGeometry(geometry=switch, transform=g.ObjectInfo(object=g.SelfObject()).o.transform, mode="Matrix")
         with g.Frame("3. Persist mesh, velocity and previous collider"):
             simulation_zone = g.SimulationZone()
-            geometry_2 = simulation_zone.items.geometry("Geometry", store_named_attribute_1)
-            velocity = simulation_zone.items.vector("Velocity", initial_velocity)
-            collider_history = simulation_zone.items.geometry("Previous Collider", collider_world)
+            geometry_2 = simulation_zone.items.geometry(store_named_attribute_1, "Geometry")
+            velocity = simulation_zone.items.vector(initial_velocity, "Velocity")
+            collider_history = simulation_zone.items.geometry(collider_world, "Previous Collider")
         with g.Frame("4. Update animated fixed points and run pre-solve"):
             set_position = g.SetPosition(geometry=geometry_2.current, selection=fixed_points & animated, position=g.SampleIndex.point.vector(transform_geometry, g.Position(), g.Index()))
             evaluate_closure = g.EvaluateClosure(pre_solve_closure)
-            evaluate_closure.inputs.geometry("Geometry", set_position)
-            evaluate_closure.inputs.vector("Velocity", velocity.current)
-            evaluate_closure.inputs.float("Delta Time", simulation_zone.delta_time)
+            evaluate_closure.inputs.geometry(set_position, "Geometry")
+            evaluate_closure.inputs.vector(velocity.current, "Velocity")
+            evaluate_closure.inputs.float(simulation_zone.delta_time, "Delta Time")
             geometry_3 = evaluate_closure.outputs.geometry("Geometry")
             velocity_3 = evaluate_closure.outputs.vector("Velocity")
         with g.Frame("5. Integrate true substeps and compliant edge constraints"):
@@ -75,9 +75,9 @@ class A3DXPBDSolver(CustomGeometryGroup):
             })
         with g.Frame("6. Run post-solve and persist corrected velocity"):
             post = g.EvaluateClosure(post_solve_closure)
-            post.inputs.geometry("Geometry", step.o.geometry)
-            post.inputs.vector("Velocity", step.o.velocity)
-            post.inputs.float("Delta Time", simulation_zone.delta_time)
+            post.inputs.geometry(step.o.geometry, "Geometry")
+            post.inputs.vector(step.o.velocity, "Velocity")
+            post.inputs.float(simulation_zone.delta_time, "Delta Time")
             post.outputs.geometry("Geometry") >> geometry_2.next
             post.outputs.vector("Velocity") >> velocity.next
             collider_world >> collider_history.next

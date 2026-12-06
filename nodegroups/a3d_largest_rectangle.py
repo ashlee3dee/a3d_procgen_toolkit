@@ -25,7 +25,7 @@ class A3DLargestRectangle(CustomGeometryGroup):
         angle = tree.outputs.float("Angle", description="Rotation of the rectangle around Z", subtype="ANGLE")
 
         with g.Frame("Boundary segments"):
-            accumulate_field = g.AccumulateField.point.integer(group_index=g.NamedAttribute.integer("rect_spline").o.attribute)
+            accumulate_field = g.AccumulateField.point.integer(group_id=g.NamedAttribute.integer("rect_spline").o.attribute)
             switch = (accumulate_field.o.trailing + 1 >= accumulate_field.o.total).switch.integer(g.Index().o.index + 1, g.Index().o.index - accumulate_field.o.trailing)
             store_named_attribute = (
                 curve
@@ -41,14 +41,14 @@ class A3DLargestRectangle(CustomGeometryGroup):
             combine_xyz_1 = g.CombineXYZ(x=(bounding_box.o.max.x - bounding_box.o.min.x) * 0.5, y=(bounding_box.o.max.y - bounding_box.o.min.y) * 0.5)
             math_2 = (bounding_box.o.min.z + bounding_box.o.max.z) * 0.5
         repeat_zone = g.RepeatZone(refine_steps + 1)
-        center_1 = repeat_zone.items.vector("Center", combine_xyz)
-        angle_1 = repeat_zone.items.float("Angle", math.pi / 4)
-        aspect_angle = repeat_zone.items.float("Aspect Angle", math.pi / 4)
-        position_range = repeat_zone.items.vector("Position Range", combine_xyz_1)
-        angle_range = repeat_zone.items.float("Angle Range", math.pi / 4)
-        aspect_range = repeat_zone.items.float("Aspect Range", math_1)
-        half_height = repeat_zone.items.float("Half Height")
-        score = repeat_zone.items.float("Score", -1.0)
+        center_1 = repeat_zone.items.vector(combine_xyz, "Center")
+        angle_1 = repeat_zone.items.float(math.pi / 4, "Angle")
+        aspect_angle = repeat_zone.items.float(math.pi / 4, "Aspect Angle")
+        position_range = repeat_zone.items.vector(combine_xyz_1, "Position Range")
+        angle_range = repeat_zone.items.float(math.pi / 4, "Angle Range")
+        aspect_range = repeat_zone.items.float(math_1, "Aspect Range")
+        half_height = repeat_zone.items.float(name="Half Height")
+        score = repeat_zone.items.float(-1.0, "Score")
         compare = repeat_zone.iteration < 1
         switch_1 = compare.switch.integer(5, position_samples)
         math_3 = switch_1 + 0.0
@@ -80,7 +80,7 @@ class A3DLargestRectangle(CustomGeometryGroup):
             math_13 = (3.0 / math_4).min(1.0)
             math_14 = (3.0 / math_5).min(1.0)
         repeat_zone_1 = g.RepeatZone(domain_size.o.point_count)
-        candidates = repeat_zone_1.items.geometry("Candidates", store_named_attribute_1)
+        candidates = repeat_zone_1.items.geometry(store_named_attribute_1, "Candidates")
         with g.Frame("Segment in each candidate's frame"):
             named_attribute = g.NamedAttribute.float("rect_cos")
             named_attribute_1 = g.NamedAttribute.float("rect_sin")

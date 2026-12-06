@@ -11,6 +11,6 @@ class A3DLargestIsland(CustomGeometryGroup):
     def _build_group(self, tree: TreeBuilder[GeometryNodeTree]) -> None:
         boolean = tree.outputs.boolean("Boolean", description="Is the largest mesh island")
 
-        accumulate_field = g.AccumulateField.face.integer(group_index=g.MeshIsland().o.island_index)
+        accumulate_field = g.AccumulateField.face.integer(group_id=g.MeshIsland().o.island_index)
         compare = g.Compare.float.less_than(accumulate_field.o.total, accumulate_field.o.total.point.max())
         ~compare.o.result >> boolean

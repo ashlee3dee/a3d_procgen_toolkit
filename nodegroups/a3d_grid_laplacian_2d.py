@@ -14,7 +14,7 @@ class A3DGridLaplacian2D(CustomGeometryGroup):
         value_1 = tree.outputs.float("Value", description="Laplacian of the value field")
 
         repeat_zone = g.RepeatZone(4)
-        value_2 = repeat_zone.items.float("Value")
+        value_2 = repeat_zone.items.float(name="Value")
         evaluate_at_index = value.point.at(A3DNeighborsOfVertex(**{"Sort Index": repeat_zone.iteration}).o.other_vertex)
         switch = g.NamedAttribute.boolean("mask").o.attribute.switch.float(evaluate_at_index, value * -1.0)
         switch_1 = (repeat_zone.iteration < g.VertexNeighbors().o.vertex_count).switch.float(value_2.current, value_2.current + switch)

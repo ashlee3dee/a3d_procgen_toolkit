@@ -10,7 +10,7 @@ def initialize_wavefront(curve, outward=None, remember_winding=False):
     with g.Frame("Initialize linked polygon loops and inward edge directions"):
         source = curve >> g.StoreNamedAttribute.point.integer(name="sk_spline", value=g.CurveOfPoint().o.curve_index)
         points = g.CurveToPoints.evaluated(source)
-        counts = g.AccumulateField.point.integer(group_index=g.NamedAttribute.integer("sk_spline").o.attribute)
+        counts = g.AccumulateField.point.integer(group_id=g.NamedAttribute.integer("sk_spline").o.attribute)
         first = g.Index().o.index - counts.o.trailing
         following = (counts.o.trailing + 1 >= counts.o.total).switch.integer(g.Index().o.index + 1, first)
         previous = (counts.o.trailing == 0).switch.integer(g.Index().o.index - 1, first + counts.o.total - 1)

@@ -137,8 +137,8 @@ class A3DRadialCityBlocks(CustomGeometryGroup):
                     extrude_mesh = g.ExtrudeMesh(mesh=set_position_1, offset=(0.0, 0.0, 1.0), offset_scale=3.0, individual=False)
                     merge_by_distance = g.MergeByDistance(geometry=g.JoinGeometry(geometry=(extrude_mesh, g.FlipFaces(mesh=set_position_1))), distance=0.00001)
             for_each_1 = g.ForEachGeometryElementZone(geometry=join_geometry, domain="CURVE")
-            ring = for_each_1.inputs.integer("Ring", g.NamedAttribute.integer("ring_index").o.attribute)
-            sector = for_each_1.inputs.integer("Sector", g.NamedAttribute.integer("sector_index").o.attribute)
+            ring = for_each_1.items.integer(g.NamedAttribute.integer("ring_index").o.attribute, "Ring")
+            sector = for_each_1.items.integer(g.NamedAttribute.integer("sector_index").o.attribute, "Sector")
             with g.Frame("Block solid AND polygon solid"):
                 with g.Frame("Extrude the filled outline into a closed prism"):
                     set_position_2 = (
@@ -179,34 +179,34 @@ class A3DRadialCityBlocks(CustomGeometryGroup):
                 >> g.StoreNamedAttribute.spline.integer(name="ring_index", value=ring.output)
                 >> g.StoreNamedAttribute.spline.integer(name="sector_index", value=sector.output)
             )
-            store_named_attribute_2 >> for_each_1.generation.input
-            store_named_attribute_3 = g.StoreNamedAttribute.spline.integer(for_each_1.generation.output, name="source_index", value=for_each.index)
-        store_named_attribute_3 >> for_each.generation.input
+            curve_1 = for_each_1.generated_items.geometry(store_named_attribute_2, "Curve")
+            store_named_attribute_3 = g.StoreNamedAttribute.spline.integer(curve_1.output, name="source_index", value=for_each.index)
+        curve_2 = for_each.generated_items.geometry(store_named_attribute_3, "Curve")
         with g.Frame("8. Finish: orient, number and fill the blocks"):
             with g.Frame("Make blocks counter-clockwise"):
-                reverse_curve = g.ReverseCurve(curve=for_each.generation.output, selection=A3DPolygonMetrics2D().o.winding < 0.0)
+                reverse_curve = g.ReverseCurve(curve=curve_2.output, selection=A3DPolygonMetrics2D().o.winding < 0.0)
             with g.Frame("Number the blocks"):
                 store_named_attribute_4 = g.StoreNamedAttribute.spline.integer(reverse_curve, name="block_id", value=g.Index())
             with g.Frame("Fill each block (with its ids)"):
                 for_each_2 = g.ForEachGeometryElementZone(geometry=store_named_attribute_4, domain="CURVE")
-                source = for_each_2.inputs.integer("Source", g.NamedAttribute.integer("source_index").o.attribute)
-                ring_1 = for_each_2.inputs.integer("Ring", g.NamedAttribute.integer("ring_index").o.attribute)
-                sector_1 = for_each_2.inputs.integer("Sector", g.NamedAttribute.integer("sector_index").o.attribute)
-                block_id_1 = for_each_2.generated.integer("Block ID", domain="FACE")
-                source_index_1 = for_each_2.generated.integer("source_index", domain="FACE")
-                ring_index_1 = for_each_2.generated.integer("ring_index", domain="FACE")
-                sector_index_1 = for_each_2.generated.integer("sector_index", domain="FACE")
-                (
+                source = for_each_2.items.integer(g.NamedAttribute.integer("source_index").o.attribute, "Source")
+                ring_1 = for_each_2.items.integer(g.NamedAttribute.integer("ring_index").o.attribute, "Ring")
+                sector_1 = for_each_2.items.integer(g.NamedAttribute.integer("sector_index").o.attribute, "Sector")
+                block_id_1 = for_each_2.generated_items.integer(name="Block ID", domain="FACE")
+                source_index_1 = for_each_2.generated_items.integer(name="source_index", domain="FACE")
+                ring_index_1 = for_each_2.generated_items.integer(name="ring_index", domain="FACE")
+                sector_index_1 = for_each_2.generated_items.integer(name="sector_index", domain="FACE")
+                faces_1 = for_each_2.generated_items.geometry(
                     g.FillCurve(curve=for_each_2.input.o.element, mode="N-gons")
-                    >> g.SetPosition(offset=g.CombineXYZ(z=g.SampleIndex.point.vector(prepared.o.height_reference, g.Position(), source.output).o.value.z))
-                    >> for_each_2.generation.input
+                    >> g.SetPosition(offset=g.CombineXYZ(z=g.SampleIndex.point.vector(prepared.o.height_reference, g.Position(), source.output).o.value.z)),
+                    "Faces",
                 )
                 for_each_2.index >> block_id_1.input
                 source.output >> source_index_1.input
                 ring_1.output >> ring_index_1.input
                 sector_1.output >> sector_index_1.input
                 (
-                    g.StoreNamedAttribute.face.integer(for_each_2.generation.output, name="block_id", value=block_id_1.output)
+                    g.StoreNamedAttribute.face.integer(faces_1.output, name="block_id", value=block_id_1.output)
                     >> g.StoreNamedAttribute.face.integer(name="source_index", value=source_index_1.output)
                     >> g.StoreNamedAttribute.face.integer(name="ring_index", value=ring_index_1.output)
                     >> g.StoreNamedAttribute.face.integer(name="sector_index", value=sector_index_1.output)

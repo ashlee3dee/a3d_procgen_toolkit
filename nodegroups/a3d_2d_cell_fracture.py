@@ -55,7 +55,7 @@ class A3D2DCellFracture(CustomGeometryGroup):
                 Gap=gap.max(0.0) / scale,
                 **{"Merge Distance": merge_distance.max(0.0) / scale})
             captured = g.CaptureAttribute.instance(geometry=fractured.o.instances)
-            ids = captured.items.integer("Cell ID", fractured.o.source_index)
+            ids = captured.items.integer(fractured.o.source_index, "Cell ID")
             realized = g.RealizeInstances(geometry=captured.o.geometry)
 
         with g.Frame("5. Extract top faces and restore original XY size"):
@@ -67,7 +67,7 @@ class A3D2DCellFracture(CustomGeometryGroup):
                                       y=p.y * scale + origin.y))
             # Point-domain capture survives Mesh to Curve, including hole loops.
             capture_points = g.CaptureAttribute.point(geometry=restored)
-            public_ids = capture_points.items.integer("Cell ID", ids.output)
+            public_ids = capture_points.items.integer(ids.output, "Cell ID")
             capture_points.o.geometry >> faces
             g.MeshToCurve(mesh=capture_points.o.geometry,
                 selection=g.EdgeNeighbors().o.face_count == 1) >> curves

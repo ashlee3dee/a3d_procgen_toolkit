@@ -37,7 +37,7 @@ class A3DSolveXPBDEdgeConstraints(CustomGeometryGroup):
 
         with g.Frame("2. Carry mesh and edge multipliers between iterations"):
             zone = g.RepeatZone(iterations)
-            state = zone.items.geometry("Geometry", prepared)
+            state = zone.items.geometry(prepared, "Geometry")
 
         with g.Frame("3. Evaluate all edges from the same position snapshot"):
             endpoints = g.EdgeVertices()
@@ -53,7 +53,7 @@ class A3DSolveXPBDEdgeConstraints(CustomGeometryGroup):
 
         with g.Frame("4. Gather signed incident edge increments at each point"):
             gather = g.RepeatZone(g.FloatToInteger(float=max_degree))
-            total = gather.items.vector("Correction")
+            total = gather.items.vector(name="Correction")
             incident = g.EdgesOfVertex(sort_index=gather.iteration)
             endpoints = g.EdgeVertices()
             edge_index = incident.o.edge_index
@@ -66,7 +66,7 @@ class A3DSolveXPBDEdgeConstraints(CustomGeometryGroup):
 
         with g.Frame("5. Expose multipliers and remove temporary attributes"):
             captured = g.CaptureAttribute.edge(geometry=state.result)
-            final_lambda = captured.items.float("Lambda", attribute_float(LAMBDA))
+            final_lambda = captured.items.float(attribute_float(LAMBDA), "Lambda")
             cleaned = captured.o.geometry
             for name in (MASS, REST, ALPHA, LAMBDA, DELTA):
                 cleaned = g.RemoveNamedAttribute(geometry=cleaned, name=name)

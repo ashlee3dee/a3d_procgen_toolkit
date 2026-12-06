@@ -23,9 +23,9 @@
     "site_template": "tools/site"
   },
   "runtime": {
-    "blender": "T:\\Blender\\daily\\blender-5.3.0-alpha+daily.4423777e9ab0\\blender.exe",
-    "minimum_blender": [5, 2, 0],
-    "nodebpy": "nodebpy==520.31.0",
+    "blender": "T:\\Blender\\stable\\blender-5.3.0-stable\\blender.exe",
+    "minimum_blender": [5, 3, 0],
+    "nodebpy": "nodebpy==530.0.3",
     "gifsicle": "gifsicle"
   },
   "build": {"compress": true},

@@ -21,11 +21,11 @@ class A3DIKSolver(CustomGeometryGroup):
         store_named_attribute = g.StoreNamedAttribute.edge.float(geometry, name="bone_length")
         integer_math = g.DomainSize(geometry=store_named_attribute).o.point_count - 1
         repeat_zone = g.RepeatZone(iterations)
-        geometry_2 = repeat_zone.items.geometry("Geometry", store_named_attribute)
+        geometry_2 = repeat_zone.items.geometry(store_named_attribute, "Geometry")
         set_position = g.SetPosition(geometry=geometry_2.current, selection=g.Compare.integer.equal(integer_math, g.Index()), position=end)
         with g.Frame("backward step"):
             repeat_zone_1 = g.RepeatZone(integer_math)
-            geometry_3 = repeat_zone_1.items.geometry("Geometry", set_position)
+            geometry_3 = repeat_zone_1.items.geometry(set_position, "Geometry")
             integer_math_1 = integer_math - repeat_zone_1.iteration
             integer_math_2 = integer_math_1 - 1
             with g.Frame("direction from current to next"):
@@ -42,7 +42,7 @@ class A3DIKSolver(CustomGeometryGroup):
         with g.Frame("forward step"):
             with g.Frame():
                 repeat_zone_2 = g.RepeatZone(integer_math)
-                geometry_4 = repeat_zone_2.items.geometry("Geometry", set_position_2)
+                geometry_4 = repeat_zone_2.items.geometry(set_position_2, "Geometry")
                 integer_math_3 = repeat_zone_2.iteration + 1
                 with g.Frame("direction from current to previous"):
                     position_1 = g.Position()

@@ -27,10 +27,11 @@ class A3DCurveFrontage(CustomGeometryGroup):
             domain_size = g.DomainSize(geometry=set_position)
         with g.Frame("2. Measure each lot independently"):
             for_each = g.ForEachGeometryElementZone(geometry=curves, domain="CURVE")
-            shared_length = for_each.generated.float("Shared Length", domain="CURVE")
+            curve_out = for_each.generated_items.geometry(for_each.input.o.element, "Curve")
+            shared_length = for_each.generated_items.float(name="Shared Length", domain="CURVE")
             position_1 = g.Position().o.position
             repeat_zone = g.RepeatZone(domain_size.o.edge_count)
-            shared_length_1 = repeat_zone.items.float("Shared Length")
+            shared_length_1 = repeat_zone.items.float(name="Shared Length")
             set_position_1 = (
                 g.CurveToMesh(curve=for_each.input.o.element)
                 >> g.SetPosition(position=g.CombineXYZ(x=position_1.x, y=position_1.y))
@@ -53,13 +54,12 @@ class A3DCurveFrontage(CustomGeometryGroup):
                 )
                 math_2 = shared_length_1.current + attribute_statistic.o.sum
             math_2 >> shared_length_1.next
-            for_each.input.o.element >> for_each.generation.input
             shared_length_1.result >> shared_length.input
         with g.Frame("3. Publish lot-domain measurements"):
             named_attribute = g.NamedAttribute.float("a3d_frontage_length")
             named_attribute_1 = g.NamedAttribute.boolean("a3d_has_frontage")
             (
-                g.StoreNamedAttribute.spline.float(for_each.generation.output, name="a3d_frontage_length", value=shared_length.output)
+                g.StoreNamedAttribute.spline.float(curve_out.output, name="a3d_frontage_length", value=shared_length.output)
                 >> g.StoreNamedAttribute.spline.boolean(name="a3d_has_frontage", value=(shared_length.output > tolerance) & (shared_length.output >= min_frontage - tolerance))
                 >> curves_1
             )

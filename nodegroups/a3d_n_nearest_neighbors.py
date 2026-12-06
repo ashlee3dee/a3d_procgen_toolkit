@@ -14,15 +14,15 @@ class A3DNNearestNeighbors(CustomGeometryGroup):
         points_1 = tree.outputs.geometry("Points", description="Points with neighbor connections")
 
         capture = g.CaptureAttribute.point(geometry=points)
-        index = capture.items.integer("Index", g.Index())
+        index = capture.items.integer(g.Index(), "Index")
         repeat_zone = g.RepeatZone(g.DomainSize(geometry=capture.o.geometry, component="POINTCLOUD").o.point_count)
-        geometry = repeat_zone.items.geometry("Geometry", capture.o.geometry)
+        geometry = repeat_zone.items.geometry(capture.o.geometry, "Geometry")
         compare = g.Compare.integer.equal(repeat_zone.iteration, index.output)
         string = g.String(string="a3d")
         string_1 = g.String(string="neighbor")
         sort_elements = g.SortElements.point(geometry.current, sort_weight=g.Position().o.position.point.at(repeat_zone.iteration).distance(g.Position()))
         repeat_zone_1 = g.RepeatZone(neighbors)
-        geometry_1 = repeat_zone_1.items.geometry("Geometry", sort_elements)
+        geometry_1 = repeat_zone_1.items.geometry(sort_elements, "Geometry")
         integer_math = repeat_zone_1.iteration + 1
         value_to_string = repeat_zone_1.iteration.to_string()
         join_strings = g.JoinStrings((string, string_1, g.String(string="index"), value_to_string), delimiter="_")

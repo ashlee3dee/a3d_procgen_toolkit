@@ -16,7 +16,7 @@ class A3DRelaxPositions(CustomGeometryGroup):
         output = tree.outputs.geometry("Geometry", description="Relaxed geometry with unchanged topology; points outside Selection stay exactly fixed")
         with g.Frame("1. Repeat point relaxation on the evolving geometry"):
             repeat = g.RepeatZone(iterations)
-            state = repeat.items.geometry("Geometry", geometry)
+            state = repeat.items.geometry(geometry, "Geometry")
         with g.Frame("2. Evaluate selection and strength on this iteration"):
             # Pass fields through an explicit source-geometry sampling context.
             selected = g.SampleIndex.point.boolean(state.current, selection, g.Index()).o.value

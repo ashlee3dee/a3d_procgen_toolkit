@@ -19,7 +19,7 @@ class A3DHarmonicField(CustomGeometryGroup):
 
         named_attribute = g.NamedAttribute.float("phi")
         repeat_zone = g.RepeatZone(iterations)
-        geometry = repeat_zone.items.geometry("Geometry", g.StoreNamedAttribute.point.float(mesh, name="phi", value=starting_value))
+        geometry = repeat_zone.items.geometry(g.StoreNamedAttribute.point.float(mesh, name="phi", value=starting_value), "Geometry")
         store_named_attribute = (
             g.StoreNamedAttribute.point.float(geometry.current, name="phi", value=g.BlurAttribute.float(g.NamedAttribute.float("phi").o.attribute))
             >> g.StoreNamedAttribute.point.float(selection=sinks, name="phi")

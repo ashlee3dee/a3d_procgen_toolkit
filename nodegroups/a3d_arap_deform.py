@@ -184,7 +184,7 @@ class A3DARAPDeform(CustomGeometryGroup):
             )
         with g.Frame("5. Alternate local rotation and global position solves"):
             repeat_zone = g.RepeatZone(iterations)
-            geometry = repeat_zone.items.geometry("Geometry", store_named_attribute_3)
+            geometry = repeat_zone.items.geometry(store_named_attribute_3, "Geometry")
             with g.Frame("Local step: best-fit rotation per vertex"):
                 with g.Frame("Covariance S = sum w * e' * e^T, one column per axis"):
                     with g.Frame("Edge to next vertex: w * e' * e^T"):
@@ -268,8 +268,8 @@ class A3DARAPDeform(CustomGeometryGroup):
                         vector_math_30 = g.NamedAttribute.vector("arap_residual").o.attribute * g.NamedAttribute.vector("arap_preconditioned").o.attribute
                         attribute_statistic = g.AttributeStatistic.point.vector(store_named_attribute_8, attribute=vector_math_30)
                     repeat_zone_2 = g.RepeatZone(solver_steps)
-                    geometry_2 = repeat_zone_2.items.geometry("Geometry", store_named_attribute_8)
-                    r_z = repeat_zone_2.items.vector("r . z", attribute_statistic.o.sum)
+                    geometry_2 = repeat_zone_2.items.geometry(store_named_attribute_8, "Geometry")
+                    r_z = repeat_zone_2.items.vector(attribute_statistic.o.sum, "r . z")
                     with g.Frame("A d = L d"):
                         with g.Frame("w * (d_i - d_j) for the next edge"):
                             evaluate_at_index_14 = g.NamedAttribute.vector("arap_direction").o.attribute.point.at(g.VertexOfCorner(corner_index=g.OffsetCornerInFace(offset=1)))

@@ -30,17 +30,17 @@ class A3DOctree(CustomGeometryGroup):
             vector_math = g.Position().o.position - named_attribute.o.attribute
             a3d_inside_prism = A3DInsidePrism(Position=g.SampleIndex.point.vector(points, g.Position(), g.SampleNearest.point(points)), A=vector_math, B=vector_math + g.CombineXYZ(x=vector.x), C=vector_math + g.CombineXYZ(y=vector.y), D=vector_math + g.CombineXYZ(z=vector.z))
         repeat_zone = g.RepeatZone(iterations)
-        network = repeat_zone.items.geometry("Network", points_to_vertices)
-        points_1 = repeat_zone.items.geometry("Points", points)
+        network = repeat_zone.items.geometry(points_to_vertices, "Network")
+        points_1 = repeat_zone.items.geometry(points, "Points")
         with g.Frame():
             compare = g.Compare.integer.equal(repeat_zone.iteration, g.NamedAttribute.integer("depth").o.attribute)
             boolean_math = compare.o.result & g.NamedAttribute.boolean("contains point").o.attribute
         store_named_attribute = g.StoreNamedAttribute.point.boolean(network.current, name="center", value=boolean_math)
         with g.Frame("extrude new cell edges"):
             repeat_zone_1 = g.RepeatZone(8)
-            depth = repeat_zone_1.items.integer("Depth")
-            points_2 = repeat_zone_1.items.geometry("Points", store_named_attribute)
-            top = repeat_zone_1.items.boolean("Top")
+            depth = repeat_zone_1.items.integer(name="Depth")
+            points_2 = repeat_zone_1.items.geometry(store_named_attribute, "Points")
+            top = repeat_zone_1.items.boolean(name="Top")
             vector_math_1 = g.NamedAttribute.vector("size").o.attribute * g.SampleIndex.point.vector(g.Cube(), g.Position(), depth.current)
             extrude_mesh = g.ExtrudeMesh.vertices(points_2.current, g.NamedAttribute.boolean("center").o.attribute, vector_math_1)
             store_named_attribute_1 = (

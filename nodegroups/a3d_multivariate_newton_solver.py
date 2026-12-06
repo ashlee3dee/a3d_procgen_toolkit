@@ -20,21 +20,21 @@ class A3DMultivariateNewtonSolver(CustomGeometryGroup):
             combine_xyz_1 = g.CombineXYZ(y=step_size)
             combine_xyz_2 = g.CombineXYZ(z=step_size)
         repeat_zone = g.RepeatZone(iterations)
-        vector = repeat_zone.items.vector("Vector", initial_guess)
+        vector = repeat_zone.items.vector(initial_guess, "Vector")
         evaluate_closure = g.EvaluateClosure(function_closure)
-        evaluate_closure.inputs.vector("Vector", vector.current)
-        vector_1 = evaluate_closure.outputs.vector("Vector")
+        evaluate_closure.inputs.vector(vector.current, "Vector")
+        vector_1 = evaluate_closure.outputs.vector("Vector").output
         combine_matrix = g.CombineMatrix(column_1_row_1=vector_1.x, column_1_row_2=vector_1.y, column_1_row_3=vector_1.z, column_2_row_2=0.0, column_3_row_3=0.0, column_4_row_4=0.0)
         with g.Frame():
             evaluate_closure_1 = g.EvaluateClosure(function_closure)
-            evaluate_closure_1.inputs.vector("Vector", vector.current + combine_xyz)
-            vector_2 = evaluate_closure_1.outputs.vector("Vector")
+            evaluate_closure_1.inputs.vector(vector.current + combine_xyz, "Vector")
+            vector_2 = evaluate_closure_1.outputs.vector("Vector").output
             evaluate_closure_2 = g.EvaluateClosure(function_closure)
-            evaluate_closure_2.inputs.vector("Vector", vector.current + combine_xyz_1)
-            vector_3 = evaluate_closure_2.outputs.vector("Vector")
+            evaluate_closure_2.inputs.vector(vector.current + combine_xyz_1, "Vector")
+            vector_3 = evaluate_closure_2.outputs.vector("Vector").output
             evaluate_closure_3 = g.EvaluateClosure(function_closure)
-            evaluate_closure_3.inputs.vector("Vector", vector.current + combine_xyz_2)
-            vector_4 = evaluate_closure_3.outputs.vector("Vector")
+            evaluate_closure_3.inputs.vector(vector.current + combine_xyz_2, "Vector")
+            vector_4 = evaluate_closure_3.outputs.vector("Vector").output
         with g.Frame():
             vector_math = (vector_2 - vector_1) / step_size
             vector_math_1 = (vector_3 - vector_1) / step_size

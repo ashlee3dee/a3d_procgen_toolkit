@@ -26,7 +26,7 @@ class A3DStraightSkeletonRoof(CustomGeometryGroup):
         float_to_integer_1 = g.FloatToInteger(float=g.AttributeStatistic.edge.float(realize_instances, attribute=facet_a).o.max)
         with g.Frame("Fill each facet"):
             repeat_zone = g.RepeatZone(float_to_integer_1.o.integer - float_to_integer + 1)
-            faces = repeat_zone.items.geometry("Faces")
+            faces = repeat_zone.items.geometry(name="Faces")
             integer_math = repeat_zone.iteration + float_to_integer
             boolean_math = g.Compare.integer.equal(facet_a, integer_math).o.result | g.Compare.integer.equal(facet_b, integer_math)
             store_named_attribute = (
@@ -40,13 +40,13 @@ class A3DStraightSkeletonRoof(CustomGeometryGroup):
             nearest = g.SampleNearest.point(realize_instances)
             rise = g.SampleIndex.point.float(realize_instances, offset, nearest).o.value * slope
             elevation = g.SampleIndex.point.vector(realize_instances, g.Position(), nearest).o.value.z
-            (
+            roof_instance = for_each.generated_items.geometry(
                 g.MergeByDistance(geometry=faces.result, distance=0.00001)
                 >> g.SetPosition(offset=g.CombineXYZ(z=elevation + rise))
-                >> g.FlipFaces(selection=g.Normal().o.normal.z < 0.0)
-                >> for_each.generation.input
+                >> g.FlipFaces(selection=g.Normal().o.normal.z < 0.0),
+                "Roof",
             )
-        for_each.generation.output >> roof
+        roof_instance.output >> roof
 
         named_attribute >> facet
 

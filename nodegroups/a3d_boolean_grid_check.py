@@ -20,9 +20,9 @@ class A3DBooleanGridCheck(CustomGeometryGroup):
 
         with g.Frame("1. Visit Height rows and Width columns"):
             repeat_zone = g.RepeatZone(height)
-            boolean_2 = repeat_zone.items.boolean("Any Row")
+            boolean_2 = repeat_zone.items.boolean(name="Any Row")
             repeat_zone_1 = g.RepeatZone(width)
-            boolean_3 = repeat_zone_1.items.boolean("Any Column")
+            boolean_3 = repeat_zone_1.items.boolean(name="Any Column")
         with g.Frame("2. Read only coordinates inside the square grid"):
             start = A3DCoordinateOfGridIndex(Resolution=resolution, Index=index)
             cell = A3DIndexOfGridCoordinate(

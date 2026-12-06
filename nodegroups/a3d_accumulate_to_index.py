@@ -28,9 +28,9 @@ class A3DAccumulateToIndex(CustomGeometryGroup):
             joined = g.SortElements.point(joined, sort_weight=g.NamedAttribute.integer("_a3d_accumulate_target").o.attribute)
         with g.Frame("3. Accumulate by destination and retain only seed records"):
             capture = g.CaptureAttribute.point(geometry=joined)
-            vector_total = capture.items.vector("Vector", g.NamedAttribute.vector("_a3d_accumulate_vector").o.attribute.point.total(g.NamedAttribute.integer("_a3d_accumulate_target").o.attribute))
-            scalar_total = capture.items.float("Value", g.NamedAttribute.float("_a3d_accumulate_value").o.attribute.point.total(g.NamedAttribute.integer("_a3d_accumulate_target").o.attribute))
-            record_total = capture.items.integer("Contributors", g.NamedAttribute.integer("_a3d_accumulate_count").o.attribute.point.total(g.NamedAttribute.integer("_a3d_accumulate_target").o.attribute))
+            vector_total = capture.items.vector(g.NamedAttribute.vector("_a3d_accumulate_vector").o.attribute.point.total(g.NamedAttribute.integer("_a3d_accumulate_target").o.attribute), "Vector")
+            scalar_total = capture.items.float(g.NamedAttribute.float("_a3d_accumulate_value").o.attribute.point.total(g.NamedAttribute.integer("_a3d_accumulate_target").o.attribute), "Value")
+            record_total = capture.items.integer(g.NamedAttribute.integer("_a3d_accumulate_count").o.attribute.point.total(g.NamedAttribute.integer("_a3d_accumulate_target").o.attribute), "Contributors")
             clean = g.DeleteGeometry.point(capture.o.geometry, ~g.NamedAttribute.boolean("_a3d_accumulate_seed").o.attribute)
             for name in ("target", "vector", "value", "count", "seed"):
                 clean = g.RemoveNamedAttribute(geometry=clean, name="_a3d_accumulate_" + name)

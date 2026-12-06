@@ -81,10 +81,10 @@ class A3DCullDeadEndRoads(CustomGeometryGroup):
             # implicitly convert between supported socket types when needed.
             island = g.MeshIsland().o.island_index
             leaf_count = g.AccumulateField.point.integer(
-                value=leaf.switch.integer(0, 1), group_index=island
+                value=leaf.switch.integer(0, 1), group_id=island
             ).o.total
             junction_count = g.AccumulateField.point.integer(
-                value=junction.switch.integer(0, 1), group_index=island
+                value=junction.switch.integer(0, 1), group_id=island
             ).o.total
             has_junction = junction_count > 0
             standalone_open_chain = (leaf_count > 0) & (junction_count == 0)

@@ -36,7 +36,7 @@ class A3DInsetFaces(CustomGeometryGroup):
             )
             vector_math = g.Normal(legacy_corner_normals=True).o.normal.cross((edge_vertices.o.position_1 - edge_vertices.o.position_2).normalize())
             capture = g.CaptureAttribute.edge(geometry=delete_geometry)
-            value = capture.items.vector("Value", vector_math)
+            value = capture.items.vector(vector_math, "Value")
             delete_geometry_1 = (
                 capture.o.geometry
                 >> g.DeleteGeometry.edge(selection=g.Compare.integer.equal(g.EdgeNeighbors(), 0))
@@ -53,13 +53,13 @@ class A3DInsetFaces(CustomGeometryGroup):
                 edge_vertices_1 = g.EdgeVertices()
                 vector_math_1 = (edge_vertices_1.o.position_1 - edge_vertices_1.o.position_2).normalize()
             capture_1 = g.CaptureAttribute.face(geometry=set_position)
-            value_1 = capture_1.items.vector("Value", g.Normal(legacy_corner_normals=True).o.normal)
+            value_1 = capture_1.items.vector(g.Normal(legacy_corner_normals=True).o.normal, "Value")
             extrude_mesh_2 = capture_1.o.geometry >> g.ExtrudeMesh(offset_scale=0.0)
             math_2 = thickness / math_1
             individual.switch.boolean(extrude_mesh_1.o.top, extrude_mesh_2.o.top) >> inner
             individual.switch.boolean(extrude_mesh_1.o.side, extrude_mesh_2.o.side) >> outer
             capture_2 = g.CaptureAttribute.edge(geometry=extrude_mesh_2)
-            value_2 = capture_2.items.vector("Value", vector_math_1)
+            value_2 = capture_2.items.vector(vector_math_1, "Value")
             with g.Frame():
                 with g.Frame():
                     math_3 = even_distance.switch.float(thickness, math_2) * -1.0
@@ -80,7 +80,7 @@ class A3DInsetFaces(CustomGeometryGroup):
                 >> g.CurveToMesh()
             )
             sample_index_2 = g.SampleIndex.point.integer(curve_to_mesh, g.MeshIsland().o.island_index, g.Index(), clamp=True)
-            accumulate_field = g.AccumulateField.point.integer(group_index=sample_index_2)
+            accumulate_field = g.AccumulateField.point.integer(group_id=sample_index_2)
             math_4 = g.Math.subtract(index, accumulate_field.o.leading)
             math_5 = g.Math.truncated_modulo(accumulate_field.o.trailing + 1.0, accumulate_field.o.total)
             sample_index_3 = g.SampleIndex.point.integer(curve_to_mesh, g.Math.subtract(index, accumulate_field.o.leading).o.value + accumulate_field.o.total, math_4, clamp=True)
@@ -90,16 +90,16 @@ class A3DInsetFaces(CustomGeometryGroup):
             math_6 = A3DAngleBetweenVectors(**{"Vector A": sample_index_4, "Vector B": sample_index}).o.radians.sin()
             math_7 = thickness / math_6
         capture_3 = g.CaptureAttribute.point(geometry=extrude_mesh_1)
-        value_3 = capture_3.items.float("Value", math_7)
+        value_3 = capture_3.items.float(math_7, "Value")
         with g.Frame():
             set_position_2 = (
                 capture_3.o.geometry
                 >> g.SetPosition(selection=extrude_mesh_1.o.top, offset=sample_index.o.value * (even_distance.switch.float(thickness, value_3.output) * -1.0))
             )
             capture_4 = g.CaptureAttribute.face(geometry=set_position_2)
-            value_4 = capture_4.items.vector("Value", g.Normal(legacy_corner_normals=True).o.normal)
+            value_4 = capture_4.items.vector(g.Normal(legacy_corner_normals=True).o.normal, "Value")
         capture_5 = g.CaptureAttribute.edge(geometry=capture_4.o.geometry)
-        value_5 = capture_5.items.vector("Value", value_4.output)
+        value_5 = capture_5.items.vector(value_4.output, "Value")
         with g.Frame():
             switch = even_depth.switch.float(depth, depth * 2.0 / (value_5.output.distance() * g.EdgeNeighbors()))
             vector_math_4 = value_4.output.normalize() * switch

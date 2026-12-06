@@ -62,11 +62,11 @@ class A3DCellFracture(CustomGeometryGroup):
             initial_cell = g.StoreNamedAttribute.face.boolean(geometry=initial_cell,
                 name=".a3d_fracture_interior", value=True)
             cells = g.ForEachGeometryElementZone(geometry=points, domain="POINT")
-            site = cells.inputs.vector("Cell Site", g.Position())
+            site = cells.items.vector(g.Position(), "Cell Site")
 
         with g.Frame("2. Clip each cell against every competing site"):
             repeat = g.RepeatZone(count)
-            cell = repeat.items.geometry("Cell", initial_cell)
+            cell = repeat.items.geometry(initial_cell, "Cell")
             with g.Frame("Bisector: keep positions nearer the current site"):
                 other = g.SampleIndex.point.vector(points, g.Position(), repeat.iteration).o.value
                 delta = other - site.output
@@ -86,14 +86,14 @@ class A3DCellFracture(CustomGeometryGroup):
         with g.Frame("3. Intersect source once with each convex cell"):
             # Repeated clipping touches convex cells only. Nonconvex source
             # geometry participates in one final boolean per cell.
-            note(g.MeshBoolean.intersect((source, cell.result),
-                solver="EXACT"), "Cut Source with Cell") >> cells.generation.input
-            ids = cells.generated.integer("Source Index", cells.index, domain="FACE")
+            cut_cell = cells.generated_items.geometry(note(g.MeshBoolean.intersect(
+                (source, cell.result), solver="EXACT"), "Cut Source with Cell"), "Cell Mesh")
+            ids = cells.generated_items.integer(cells.index, "Source Index", domain="FACE")
 
         with g.Frame("4. Capture interior faces and instance each cell"):
-            capture = g.CaptureAttribute.face(geometry=cells.generation.output)
-            cut = capture.items.boolean("Interior", g.NamedAttribute.boolean(
-                ".a3d_fracture_interior").o.attribute)
+            capture = g.CaptureAttribute.face(geometry=cut_cell.output)
+            cut = capture.items.boolean(g.NamedAttribute.boolean(
+                ".a3d_fracture_interior").o.attribute, "Interior")
             clean = g.RemoveNamedAttribute(geometry=capture.o.geometry,
                                           name=".a3d_fracture_interior")
             pieces = g.SplitToInstances.face(geometry=clean, group_id=ids.output)

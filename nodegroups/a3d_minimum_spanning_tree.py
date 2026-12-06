@@ -29,7 +29,7 @@ class A3DMinimumSpanningTree(CustomGeometryGroup):
             >> g.StoreNamedAttribute.edge.boolean(name="mst_edge")
         )
         repeat_zone = g.RepeatZone(g.DomainSize(geometry=mesh).o.point_count - 1)
-        geometry = repeat_zone.items.geometry("Geometry", store_named_attribute)
+        geometry = repeat_zone.items.geometry(store_named_attribute, "Geometry")
         switch = use_edge_length.switch.float(weight, edge_vertices_2.o.position_1.distance(edge_vertices_2.o.position_2))
         switch_1 = boolean_math.switch.float(10_000_000_000.0, switch)
         switch_2 = (boolean_math & (switch_1 <= switch_1.edge.min())).switch.float(20_000_000_000.0, g.Index().o.index + 0.0)

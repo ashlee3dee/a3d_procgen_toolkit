@@ -45,19 +45,19 @@ class A3D2DQuadFill(CustomGeometryGroup):
                 >> g.TransformGeometry(translation=(bounding_box.o.min + bounding_box.o.max) * g.CombineXYZ(x=0.5, y=0.5))
             )
         with g.Frame("Distance tests against the outline"):
-            compare = g.GeometryProximity(target=fill_curve).o.distance < math_1
-            geometry_proximity = g.GeometryProximity(target=curve_to_mesh, target_element="EDGES")
+            compare = g.GeometryProximity(geometry=fill_curve).o.distance < math_1
+            geometry_proximity = g.GeometryProximity(geometry=curve_to_mesh, target_element="EDGES")
         with g.Frame("4. Keep grid cells deep inside, beyond the border rows"):
             boolean_math = compare & (geometry_proximity.o.distance > attribute_statistic.o.median * 0.75) & (geometry_proximity.o.distance >= border_rows * math_2 + math_3).point.evaluate()
             delete_geometry = (
                 transform_geometry
                 >> g.DeleteGeometry.face(selection=~boolean_math)
             )
-            geometry_proximity_1 = g.GeometryProximity(target=delete_geometry)
+            geometry_proximity_1 = g.GeometryProximity(geometry=delete_geometry)
         with g.Frame("5. Border rows: copies of the outline points pushed inwards"):
             with g.Frame("Inward direction = tangent rotated 90 degrees"):
                 capture = g.CaptureAttribute.point(geometry=mesh_to_curve_1)
-                tangent = capture.items.vector("Tangent", g.CurveTangent())
+                tangent = capture.items.vector(g.CurveTangent(), "Tangent")
                 combine_xyz = g.CombineXYZ(x=tangent.output.y * -1.0, y=tangent.output.x)
             with g.Frame("Two copies per row, one each way (holes wind backwards)"):
                 duplicate_elements = (
@@ -110,7 +110,7 @@ class A3D2DQuadFill(CustomGeometryGroup):
             evaluate_on_domain_1 = g.Compare.integer.equal(g.EdgeNeighbors(), 1).o.result.edge.evaluate()
             set_position_4 = (
                 set_position_3
-                >> g.SetPosition(selection=evaluate_on_domain_1, position=g.GeometryProximity(target=g.CurveToMesh(curve=set_position), target_element="EDGES").o.position)
+                >> g.SetPosition(selection=evaluate_on_domain_1, position=g.GeometryProximity(geometry=g.CurveToMesh(curve=set_position), target_element="EDGES").o.position)
             )
         with g.Frame("10. Relax: move inner vertices to their neighbour average"):
             relaxed = A3DRelaxPositions(Geometry=set_position_4, Selection=~evaluate_on_domain_1, Iterations=relax_iterations).o.geometry

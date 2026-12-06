@@ -14,9 +14,9 @@ class A3DMakeCurveAcyclic(CustomGeometryGroup):
 
         for_each = g.ForEachGeometryElementZone(geometry=curve, domain="CURVE")
         accumulate_field = g.IntegerMath.multiply(g.Index(), g.EndpointSelection(end_size=0)).o.value.point.leading(g.Index().o.index.spline.evaluate().edge.evaluate())
-        capture = g.CaptureAttribute.point(geometry=g.SetSplineCyclic(geometry=for_each.input.o.element))
-        selection = capture.items.boolean("Selection", g.EndpointSelection(start_size=0))
-        value = capture.items.vector("Value", g.Position().o.position.point.at(accumulate_field))
+        capture = g.CaptureAttribute.point(geometry=g.SetSplineCyclic(curve=for_each.input.o.element))
+        selection = capture.items.boolean(g.EndpointSelection(start_size=0), "Selection")
+        value = capture.items.vector(g.Position().o.position.point.at(accumulate_field), "Value")
         extrude_mesh = (
             capture.o.geometry
             >> g.CurveToMesh()
@@ -27,6 +27,6 @@ class A3DMakeCurveAcyclic(CustomGeometryGroup):
             >> g.SetPosition(selection=extrude_mesh.o.top, position=value.output)
             >> g.MeshToCurve()
         )
-        mesh_to_curve >> for_each.generation.input
+        opened_curve = for_each.generated_items.geometry(mesh_to_curve, "Curve")
 
-        for_each.generation.output >> curve_1
+        opened_curve.output >> curve_1

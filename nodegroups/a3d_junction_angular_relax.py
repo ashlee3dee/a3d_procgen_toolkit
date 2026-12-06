@@ -75,7 +75,7 @@ def _per_ray_force(sorted_rays, minimum_angle, equalization):
     """Return (ray geometry carrying error, force, and scalar weight)."""
     with g.Frame("Calculate angular gaps and sector deficits"):
         origin = _attr_i(_O)
-        counts = g.AccumulateField.point.integer(value=1, group_index=origin)
+        counts = g.AccumulateField.point.integer(value=1, group_id=origin)
         degree = counts.o.total
         ordinal = counts.o.trailing
         ray_index = g.Index()
@@ -241,7 +241,7 @@ class A3DJunctionAngularRelax(CustomGeometryGroup):
             )
             sizes = g.DomainSize(geometry=original, component="MESH")
             repeat = g.RepeatZone(iterations)
-            state = repeat.items.geometry("Mesh", original)
+            state = repeat.items.geometry(original, "Mesh")
 
         with g.Frame("2. Relax junction directions while preserving topology"):
             # Every helper runs inside the active CustomGeometryGroup build context.

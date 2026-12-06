@@ -23,8 +23,8 @@ class A3DUVMappedStrip(CustomGeometryGroup):
 
         spline_parameter = g.SplineParameter()
         capture = g.CaptureAttribute.point(geometry=profile_curve)
-        factor = capture.items.float("Factor", spline_parameter.o.factor)
-        length = capture.items.float("Length", spline_parameter.o.length)
+        factor = capture.items.float(spline_parameter.o.factor, "Factor")
+        length = capture.items.float(spline_parameter.o.length, "Length")
         vector_math = g.ObjectInfo(object=g.ActiveCamera(), transform_space="RELATIVE").o.location - g.Position()
         set_curve_tilt = (
             curve
@@ -32,8 +32,8 @@ class A3DUVMappedStrip(CustomGeometryGroup):
             >> g.SetCurveTilt(tilt=tilt)
         )
         capture_1 = g.CaptureAttribute.point(geometry=set_curve_tilt)
-        factor_1 = capture_1.items.float("Factor", spline_parameter.o.factor)
-        length_1 = capture_1.items.float("Length", spline_parameter.o.length)
+        factor_1 = capture_1.items.float(spline_parameter.o.factor, "Factor")
+        length_1 = capture_1.items.float(spline_parameter.o.length, "Length")
         switch = swap_uv_channels.switch.vector(g.CombineXYZ(x=factor.output, y=factor_1.output), g.CombineXYZ(x=factor_1.output, y=factor.output))
         switch_1 = swap_uv_channels.switch.vector(g.CombineXYZ(x=length.output, y=length_1.output), g.CombineXYZ(x=length_1.output, y=factor.output))
         menu_switch = g.MenuSwitch.vector(uv_method, {"Factor": switch, "Length": switch_1})

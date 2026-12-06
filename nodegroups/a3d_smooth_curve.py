@@ -17,7 +17,7 @@ class A3DSmoothCurve(CustomGeometryGroup):
         curve_1 = tree.outputs.geometry("Curve", description="Smoothed curve")
 
         repeat_zone = g.RepeatZone(iterations)
-        geometry = repeat_zone.items.geometry("Geometry", curve)
+        geometry = repeat_zone.items.geometry(curve, "Geometry")
         set_position = g.SetPosition(geometry=geometry.current, selection=~g.EndpointSelection().o.selection, position=g.BlurAttribute.vector(g.Position(), repeat_zone.iteration))
         resample_curve = g.ResampleCurve(curve=set_position, mode=mode, count=count, length=length, keep_last_segment=True)
         resample_curve >> geometry.next

@@ -29,8 +29,8 @@ class A3DWavefrontOffset(CustomGeometryGroup):
             bounding_box = g.BoundingBox(geometry=store_named_attribute_2)
             integer_math_1 = g.DomainSize(geometry=store_named_attribute_2, component="POINTCLOUD").o.point_count * 2 + 4
             repeat_zone = g.RepeatZone(integer_math_1)
-            wavefront = repeat_zone.items.geometry("Wavefront", store_named_attribute_2)
-            offset = repeat_zone.items.float("Offset")
+            wavefront = repeat_zone.items.geometry(store_named_attribute_2, "Wavefront")
+            offset = repeat_zone.items.float(name="Offset")
             with g.Frame("Shared wavefront velocities and edge-event times"):
                 store_named_attribute_3 = vertex_kinematics(wavefront.current)
                 store_named_attribute_4 = edge_event_times(store_named_attribute_3)
@@ -120,6 +120,6 @@ class A3DWavefrontOffset(CustomGeometryGroup):
                 set_spline_cyclic = g.Points(count=count, position=g.SampleIndex.point.vector(cycle_points, g.Position(), g.Index())) >> g.PointsToCurves(curve_group_id=cycle_id, weight=clockwise.switch.float(rank * -1.0, rank)) >> g.SetSplineCyclic(cyclic=True)
             with g.Frame("Restore source polygon elevation before joining"):
                 elevation = g.SampleIndex.point.vector(prepared.o.height_reference, g.Position(), for_each.index).o.value.z
-                g.SetPosition(geometry=set_spline_cyclic, offset=g.CombineXYZ(z=elevation)) >> for_each.generation.input
+                offset_curve = for_each.generated_items.geometry(g.SetPosition(geometry=set_spline_cyclic, offset=g.CombineXYZ(z=elevation)), "Curve")
 
-            for_each.generation.output >> curves
+            offset_curve.output >> curves

@@ -319,7 +319,7 @@ class A3DPipe(CustomGeometryGroup):
         with g.Frame("2. Poly lines that remember the input's joints"):
             with g.Frame("Joints = control points of the input, plus open ends"):
                 control_points = g.SetSplineType.poly(curves) >> g.CurveToPoints.evaluated()
-                near_control = g.GeometryProximity(target=control_points, target_element="POINTS").o.distance < JOINT_TOLERANCE
+                near_control = g.GeometryProximity(geometry=control_points, target_element="POINTS").o.distance < JOINT_TOLERANCE
             with g.Frame("Smooth joint = Bezier handles in line; poly corners have none"):
                 handles = g.CurveHandlePositions(relative=True)
                 aligned = (-handles.o.left).normalize().dot(handles.o.right.normalize()) > math.cos(MIN_FILLET_TURN)
@@ -412,11 +412,11 @@ class A3DPipe(CustomGeometryGroup):
             with g.Frame("Sample the path at each site"):
                 sample = g.SampleCurve.length.float(path, g.Radius(), attr_f(SITE_S), attr_i(SITE_CURVE))
                 frame = g.CaptureAttribute.point(geometry=sites)
-                center = frame.items.vector("Center", sample.o.position)
-                tangent = frame.items.vector("Tangent", sample.o.tangent)
-                normal = frame.items.vector("Normal", sample.o.normal)
-                pipe_radius = frame.items.float("Pipe Radius", sample.o.value)
-                site_id = frame.items.integer("Site", g.Index())
+                center = frame.items.vector(sample.o.position, "Center")
+                tangent = frame.items.vector(sample.o.tangent, "Tangent")
+                normal = frame.items.vector(sample.o.normal, "Normal")
+                pipe_radius = frame.items.float(sample.o.value, "Pipe Radius")
+                site_id = frame.items.integer(g.Index(), "Site")
             with g.Frame("Two-point curve per site, profile turned like the pipe's"):
                 ends = g.DuplicateElements.point(frame.o.geometry, amount=2)
                 side = (ends.o.duplicate_index + 0.0) * 2.0 - 1.0
@@ -448,10 +448,10 @@ class A3DPipe(CustomGeometryGroup):
             with g.Frame("Weld each collar independently, never to its neighbours"):
                 collar_instances = g.SplitToInstances.face(collar_mesh, group_id=attr_i(COLLAR_ID))
                 each_collar = g.ForEachGeometryElementZone(geometry=collar_instances.o.instances, domain="INSTANCE")
-                g.MergeByDistance(
+                welded_item = each_collar.generated_items.geometry(g.MergeByDistance(
                     g.RealizeInstances(geometry=each_collar.input.o.element),
-                    distance=merge_distance) >> each_collar.generation.input
-                welded_collars = each_collar.generation.output
+                    distance=merge_distance), "Collar")
+                welded_collars = welded_item.output
             result = g.JoinGeometry(geometry=(
                 g.Switch.geometry(junctions, g.Switch.geometry(merge, body, welded_body), fused_body),
                 g.Switch.geometry(collars, None, g.Switch.geometry(merge, collar_mesh, welded_collars)),
@@ -463,7 +463,7 @@ class A3DPipe(CustomGeometryGroup):
                 cap_share = attr_f(CAP_FACE).edge.evaluate()
                 cap_edge = (cap_share > 0.25) & (cap_share < 0.75)
             with g.Frame("Different source runs meet at a crisp junction seam"):
-                seam = g.FaceGroupBoundaries(face_set=attr_i(RUN)).o.boundary_edges
+                seam = g.FaceGroupBoundaries(face_group_id=attr_i(RUN)).o.boundary_edges
                 sharp = cap_edge | (junctions & ~attr_b(COLLAR).edge.evaluate() & seam)
             result = (
                 result
@@ -478,11 +478,11 @@ class A3DPipe(CustomGeometryGroup):
         with g.Frame("11. Publish the UV map and selections; remove helpers"):
             result = result >> g.StoreNamedAttribute.corner.vector_2d(name=uv_name, value=attr_v(UV))
             corners = g.CaptureAttribute.corner(geometry=result)
-            uv_field = corners.items.vector("UV Map", attr_v(UV))
+            uv_field = corners.items.vector(attr_v(UV), "UV Map")
             faces = g.CaptureAttribute.face(geometry=corners.o.geometry)
-            inner_field = faces.items.boolean("Inner Wall", attr_b(INNER))
-            caps_field = faces.items.boolean("Caps", attr_f(CAP_FACE) > 0.5)
-            collars_field = faces.items.boolean("Collars", attr_b(COLLAR))
+            inner_field = faces.items.boolean(attr_b(INNER), "Inner Wall")
+            caps_field = faces.items.boolean(attr_f(CAP_FACE) > 0.5, "Caps")
+            collars_field = faces.items.boolean(attr_b(COLLAR), "Collars")
             faces.o.geometry >> g.RemoveNamedAttribute(pattern_mode="Wildcard", name="_pipe_*") >> mesh
             uv_field.output >> uv_map
             inner_field.output >> inner_out

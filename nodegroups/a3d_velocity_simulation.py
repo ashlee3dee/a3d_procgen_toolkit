@@ -19,8 +19,8 @@ class A3DVelocitySimulation(CustomGeometryGroup):
 
         with g.Frame("1. Retain geometry from the previous step"):
             simulation_zone = g.SimulationZone()
-            previous_geometry = simulation_zone.items.geometry("Geometry", geometry)
-            step_velocity = simulation_zone.items.vector("Velocity")
+            previous_geometry = simulation_zone.items.geometry(geometry, "Geometry")
+            step_velocity = simulation_zone.items.vector(name="Velocity")
             geometry >> previous_geometry.next
 
         with g.Frame("2. Current minus previous position, matched by index"):

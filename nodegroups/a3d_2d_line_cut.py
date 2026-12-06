@@ -24,20 +24,20 @@ class A3D2DLineCut(CustomGeometryGroup):
         with g.Frame():
             edge_vertices_1 = g.EdgeVertices()
         for_each = g.ForEachGeometryElementZone(geometry=body_mesh, selection=selection, domain="EDGE")
-        intersects = for_each.main.boolean("Intersects")
-        intersection_position = for_each.main.vector("Intersection Position")
-        intersects_1 = for_each.generated.boolean("Intersects")
-        intersection_position_1 = for_each.generated.vector("Intersection Position")
+        intersects = for_each.main_items.boolean(name="Intersects")
+        intersection_position = for_each.main_items.vector(name="Intersection Position")
         a3d_line_line_intersection = A3DLineLineIntersection(**{"Edge A Position 1": g.SampleIndex.edge.vector(tool_mesh, edge_vertices_1.o.position_1, tool_index), "Edge A Position 2": g.SampleIndex.edge.vector(tool_mesh, edge_vertices_1.o.position_2, tool_index), "Edge B Position 1": g.SampleIndex.edge.vector(body_mesh, edge_vertices.o.position_1, for_each.index), "Edge B Position 2": g.SampleIndex.edge.vector(body_mesh, edge_vertices.o.position_2, for_each.index)})
         set_position = g.SetPosition(geometry=g.SubdivideMesh(mesh=for_each.input.o.element), selection=g.Compare.integer.equal(g.Index(), 2), position=a3d_line_line_intersection.o.intersection_position)
         switch = a3d_line_line_intersection.o.intersects.switch.geometry(for_each.input.o.element, set_position)
         a3d_line_line_intersection >> intersects.input
         a3d_line_line_intersection.o.intersection_position >> intersection_position.input
-        switch >> for_each.generation.input
+        generated_mesh = for_each.generated_items.geometry(switch, "Mesh")
+        intersects_1 = for_each.generated_items.boolean(name="Intersects")
+        intersection_position_1 = for_each.generated_items.vector(name="Intersection Position")
         a3d_line_line_intersection >> intersects_1.input
         a3d_line_line_intersection.o.intersection_position >> intersection_position_1.input
         (
-            cut_body.switch.geometry(for_each.output, g.MergeByDistance(geometry=for_each.generation.output))
+            cut_body.switch.geometry(for_each.output, g.MergeByDistance(geometry=generated_mesh.output))
             >> mesh
         )
         cut_body.switch.boolean(intersects.output, intersects_1.output) >> intersected

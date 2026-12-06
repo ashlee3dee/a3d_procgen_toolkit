@@ -47,9 +47,9 @@ class A3DStraightSkeleton(CustomGeometryGroup):
             bounding_box = g.BoundingBox(geometry=store_named_attribute_4)
             integer_math_1 = g.DomainSize(geometry=store_named_attribute_4, component="POINTCLOUD").o.point_count * 4 + 4
             repeat_zone = g.RepeatZone(integer_math_1)
-            wavefront = repeat_zone.items.geometry("Wavefront", store_named_attribute_4)
-            skeleton_1 = repeat_zone.items.geometry("Skeleton")
-            offset_1 = repeat_zone.items.float("Offset")
+            wavefront = repeat_zone.items.geometry(store_named_attribute_4, "Wavefront")
+            skeleton_1 = repeat_zone.items.geometry(name="Skeleton")
+            offset_1 = repeat_zone.items.float(name="Offset")
             with g.Frame("Shared wavefront velocities and edge-event times"):
                 store_named_attribute_5 = vertex_kinematics(wavefront.current)
                 store_named_attribute_6 = edge_event_times(store_named_attribute_5)
@@ -227,8 +227,8 @@ class A3DStraightSkeleton(CustomGeometryGroup):
                 )
             with g.Frame("Restore source elevation; keep offset relative"):
                 elevation = g.SampleIndex.point.vector(prepared.o.height_reference, g.Position(), for_each.index).o.value.z
-                g.SetPosition(geometry=store_named_attribute_21, offset=g.CombineXYZ(z=elevation)) >> for_each.generation.input
-            remove_named_attribute = g.RemoveNamedAttribute(geometry=for_each.generation.output, name="sk_first_point")
+                elevated = for_each.generated_items.geometry(g.SetPosition(geometry=store_named_attribute_21, offset=g.CombineXYZ(z=elevation)), "Skeleton")
+            remove_named_attribute = g.RemoveNamedAttribute(geometry=elevated.output, name="sk_first_point")
 
             remove_named_attribute >> skeleton
             named_attribute >> offset

@@ -17,7 +17,7 @@ class A3DSeamDistance(CustomGeometryGroup):
 
         with g.Frame("Fallback Mode"):
             capture = g.CaptureAttribute.point(geometry=g.SplitEdges(mesh=mesh))
-            position = capture.items.vector("Position", g.Position())
+            position = capture.items.vector(g.Position(), "Position")
             set_position = (
                 capture.o.geometry
                 >> g.SetPosition(position=g.NamedAttribute.vector(uvmap).o.attribute)

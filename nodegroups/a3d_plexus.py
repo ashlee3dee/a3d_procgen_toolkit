@@ -22,7 +22,7 @@ class A3DPlexus(CustomGeometryGroup):
         position = g.Position()
         position_1 = g.Position()
         repeat_zone = g.RepeatZone(switch)
-        mesh_1 = repeat_zone.items.geometry("Mesh")
+        mesh_1 = repeat_zone.items.geometry(name="Mesh")
         vector_math = g.SampleIndex.point.vector(switch_1, position, repeat_zone.iteration).o.value.distance(position)
         sort_elements = g.SortElements.point(switch_1, sort_weight=vector_math)
         duplicate_elements = g.DuplicateElements.point(sort_elements, g.Compare.integer.equal(g.Index(), 0), connectivity)

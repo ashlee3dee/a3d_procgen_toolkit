@@ -48,8 +48,8 @@ class A3DGuided2DQuadFill(CustomGeometryGroup):
             )
         named_attribute = g.NamedAttribute.boolean("guide_edge")
         with g.Frame("Distance tests against the boundary"):
-            compare = g.GeometryProximity(target=fill_curve).o.distance < math_1
-            geometry_proximity = g.GeometryProximity(target=curve_to_mesh, target_element="EDGES")
+            compare = g.GeometryProximity(geometry=fill_curve).o.distance < math_1
+            geometry_proximity = g.GeometryProximity(geometry=curve_to_mesh, target_element="EDGES")
         with g.Frame("3. Guides: resample to the cell size, clip to the boundary"):
             separate_components_1 = (
                 guide_curve
@@ -81,7 +81,7 @@ class A3DGuided2DQuadFill(CustomGeometryGroup):
                 vector_math = (position.o.position - evaluate_at_index_1).normalize()
                 math_6 = (position.o.position - evaluate_at_index_1).length() + attribute_statistic.o.median * 2.0
                 raycast = g.Raycast.float(g.CurveToMesh(curve=mesh_to_curve, profile_curve=g.CurveLine(start=(0.0, 0.0, -1.0))), source_position=evaluate_at_index_1, ray_direction=vector_math, ray_length=math_6)
-                geometry_proximity_1 = g.GeometryProximity(target=curve_to_mesh, source_position=raycast.o.hit_position, target_element="POINTS")
+                geometry_proximity_1 = g.GeometryProximity(geometry=curve_to_mesh, sample_position=raycast.o.hit_position, target_element="POINTS")
                 switch_1 = (geometry_proximity_1.o.distance < attribute_statistic.o.median * 0.3).switch.vector(raycast.o.hit_position + vector_math * (attribute_statistic.o.median * 0.5), geometry_proximity_1.o.position)
                 set_position_2 = (
                     delete_geometry
@@ -99,7 +99,7 @@ class A3DGuided2DQuadFill(CustomGeometryGroup):
                     >> g.SetPosition(position=switch_2)
                     >> g.SetPosition(selection=g.Compare.integer.equal(curve_of_point.o.index_in_curve, 2), position=evaluate_at_index_2)
                 )
-            geometry_proximity_2 = g.GeometryProximity(target=set_position_2, target_element="EDGES")
+            geometry_proximity_2 = g.GeometryProximity(geometry=set_position_2, target_element="EDGES")
             switch_3 = geometry_proximity_2.o.is_valid.switch.float(1_000_000_000.0, geometry_proximity_2.o.distance)
             math_7 = geometry_proximity.o.distance.min(switch_3)
         with g.Frame("5. Keep grid cells beyond the boundary rows and guide rows"):
@@ -109,10 +109,10 @@ class A3DGuided2DQuadFill(CustomGeometryGroup):
                 transform_geometry
                 >> g.DeleteGeometry.face(selection=~boolean_math_3)
             )
-            geometry_proximity_3 = g.GeometryProximity(target=delete_geometry_1)
+            geometry_proximity_3 = g.GeometryProximity(geometry=delete_geometry_1)
         with g.Frame("6. Rows offset from the boundary (inwards) and guides (both sid"):
             capture = g.CaptureAttribute.point(geometry=mesh_to_curve)
-            tangent = capture.items.vector("Tangent", g.CurveTangent())
+            tangent = capture.items.vector(g.CurveTangent(), "Tangent")
             duplicate_elements = (
                 capture.o.geometry
                 >> g.CurveToPoints.evaluated()
@@ -120,7 +120,7 @@ class A3DGuided2DQuadFill(CustomGeometryGroup):
             )
             integer_math = duplicate_elements.o.duplicate_index // 2 + 1
             capture_1 = g.CaptureAttribute.point(geometry=a3d_resample_curve_sharp)
-            tangent_1 = capture_1.items.vector("Tangent", g.CurveTangent())
+            tangent_1 = capture_1.items.vector(g.CurveTangent(), "Tangent")
             duplicate_elements_1 = (
                 capture_1.o.geometry
                 >> g.CurveToPoints.evaluated()
@@ -161,7 +161,7 @@ class A3DGuided2DQuadFill(CustomGeometryGroup):
             )
         with g.Frame("8. Pair triangles into quads, never across a guide edge"):
             edge_vertices_2 = g.EdgeVertices()
-            geometry_proximity_4 = g.GeometryProximity(target=set_position_2, source_position=(edge_vertices_2.o.position_1 + edge_vertices_2.o.position_2) * 0.5, target_element="EDGES")
+            geometry_proximity_4 = g.GeometryProximity(geometry=set_position_2, sample_position=(edge_vertices_2.o.position_1 + edge_vertices_2.o.position_2) * 0.5, target_element="EDGES")
             boolean_math_4 = geometry_proximity_4.o.is_valid & (geometry_proximity_4.o.distance < math_1)
             paired_border = A3DTrianglesToQuads(Mesh=delete_geometry_5, **{"Eligible Edge": ~boolean_math_4}).o.mesh
             merge_by_distance = (
@@ -180,7 +180,7 @@ class A3DGuided2DQuadFill(CustomGeometryGroup):
             boolean_math_10 = evaluate_on_domain_1 | (switch_3 < math_1)
             store_named_attribute = (
                 set_position_5
-                >> g.SetPosition(selection=evaluate_on_domain_1, position=g.GeometryProximity(target=g.CurveToMesh(curve=set_position), target_element="EDGES").o.position)
+                >> g.SetPosition(selection=evaluate_on_domain_1, position=g.GeometryProximity(geometry=g.CurveToMesh(curve=set_position), target_element="EDGES").o.position)
                 >> g.StoreNamedAttribute.edge.boolean(name="guide_edge", value=boolean_math_4)
             )
         with g.Frame("11. Relax: move free vertices to their neighbour average"):

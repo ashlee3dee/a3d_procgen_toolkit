@@ -19,11 +19,11 @@ class A3DDerivative(CustomGeometryGroup):
         with g.Frame("1. Evaluate f(X) and f(X + h), with nonzero h"):
             h = delta.max(0.000001)
             evaluate_closure = g.EvaluateClosure(function_closure)
-            evaluate_closure.inputs.float("x", x)
-            f_x = evaluate_closure.outputs.float("f(x)")
+            evaluate_closure.inputs.float(x, "x")
+            f_x = evaluate_closure.outputs.float("f(x)").output
             evaluate_closure_1 = g.EvaluateClosure(function_closure)
-            evaluate_closure_1.inputs.float("x", h + x)
-            f_x_1 = evaluate_closure_1.outputs.float("f(x)")
+            evaluate_closure_1.inputs.float(h + x, "x")
+            f_x_1 = evaluate_closure_1.outputs.float("f(x)").output
         with g.Frame("2. Tangent y = slope * x + intercept"):
             derivative = (f_x_1 - f_x) / h
             derivative >> slope

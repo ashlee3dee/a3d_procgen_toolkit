@@ -16,7 +16,7 @@ class A3DQuadSphere(CustomGeometryGroup):
 
         cube = g.Cube()
         repeat_zone = g.RepeatZone(subdivisions)
-        geometry = repeat_zone.items.geometry("Geometry", cube.o.mesh)
+        geometry = repeat_zone.items.geometry(cube.o.mesh, "Geometry")
         set_position = g.SetPosition(geometry=g.SubdivideMesh(mesh=geometry.current), position=g.Position().o.position.normalize() * radius)
         set_position >> geometry.next
 

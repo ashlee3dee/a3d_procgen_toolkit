@@ -23,7 +23,7 @@ class A3DExpandSelection(CustomGeometryGroup):
         with g.Frame():
             index_switch_1 = g.IndexSwitch.float(menu_switch.o.output, (g.EvaluateOnDomain.point.float(selection), g.EvaluateOnDomain.edge.float(selection), g.EvaluateOnDomain.face.float(selection)))
         repeat_zone = g.RepeatZone(steps)
-        selection_1 = repeat_zone.items.float("Selection", index_switch_1)
+        selection_1 = repeat_zone.items.float(index_switch_1, "Selection")
         with g.Frame():
             math_1 = selection_1.current * g.RandomValue.boolean(probability, g.Index(), seed + repeat_zone.iteration)
         with g.Frame():

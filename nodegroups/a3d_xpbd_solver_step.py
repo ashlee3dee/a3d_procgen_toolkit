@@ -71,7 +71,7 @@ class A3DXPBDSolverStep(CustomGeometryGroup):
 
         with g.Frame("2. Integrate velocity and predict positions for h"):
             substep_zone = g.RepeatZone((delta_time > 0.0).switch.integer(0, count))
-            state = substep_zone.items.geometry("Geometry", prepared)
+            state = substep_zone.items.geometry(prepared, "Geometry")
             starting = g.StoreNamedAttribute.point.vector(state.current, name=START, value=g.Position())
             predicted_velocity = vector(VELOCITY) * scalar(RETENTION) + vector(ACCELERATION) * h
             predicted = g.SetPosition(geometry=starting, selection=scalar(MASS) > 0.0, offset=predicted_velocity * h)
@@ -102,7 +102,7 @@ class A3DXPBDSolverStep(CustomGeometryGroup):
         with g.Frame("5. Project penetration; skip disabled collision loops"):
             collision_iterations = (collision & has_surface).switch.integer(0, collision_substeps)
             collision_zone = g.RepeatZone(collision_iterations)
-            contact_state = collision_zone.items.geometry("Geometry", pressure_result)
+            contact_state = collision_zone.items.geometry(pressure_result, "Geometry")
             normal, signed_distance = surface_contact()
             penetrating = (scalar(MASS) > 0.0) & (signed_distance < 0.0)
             g.SetPosition(geometry=contact_state.current, selection=penetrating, offset=normal * -signed_distance) >> contact_state.next
@@ -123,7 +123,7 @@ class A3DXPBDSolverStep(CustomGeometryGroup):
 
         with g.Frame("8. Expose velocity and remove internal state"):
             captured = g.CaptureAttribute.point(geometry=state.result)
-            final_velocity = captured.items.vector("Velocity", vector(VELOCITY))
+            final_velocity = captured.items.vector(vector(VELOCITY), "Velocity")
             cleaned = captured.o.geometry
             for name in (VELOCITY, MASS, ACCELERATION, RETENTION, START, REST, COMPLIANCE, FRICTION):
                 cleaned = g.RemoveNamedAttribute(geometry=cleaned, name=name)

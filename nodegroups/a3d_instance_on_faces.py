@@ -20,11 +20,11 @@ class A3DInstanceOnFaces(CustomGeometryGroup):
 
         a3d_quad_corners = A3DQuadCorners()
         capture = g.CaptureAttribute.face(geometry=mesh)
-        corner_a = capture.items.vector("Corner A", a3d_quad_corners.o.corner_a)
-        corner_b = capture.items.vector("Corner B", a3d_quad_corners.o.corner_b)
-        corner_c = capture.items.vector("Corner C", a3d_quad_corners.o.corner_c)
-        corner_d = capture.items.vector("Corner D", a3d_quad_corners.o.corner_d)
-        normal = capture.items.vector("Normal", g.Normal().o.normal)
+        corner_a = capture.items.vector(a3d_quad_corners.o.corner_a, "Corner A")
+        corner_b = capture.items.vector(a3d_quad_corners.o.corner_b, "Corner B")
+        corner_c = capture.items.vector(a3d_quad_corners.o.corner_c, "Corner C")
+        corner_d = capture.items.vector(a3d_quad_corners.o.corner_d, "Corner D")
+        normal = capture.items.vector(g.Normal().o.normal, "Normal")
         instance_on_points = (
             capture.o.geometry
             >> g.MeshToPoints.faces()
@@ -33,7 +33,7 @@ class A3DInstanceOnFaces(CustomGeometryGroup):
         )
         a3d_instance_info_legacy = A3DInstanceInfoLegacy(Instances=instance_on_points)
         capture_1 = g.CaptureAttribute.instance(geometry=instance_on_points)
-        index = capture_1.items.integer("Index", g.Index())
+        index = capture_1.items.integer(g.Index(), "Index")
         map_range = g.Position().o.position.map_range(a3d_instance_info_legacy.o.min, a3d_instance_info_legacy.o.max)
         math_1 = 1.0 - map_range.x
         math_2 = 1.0 - map_range.y

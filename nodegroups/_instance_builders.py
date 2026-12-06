@@ -11,9 +11,9 @@ def build_split_to_instances(tree, domain):
     ids = tree.outputs.integer("Group ID", description="Group ID of each output instance")
     split = getattr(g.SplitToInstances, domain)
     with g.Frame("1. Average-position pivot per group"):
-        counts = getattr(g.AccumulateField, domain).integer(group_index=group_id)
+        counts = getattr(g.AccumulateField, domain).integer(group_id=group_id)
         capture = getattr(g.CaptureAttribute, "curve" if domain == "spline" else domain)(geometry=geometry)
-        center = capture.items.vector("Center", getattr(g.Position().o.position, domain).total(group_id) * (1.0 / counts.o.total))
+        center = capture.items.vector(getattr(g.Position().o.position, domain).total(group_id) * (1.0 / counts.o.total), "Center")
         representatives = getattr(g.DeleteGeometry, domain)(capture.o.geometry, counts.o.trailing)
         ordered = getattr(g.SortElements, domain)(representatives, selection=selection, group_id=group_id)
         offsets = getattr(g.SampleIndex, domain).vector(ordered, center.output, g.Index())
@@ -22,7 +22,7 @@ def build_split_to_instances(tree, domain):
     with g.Frame("2. Bounding-box-center pivot per group"):
         if domain == "instance":
             capture_ids = g.CaptureAttribute.instance(geometry=geometry)
-            captured_id = capture_ids.items.integer("Group ID", group_id)
+            captured_id = capture_ids.items.integer(group_id, "Group ID")
             bounded = capture_ids.o.geometry >> g.RealizeInstances(realize_to_point_domain=True) >> g.SplitToInstances.point(selection=selection, group_id=captured_id.output)
             rebuild = g.SplitToInstances.point
             rebuilt_id = captured_id.output
@@ -36,7 +36,7 @@ def build_split_to_instances(tree, domain):
             maximum = g.SampleIndex.point.vector(boxes, g.Position(), g.Math.multiply_add(g.Index(), 8.0, 7.0))
             midpoint = g.Mix.vector(0.5, minimum, maximum, clamp_factor=True).o.result_vector
         capture_bounds = g.CaptureAttribute.instance(geometry=bounded)
-        bounds_center = capture_bounds.items.vector("Center", midpoint)
+        bounds_center = capture_bounds.items.vector(midpoint, "Center")
         centered = capture_bounds.o.geometry >> g.RealizeInstances(realize_to_point_domain=True) >> g.SetPosition(offset=-bounds_center.output)
         box_parts = rebuild(centered, selection=selection, group_id=rebuilt_id)
         box_instances = g.SetPosition(geometry=box_parts, offset=g.SampleIndex.instance.vector(capture_bounds.o.geometry, bounds_center.output, g.Index()))

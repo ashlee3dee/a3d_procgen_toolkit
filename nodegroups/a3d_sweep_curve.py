@@ -19,8 +19,8 @@ class A3DSweepCurve(CustomGeometryGroup):
         index = g.Index()
         position = g.Position()
         repeat_zone = g.RepeatZone(sweep_resolution + 1)
-        geometry = repeat_zone.items.geometry("Geometry", g.CurveToMesh(curve=g.CurveCircle(resolution=profile_resolution, radius=0.1)))
-        selection = repeat_zone.items.boolean("Selection", True)
+        geometry = repeat_zone.items.geometry(g.CurveToMesh(curve=g.CurveCircle(resolution=profile_resolution, radius=0.1)), "Geometry")
+        selection = repeat_zone.items.boolean(True, "Selection")
         math_1 = g.Math.divide(repeat_zone.iteration, sweep_resolution)
         sample_curve = g.SampleCurve(curves=curve, factor=math_1)
         sample_index = (

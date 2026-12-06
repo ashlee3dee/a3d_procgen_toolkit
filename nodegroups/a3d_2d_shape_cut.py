@@ -21,7 +21,7 @@ class A3D2DShapeCut(CustomGeometryGroup):
         named_attribute = g.NamedAttribute.boolean("line_cut_intersected")
         named_attribute_1 = g.NamedAttribute.vector("line_cut_position")
         repeat_zone = g.RepeatZone(g.DomainSize(geometry=tool_mesh).o.edge_count)
-        geometry = repeat_zone.items.geometry("Geometry", body_mesh)
+        geometry = repeat_zone.items.geometry(body_mesh, "Geometry")
         a3d_2d_line_cut = A3D2DLineCut(**{"Body Mesh": geometry.current, "Tool Mesh": tool_mesh}, Selection=body_selection, **{"Cut Body": cut_body, "Tool Index": repeat_zone.iteration})
         store_named_attribute = (
             a3d_2d_line_cut

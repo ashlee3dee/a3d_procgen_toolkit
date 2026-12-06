@@ -38,8 +38,8 @@ class A3DPackCurves(CustomGeometryGroup):
             )
         repeat_zone = g.RepeatZone(max_curves)
         repeat_zone.output.node.inspection_index = 1
-        geometry_1 = repeat_zone.items.geometry("Geometry", store_named_attribute)
-        curves = repeat_zone.items.geometry("Curves")
+        geometry_1 = repeat_zone.items.geometry(store_named_attribute, "Geometry")
+        curves = repeat_zone.items.geometry(name="Curves")
         with g.Frame("Select Random Island"):
             mesh_island = g.MeshIsland()
             random_value = g.RandomValue.integer(max=mesh_island.o.island_count - 1, id=repeat_zone.iteration, seed=seed)

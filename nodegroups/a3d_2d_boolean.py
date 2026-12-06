@@ -65,7 +65,7 @@ class A3D2DBoolean(CustomGeometryGroup):
         with g.Frame("6. Trace closed boundaries with filled region on left"):
             mesh_to_curve = g.MeshToCurve(mesh=store_named_attribute, selection=g.Compare.integer.equal(g.EdgeNeighbors(), 1))
             for_each = g.ForEachGeometryElementZone(geometry=mesh_to_curve, domain="CURVE")
-            region = for_each.inputs.integer("Region", g.NamedAttribute.integer("a3d_boolean_region_id").o.attribute)
+            region = for_each.items.integer(g.NamedAttribute.integer("a3d_boolean_region_id").o.attribute, "Region")
             with g.Frame("Match first curve segment to its upward face edge"):
                 corners_of_edge = g.CornersOfEdge(edge_index=g.Index())
                 evaluate_at_index = g.Position().o.position.corner.at(g.OffsetCornerInFace(corner_index=corners_of_edge.o.corner_index, offset=1))
@@ -78,8 +78,8 @@ class A3D2DBoolean(CustomGeometryGroup):
                 winding = g.SampleIndex.spline.float(reverse_curve, A3DPolygonMetrics2D().o.winding, 0).o.value
                 store_named_attribute_1 = g.StoreNamedAttribute.spline.integer(reverse_curve, name="a3d_boolean_region_id", value=region.output)
                 store_named_attribute_2 = g.StoreNamedAttribute.spline.boolean(store_named_attribute_1, name="a3d_boolean_is_hole", value=winding < 0.0)
-            store_named_attribute_2 >> for_each.generation.input
-            store_named_attribute_3 = g.StoreNamedAttribute.spline.integer(for_each.generation.output, name="a3d_boolean_boundary_id", value=g.Index())
+            boundary_curve = for_each.generated_items.geometry(store_named_attribute_2, "Boundary")
+            store_named_attribute_3 = g.StoreNamedAttribute.spline.integer(boundary_curve.output, name="a3d_boolean_boundary_id", value=g.Index())
         with g.Frame("7. Restore XY origin and publish geometry and fields"):
             named_attribute = g.NamedAttribute.integer("a3d_boolean_region_id")
             named_attribute_1 = g.NamedAttribute.integer("a3d_boolean_boundary_id")
